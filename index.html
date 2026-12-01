@@ -3,152 +3,275 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}</style>
-<title>Zhou Yang, PhD</title>
-<meta name="description" content="Zhou Yang, PhD, is an economist in Toronto. Early findings on how health AI gets tested, paid for and used.">
-<meta property="og:title" content="Zhou Yang, PhD">
-<meta property="og:description" content="How will you know it worked? Early findings on how health AI gets tested, paid for and used.">
+<title>Joe (Zhou) Yang, PhD</title>
+<meta name="description" content="Joe (Zhou) Yang, PhD, is an economist in Toronto who studies how AI in health care gets tested, paid for and used by patients.">
+<meta property="og:title" content="Joe (Zhou) Yang, PhD">
+<meta property="og:description" content="An economist in Toronto studying how AI in health care gets tested, paid for and used by patients.">
 <meta property="og:type" content="profile">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:wght@400;500;600&display=swap">
 <style>
-/* Layout: a research profile. A short introduction with a photo, then the findings as a single column of headline, explanation and real figure, then data, press and a brief about. Light only, because the paper figures have white backgrounds. */
+/* Redesign, Mon 30 Nov 2026: one column, a short first screen, three findings as big numbers with a small chart each,
+   then a compact list. One accent colour (teal). Light and dark; the paper figures on the press page keep a white frame. */
 :root {
-  --bg: #f4f7f6;
+  color-scheme: light dark;
+  --bg: #fbfbf8;
   --paper: #ffffff;
-  --ink: #14312c;
-  --muted: #4e645d;
-  --rule: #d3dfda;
+  --ink: #17221f;
+  --muted: #5a6762;
+  --rule: #e2e7e4;
+  --axis: #c3ccc8;
   --accent: #0b6b5f;
+  --accent-hover: #095a50;
+  --accent-soft: #e9f3f0;
+  --on-accent: #ffffff;
+  --bar: #008a75;
+  --bar-2: #6250d6;
+  --loss: #c4512a;
+  --shadow: rgba(15, 40, 35, 0.34);
+  --figure-bg: #ffffff;
   --display: "Spectral", Georgia, "Times New Roman", serif;
   --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
 }
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1513;
+    --paper: #161e1b;
+    --ink: #e4ebe8;
+    --muted: #a3b1ab;
+    --rule: #2a3531;
+    --axis: #4b5854;
+    --accent: #5ec4b1;
+    --accent-hover: #86d6c7;
+    --accent-soft: #1b2d29;
+    --on-accent: #08201b;
+    --bar: #2fa392;
+    --bar-2: #9085e9;
+    --loss: #d9744c;
+    --shadow: rgba(0, 0, 0, 0.75);
+  }
+}
 * { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
 body {
+  margin: 0;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--body);
   font-size: 1.0625rem;
   line-height: 1.6;
 }
-.wrap {
-  max-width: 820px;
-  margin-inline: auto;
-  padding-left: max(20px, env(safe-area-inset-left, 0px));
-  padding-right: max(20px, env(safe-area-inset-right, 0px));
-  padding-block: 64px 40px;
-  display: grid;
-  gap: 64px;
-}
+img { max-width: 100%; }
+p, h1, h2, h3, ul, figure { margin: 0; }
 a { color: var(--accent); text-underline-offset: 3px; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-p, h1, h2, h3, figure, ul { margin: 0; }
+a:focus-visible, .btn:focus-visible, .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-.intro {
+.wrap {
+  max-width: 1040px;
+  margin-inline: auto;
+  padding: 72px max(20px, env(safe-area-inset-right, 0px)) 48px max(20px, env(safe-area-inset-left, 0px));
   display: grid;
-  grid-template-columns: 196px minmax(0, 1fr);
-  gap: 36px;
-  align-items: center;
+  gap: 96px;
 }
-.photo {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border: 1px solid var(--rule);
-  border-radius: 50%;
-  background: var(--paper);
-}
-.intro-text { display: grid; gap: 14px; min-width: 0; }
-h1 {
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(2.5rem, 7vw, 3.5rem);
-  line-height: 1.05;
-  letter-spacing: -0.015em;
-}
-.lede {
-  font-family: var(--display);
-  font-size: 1.4375rem;
-  line-height: 1.4;
-  text-wrap: pretty;
-}
-.contact { display: flex; flex-wrap: wrap; gap: 8px 22px; font-weight: 500; }
-.jump { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.9375rem; color: var(--muted); }
 
-.findings { display: grid; gap: 56px; }
-.findings-head { display: grid; gap: 8px; }
-h2 {
-  font-family: var(--display);
-  font-weight: 500;
-  font-size: 1.875rem;
-  line-height: 1.2;
+/* First screen */
+.hero { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 48px; align-items: center; max-width: 860px; }
+.photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 1px solid var(--rule); background: var(--paper); }
+.hero-text { display: grid; gap: 14px; min-width: 0; }
+h1 { font-family: var(--display); font-weight: 500; font-size: clamp(2rem, 8.4vw, 3.5rem); line-height: 1.05; letter-spacing: -0.015em; }
+.byline { color: var(--muted); font-size: 1rem; }
+.lede { font-family: var(--display); font-size: clamp(1.375rem, 3vw, 1.75rem); line-height: 1.35; text-wrap: balance; max-width: 34ch; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+.btn {
+  display: inline-block; min-width: 108px; text-align: center;
+  padding: 10px 20px; border-radius: 999px; border: 1.5px solid var(--accent);
+  font-weight: 600; font-size: 0.9875rem; text-decoration: none; color: var(--accent); background: var(--paper);
 }
+.btn.primary { background: var(--accent); color: var(--on-accent); }
+.btn:hover { background: var(--accent-soft); }
+.btn.primary:hover { background: var(--accent-hover); }
+
+/* Sections */
+.block { display: grid; gap: 28px; }
+.block.narrow { max-width: 68ch; gap: 16px; }
+.head { display: grid; gap: 6px; }
+h2 { font-family: var(--display); font-weight: 500; font-size: 2rem; line-height: 1.2; }
 .note { color: var(--muted); }
+.note.small { font-size: 0.9375rem; max-width: 80ch; }
 
-.finding { display: grid; gap: 14px; padding-top: 32px; border-top: 1px solid var(--rule); }
-.topic {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
+/* Findings as three cards */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.card { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 28px 26px 24px; display: grid; gap: 12px; align-content: start; }
+.topic { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.big { font-family: var(--body); font-weight: 600; font-size: 3.25rem; line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
+.unit { display: block; margin-top: 8px; font-family: var(--body); font-weight: 500; font-size: 1rem; letter-spacing: 0; color: var(--muted); }
+.card > p:not(.topic):not(.big):not(.more) { font-size: 1rem; line-height: 1.55; }
+.more { margin-top: auto; padding-top: 6px; font-weight: 600; font-size: 0.9375rem; color: var(--muted); }
+.more a::after { content: " \2192"; }
+
+/* v4: each card leads with a one-line headline (its number in the accent colour) and a short hook. */
+.card .headline { font-family: var(--body); font-weight: 600; font-size: 1.5rem; line-height: 1.22; letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
+.card .headline .num { color: var(--accent); }
+.card .hook { color: var(--ink); }
+@media (max-width: 640px) { .card .headline { font-size: 1.375rem; } }
+
+/* Card charts: horizontal bars drawn in HTML, one series, every value labelled at the bar tip. */
+.chart { display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.chart .plot { display: grid; gap: 7px; }
+.chart .axis { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.chart .group { font-size: 0.8125rem; font-weight: 600; color: var(--ink); margin-top: 3px; }
+.chart .row { display: grid; gap: 2px; }
+.chart .lab { font-size: 0.8125rem; line-height: 1.35; color: var(--muted); }
+.chart .track { display: flex; align-items: center; gap: 8px; min-height: 18px; border-left: 1px solid var(--axis); }
+.chart .bar { flex: none; display: block; height: 14px; width: calc((100% - 4.75rem) * var(--f)); min-width: 3px; background: var(--bar); border-radius: 0 4px 4px 0; }
+.chart .val { font-size: 0.875rem; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.chart .ctitle { font-size: 0.9375rem; font-weight: 600; line-height: 1.35; color: var(--ink); }
+.chart .legend { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 0.8125rem; line-height: 1.4; color: var(--muted); }
+.chart .legend span { display: inline-flex; align-items: center; gap: 6px; }
+.chart .legend b { font-weight: inherit; }
+.chart .key { display: inline-block; flex: none; width: 12px; height: 10px; border-radius: 0 3px 3px 0; background: var(--bar); }
+.chart .key.alt, .chart .bar.alt { background: var(--bar-2); }
+.chart .pair { display: grid; gap: 2px; border-left: 1px solid var(--axis); }
+.chart .pair .track { border-left: 0; min-height: 14px; }
+.chart .bar.thin { height: 10px; }
+.chart figcaption { font-size: 0.8125rem; line-height: 1.45; color: var(--muted); }
+
+/* v3: interactive charts. charts.js builds these; without JavaScript the static bars above show. */
+.chart.is-live { position: relative; }
+.chart .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.chart .ctl-label { width: 100%; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.chart .seg { font: inherit; font-size: 0.8125rem; line-height: 1.2; min-height: 34px; padding: 6px 11px; border: 1px solid var(--axis); border-radius: 999px; background: var(--paper); color: var(--ink); cursor: pointer; }
+.chart .seg:hover { border-color: var(--accent); }
+.chart .seg[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.chart .seg:focus-visible, .chart [data-tip]:focus-visible, .chart input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chart .slider { display: grid; gap: 2px; }
+.chart .slider input { width: 100%; min-height: 30px; margin: 2px 0 0; accent-color: var(--accent); cursor: pointer; }
+.chart .say { font-size: 0.8125rem; line-height: 1.45; color: var(--ink); min-height: 2.9em; }
+.chart[data-chart="testing"] .say { min-height: 4.35em; }
+.chart.is-live .legend { min-height: 2.8em; align-content: flex-start; }
+.chart [data-tip] { cursor: pointer; border-radius: 4px; }
+.chart.is-live .row:hover .lab { color: var(--ink); }
+.chart .row.is-off .lab { opacity: 0.5; }
+.chart .row.is-off .bar { min-width: 0; }
+.chart .row.is-now .lab { color: var(--ink); font-weight: 600; }
+.chart[data-chart="testing"] .row:not(.is-now):not(.is-off) .bar { opacity: 0.5; }
+.chart .dtrack { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+.chart .dtrack .half { display: flex; align-items: center; gap: 6px; min-width: 0; height: 18px; }
+.chart .dtrack .neg { justify-content: flex-end; border-right: 1px solid var(--axis); }
+.chart .dtrack .bar { width: calc((100% - 4.25rem) * var(--f)); min-width: 0; }
+.chart .dtrack .neg .bar { border-radius: 4px 0 0 4px; }
+.chart .bar.loss { background: var(--loss); }
+.chart .tip { position: absolute; left: 0; right: 0; z-index: 3; display: grid; gap: 2px; padding: 8px 10px; border-radius: 8px; background: var(--ink); color: var(--bg); font-size: 0.8125rem; line-height: 1.4; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18); pointer-events: none; }
+.chart .tip[hidden] { display: none; }
+.chart .tip strong { font-weight: 600; }
+.chart.is-live .bar { transition: width 0.65s cubic-bezier(0.22, 0.8, 0.24, 1), opacity 0.3s; }
+.chart.is-live .val { transition: opacity 0.3s; }
+.chart.is-pre .bar { width: 0 !important; }
+.chart.is-pre .val { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .chart.is-live .bar, .chart.is-live .val { transition: none; }
 }
-h3 {
-  font-family: var(--display);
-  font-weight: 500;
-  font-size: 1.625rem;
-  line-height: 1.25;
-  text-wrap: balance;
+
+/* v5: fancier motion. Headline count-ups, dot waffles, a growing grid of notes, coin stacks; cards rise in and lift. */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.card .headline .num .digits { display: inline-block; text-align: right; font-variant-numeric: tabular-nums; }
+.cards .card { transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease, box-shadow 0.3s ease; }
+.cards .card.rise { transform: translateY(22px); opacity: 0.35; }
+@media (hover: hover) {
+  .cards .card.settled { transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease; }
+  .cards .card.settled:hover { transform: translateY(-4px); box-shadow: 0 18px 34px -20px var(--shadow); }
 }
-.finding > p { max-width: 68ch; }
-figure { display: grid; gap: 10px; min-width: 0; margin-top: 6px; }
-figure a { display: block; background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 12px; }
-figure img { display: block; width: 100%; height: auto; }
-figcaption { font-size: 0.875rem; color: var(--muted); max-width: 68ch; }
-
-.status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 0.875rem; color: var(--muted); }
-.finding > p.status { max-width: none; }
-.pill {
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: 1.5;
-  padding: 1px 9px;
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  color: var(--accent);
-  background: var(--paper);
-  white-space: nowrap;
+.chart .pat-all { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; align-items: center; }
+.chart .all-text { display: grid; gap: 4px; font-size: 0.8125rem; line-height: 1.35; color: var(--muted); }
+.chart .allnum { font-size: 1.75rem; font-weight: 600; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.chart .waffle { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2px; }
+.chart .waffle i { display: block; aspect-ratio: 1; border-radius: 50%; background: var(--rule); transform: scale(0.6); transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease; }
+.chart .waffle i.on { background: var(--dot, var(--bar)); transform: scale(1); }
+.chart .w-all { --dot: var(--ink); }
+.chart .wgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; }
+.chart .wgrid .group { grid-column: 1 / -1; }
+.chart .wcell { display: grid; gap: 4px; }
+.chart .wcell.alt { --dot: var(--bar-2); }
+.chart .wcell .val, .chart .camt { font-variant-numeric: tabular-nums; }
+.chart .nnum { line-height: 1; }
+.chart .ncount { font-size: 2rem; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.chart .nunit { font-size: 0.9375rem; font-weight: 600; color: var(--muted); }
+.chart .ncase { min-height: 2.9em; font-size: 0.8125rem; line-height: 1.45; color: var(--muted); }
+.chart .ngrid { position: relative; width: 100%; }
+.chart .ngrid .ghost { position: absolute; left: -1px; top: -1px; border: 1px dashed var(--axis); border-radius: 3px; pointer-events: none; }
+.chart .ngrid i { position: absolute; left: 0; top: 0; width: var(--cell, 8px); height: var(--cell, 8px); border-radius: 2px; background: var(--bar); opacity: 0;
+  transform: translate(var(--x, 0px), var(--y, 0px)) scale(0.2); transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.3s ease, background-color 0.5s ease; }
+.chart .ngrid i.on { opacity: 1; transform: translate(var(--x, 0px), var(--y, 0px)) scale(1); }
+.chart .ngrid i.extra { background: var(--bar-2); }
+.chart .nlegend { min-height: 2.8em; }
+.chart .coins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.chart .ccol { display: grid; align-content: start; justify-items: center; gap: 4px; padding-block: 2px; text-align: center; }
+.chart .camt { font-size: 0.8125rem; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.chart .cstack { position: relative; width: 100%; }
+.chart .cstack::before { content: ""; position: absolute; left: 0; right: 0; top: var(--mid); border-top: 1px solid var(--axis); }
+.chart .coin { position: absolute; left: calc(50% - 20px); width: 40px; height: 10px; border-radius: 50%; background: var(--bar);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 1px 0 rgba(0, 0, 0, 0.12); }
+.chart .coin.loss { background: var(--loss); }
+.chart .clab { font-size: 0.75rem; line-height: 1.3; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+  .cards .card, .cards .card.settled { transition: none; }
+  .cards .card.settled:hover { transform: none; }
+  .chart .waffle i, .chart .ngrid i { transition: none; }
 }
-.slot { font-weight: 500; }
 
-.data, .press, .about, .papers { display: grid; gap: 16px; padding-top: 32px; border-top: 1px solid var(--rule); }
-.paper-list { display: grid; gap: 18px; list-style: none; padding: 0; max-width: 68ch; }
-.paper-list li { display: grid; gap: 4px; min-width: 0; }
-.paper-list cite { font-style: normal; font-weight: 600; }
-.data p, .about p { max-width: 68ch; }
-.data h3, .press h3 { font-family: var(--body); font-weight: 600; font-size: 1.0625rem; line-height: 1.4; }
-.data-list { display: grid; gap: 18px; list-style: none; padding: 0; }
-.data-list li { display: grid; gap: 2px; min-width: 0; }
-.press-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 36px; }
-.press-item { display: grid; gap: 6px; align-content: start; min-width: 0; }
-.press-item.wide { grid-column: 1 / -1; }
-.press-item ul { padding-left: 1.1em; display: grid; gap: 2px; }
-.bio { background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; max-width: 68ch; }
+/* Papers */
+.papers { list-style: none; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--rule); max-width: 860px; }
+.papers li { display: grid; grid-template-columns: 132px minmax(0, 1fr); column-gap: 18px; row-gap: 2px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.papers .badge { grid-row: 1 / span 2; align-self: start; justify-self: start; margin-top: 3px; }
+.papers .title { font-weight: 500; }
+.papers a.title { color: var(--ink); text-decoration-color: var(--rule); }
+.papers a.title:hover { color: var(--accent); }
+.papers .where { color: var(--muted); font-size: 0.9375rem; }
+.badge { font-size: 0.75rem; font-weight: 600; line-height: 1.5; padding: 2px 10px; border-radius: 999px; background: var(--accent); color: var(--on-accent); white-space: nowrap; }
+.badge.muted { background: var(--paper); color: var(--accent); border: 1px solid var(--accent); padding: 1px 9px; }
 
-footer { font-size: 0.875rem; color: var(--muted); display: grid; gap: 6px; padding-top: 24px; border-top: 1px solid var(--rule); }
+/* Public data tools */
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 860px; }
+.tile { display: grid; gap: 4px; padding: 18px 20px; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); text-decoration: none; color: var(--ink); }
+.tile strong { color: var(--accent); font-weight: 600; }
+.tile span { color: var(--muted); font-size: 0.9375rem; }
+.tile:hover { border-color: var(--accent); }
 
+.links { display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 600; }
+
+footer { display: grid; gap: 6px; padding-top: 24px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.875rem; }
+
+/* Press page */
+.back { font-weight: 600; font-size: 0.9375rem; }
+.press { display: grid; gap: 56px; max-width: 760px; }
+.press h1 { font-size: clamp(2.25rem, 5vw, 3rem); }
+.press h2 { font-size: 1.625rem; }
+.press section { display: grid; gap: 14px; }
+.press .bio { background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; }
+.press ul.plain { padding-left: 1.1em; display: grid; gap: 4px; }
+.press .num { display: grid; gap: 12px; padding-top: 24px; border-top: 1px solid var(--rule); }
+.press .num h3 { font-family: var(--display); font-weight: 500; font-size: 1.375rem; line-height: 1.3; }
+.press figure { display: grid; gap: 8px; }
+.press figure a { display: block; background: var(--figure-bg); border: 1px solid var(--rule); border-radius: 10px; padding: 10px; }
+.press figure img { display: block; width: 100%; height: auto; }
+.press figcaption { font-size: 0.875rem; color: var(--muted); }
+.press .portrait { width: 160px; height: auto; border-radius: 12px; border: 1px solid var(--rule); }
+
+@media (max-width: 900px) {
+  .cards { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .card { padding: 22px 20px 20px; }
+}
 @media (max-width: 640px) {
-  .wrap { padding-block: 40px 32px; gap: 48px; }
-  .intro { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .photo { width: 136px; }
-  .findings { gap: 40px; }
-  h3 { font-size: 1.4375rem; }
-  figure a { padding: 6px; }
-  .press-grid { grid-template-columns: minmax(0, 1fr); }
+  .wrap { padding-top: 40px; gap: 64px; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .photo { width: 132px; }
+  h2 { font-size: 1.625rem; }
+  .big { font-size: 2.75rem; }
+  .papers li { grid-template-columns: minmax(0, 1fr); }
+  .papers .badge { grid-row: auto; margin: 0 0 4px; }
+  .tiles { grid-template-columns: minmax(0, 1fr); }
+  .btn { min-width: 0; flex: 1 1 0; padding: 10px 12px; }
 }
 </style>
 <link rel="canonical" href="https://cadillacyz.github.io/zhou-yang/">
@@ -158,207 +281,748 @@ footer { font-size: 0.875rem; color: var(--muted); display: grid; gap: 6px; padd
 </head>
 <body>
 <div class="wrap">
-
-  <header class="intro">
-    <img class="photo" src="figures/zhou-yang.jpg" width="640" height="640" alt="Portrait of Zhou Yang">
-    <div class="intro-text">
-      <h1>Zhou Yang, PhD</h1>
-      <p class="lede">How will you know it worked? I ask that question about health programs and health AI.</p>
-      <p>I'm an economist in Toronto. I study how AI in health care gets tested, how it gets paid for, and how patients use it.</p>
-      <p class="contact">
-        <a href="https://www.linkedin.com/in/zhou-yang-252661a7">LinkedIn</a>
-        <a href="mailto:cadillacyz@gmail.com">cadillacyz@gmail.com</a>
-        <a href="cv.html">CV</a>
-        <a href="zhou-yang-cv.pdf">CV (PDF)</a>
-        <a href="https://orcid.org/0009-0006-5744-6769">ORCID</a>
-      </p>
-      <nav class="jump" aria-label="On this page">
-        <a href="#findings">Findings</a>
-        <a href="#papers">Papers</a>
-        <a href="#public-data">Public data</a>
-        <a href="#data">Data</a>
-        <a href="#press">For press</a>
-        <a href="#about">About</a>
+  <header class="hero">
+    <img class="photo" src="figures/zhou-yang.jpg" width="640" height="640" alt="Portrait of Joe (Zhou) Yang">
+    <div class="hero-text">
+      <h1>Joe (Zhou) Yang, PhD</h1>
+      <p class="byline">Economist in Toronto · publishes as Zhou Yang</p>
+      <p class="lede">AI is moving into the doctor's office. I check whether it works, who pays and who wins.</p>
+      <nav class="buttons" aria-label="Main">
+        <a class="btn primary" href="#research">Research</a>
+        <a class="btn" href="cv.html">CV</a>
+        <a class="btn" href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main class="findings" id="findings">
-    <div class="findings-head">
-      <h2>Early findings</h2>
-      <p class="note">These come from working papers. None has been peer reviewed yet. Two are preprints on SSRN, linked on their cards; I'll link the others once they're posted.</p>
+  <section id="research" class="block">
+    <div class="head">
+      <h2>What I found</h2>
+      <p class="note">Early findings from my preprints and working papers. None has been peer reviewed yet.</p>
     </div>
+    <div class="cards">
+      <article class="card">
+        <p class="topic">Patients and AI</p>
+        <h3 class="headline"><span class="num">4 in 10</span> surveyed Canadians who have used health chatbots asked one instead of a professional</h3>
+        <p class="hook">No regular provider? No clear difference. Trust in chatbots? About twice the rate.</p>
+        <figure class="chart" data-chart="patients" data-caption="Share who did it, adjusted for age, income and more (exploratory); dots and percentages rounded. The trust gap is expected: trust concerns the same advice.">
+          <div class="plot" role="img" aria-label="Grouped bar chart of the share who used a chatbot instead of a professional, adjusted. Users with high trust in chatbot health information: 64% with a family doctor or nurse practitioner and 61% with no regular provider. Other users: 30% and 28%.">
+            <p class="ctitle">About twice as common with high trust in chatbots</p>
+            <p class="legend"><span><i class="key"></i>Family doctor or nurse practitioner</span><span><i class="key alt"></i>No regular provider</span></p>
+            <p class="group">High trust in chatbots</p>
+            <div class="pair">
+              <span class="track"><span class="bar thin" style="--f:0.643"></span><span class="val">64%</span></span>
+              <span class="track"><span class="bar thin alt" style="--f:0.610"></span><span class="val">61%</span></span>
+            </div>
+            <p class="group">Other users</p>
+            <div class="pair">
+              <span class="track"><span class="bar thin" style="--f:0.299"></span><span class="val">30%</span></span>
+              <span class="track"><span class="bar thin alt" style="--f:0.284"></span><span class="val">28%</span></span>
+            </div>
+          </div>
+          <figcaption>Share who did it, adjusted for age, income and more (exploratory). The trust gap is expected: trust concerns the same advice.</figcaption>
+        </figure>
+        <p class="more"><a href="https://ssrn.com/abstract=7683188">Read the preprint</a></p>
+      </article>
+      <article class="card">
+        <p class="topic">Testing AI</p>
+        <h3 class="headline">Grading an AI scribe can take <span class="num">732 notes</span>, not 25</h3>
+        <p class="hook">Why? Most of them pay for not knowing how accurate the human checkers are.</p>
+        <figure class="chart" data-chart="testing">
+          <div class="plot" role="img" aria-label="Bar chart of notes needed per test, each risk of a wrong verdict held to 10%. Reviewers who never make a mistake: 25 notes. Reviewers who catch 60 to 100% of errors with 0 to 5% false alarms, exact rates known: up to 75. Same range; exact rates unknown: 732.">
+            <p class="axis">What is known about the reviewers</p>
+            <div class="row"><span class="lab">They never make a mistake</span><span class="track"><span class="bar" style="--f:calc(25 / 732)"></span><span class="val">25</span></span></div>
+            <div class="row"><span class="lab">They catch 60–100% of errors, 0–5% false alarms; rates known</span><span class="track"><span class="bar" style="--f:calc(75 / 732)"></span><span class="val">up to 75</span></span></div>
+            <div class="row"><span class="lab">Same range; exact rates unknown</span><span class="track"><span class="bar" style="--f:1"></span><span class="val">732</span></span></div>
+          </div>
+          <figcaption>Notes needed to tell 10% from 30% flawed notes, each wrong-verdict risk held to 10%</figcaption>
+        </figure>
+        <p class="more"><a href="https://ssrn.com/abstract=7682921">Read the preprint</a></p>
+      </article>
+      <article class="card">
+        <p class="topic">Paying for AI</p>
+        <h3 class="headline">If AI saves a BC family doctor 5 charting hours a month, pay can drop <span class="num">CAD 650</span></h3>
+        <p class="hook">Paid by the hour, going home early costs them. Fitting in 15 more visits pays more.</p>
+        <figure class="chart" data-chart="paying" data-caption="Illustrative month, 2026 base rates, before costs; hourly plans assume billed charting. One coin is about CAD 25.">
+          <div class="plot" role="img" aria-label="Bar chart of pay lost in an illustrative month when five saved hours of billed charting go to finishing earlier, at 2026 base rates: CAD 650 in British Columbia, CAD 577.50 in Alberta and CAD 400 in Ontario.">
+            <p class="axis">Family physician payment plan</p>
+            <div class="row"><span class="lab">British Columbia</span><span class="track"><span class="bar" style="--f:1"></span><span class="val">650</span></span></div>
+            <div class="row"><span class="lab">Alberta</span><span class="track"><span class="bar" style="--f:calc(577.5 / 650)"></span><span class="val">577.50</span></span></div>
+            <div class="row"><span class="lab">Ontario</span><span class="track"><span class="bar" style="--f:calc(400 / 650)"></span><span class="val">400</span></span></div>
+          </div>
+          <figcaption>Pay lost in an illustrative month, CAD, at 2026 base rates. Spent on 15 extra completed, payable visits instead, pay rises in all three, before costs.</figcaption>
+        </figure>
+        <p class="more"><span>Paper submitted to SSRN; link soon</span></p>
+      </article>
+    </div>
+    <p class="note small" id="chart-note"><a href="press.html#numbers">Full numbers and limits</a></p>
+  </section>
 
-    <article class="finding" id="chatbots">
-      <p class="topic">Patients and chatbots</p>
-      <h3>People without a regular provider showed no evidence of turning to chatbots instead of a professional more often.</h3>
-      <p>In the 2025 Canadian Digital Health Survey, an online panel run in early 2026, 42% of about 6,200 people who had used general AI chatbots for health said they had used one to seek medical advice or guidance instead of contacting a health professional. Having no regular provider, compared with having a family doctor or nurse practitioner, showed no evidence of a higher rate (−2.7 points, 90% CI −5.9 to 0.5, under the survey's own weights). People unhappy with how soon or how close care was were 4.0 and 6.2 percentage points more likely to report doing so, after adjustment. People with high trust in chatbot health information were 34.4 points more likely (95% CI 31.7 to 37.0), though a gap like that is expected, since the trust question and the outcome are about the same chatbot advice. People in the top third of self-rated eHealth literacy were 14.6 points more likely than those in the bottom third (95% CI 11.3 to 18.0), about half that (7.4) in a later check holding the other measures fixed. Trust and access are measured differently, so these numbers don't rank one above the other. People who did this were also more likely, not less, to report professional care in the past year: any walk-in or non-regular GP contact (10.4 points, 95% CI 7.7 to 13.1), emergency or urgent-care contact (7.9, 5.4 to 10.4) and regular-provider contact (3.3, 1.2 to 5.4). These are survey associations: they don't show why people turned to chatbots, or that chatbots replaced any care.</p>
-      <figure>
-        <a href="figures/chatbots-trust-access.png"><img src="figures/chatbots-trust-access.png" width="1600" height="677" alt="Three panels of chatbot substitution by access measure. High-trust users sit near 61 to 72 percent and not-high-trust users near 30 percent, whatever their access to care."></a>
-        <figcaption>Exploratory figure from the working paper. The two trust lines sit far apart in every panel, and the access differences within each line are smaller.</figcaption>
-      </figure>
-      <p class="status"><span class="pill">Preprint</span> <span>Not peer reviewed · 2025 Canadian Digital Health Survey</span> <a class="slot" href="https://ssrn.com/abstract=7683188">Read the preprint on SSRN</a></p>
-    </article>
-
-    <article class="finding" id="two-recordings">
-      <p class="topic">Testing AI scribes</p>
-      <h3>Two recordings aren't enough to pick an AI scribe.</h3>
-      <p>I re-analysed three deployed scribes on 141 public or simulated consultations. A two-recording test picked the best one 52.3% of the time and the worst one 23.8% of the time. Picking at random finds the best one 33.3% of the time. It took 20 recordings to reach 90%, and 30 when only critical errors count. A panel of AI models, not clinicians, confirmed the errors on benchmark notes, so they aren't patient harms.</p>
-      <figure>
-        <a href="figures/two-recordings.png"><img src="figures/two-recordings.png" width="1428" height="714" alt="Line chart. The chance of picking the best scribe rises from 52.3 percent at 2 recordings to 90.5 percent at 20 recordings, against 33.3 percent by chance."></a>
-        <figcaption>Any finding confirmed by the model panel, redrawn from Figure 2 of the working paper. The band shows how much the result moves when the 141 consultations are resampled; it isn't a forecast for a new clinic.</figcaption>
-      </figure>
-      <p class="status"><span class="pill">Working paper</span> <span>Not peer reviewed · Public and simulated benchmark data</span> <span class="slot" data-paper="two-recordings">Paper: not posted yet</span></p>
-    </article>
-
-    <article class="finding" id="reviewers">
-      <p class="topic">Testing the testers</p>
-      <h3>Not knowing how accurate the reviewers are can cost more than having inaccurate ones.</h3>
-      <p>Take the textbook test for error-free review: pass a tool if at most 4 of 25 notes are flagged. A tool with 30% bad notes passes about 9% of the time when review is error-free, with every error caught and no false alarms. If the reviewer catches 60% of errors and raises no false alarms, it passes about 52% of the time. To tell a tool with 10% bad notes from one with 30%, keeping each wrong decision to 10% or less, a test needs 25 notes with error-free review, and at most 75 when the reviewer's catch and false-alarm rates are known, anywhere within 60–100% and 0–5%. If you only know the rates lie somewhere in that range, it needs 732. Measuring a reviewer team once, with a bank of notes whose errors are already known, brings the expected cost to 139 notes per product, measuring notes included (though not the cost of making them), or 65 per product across 20 products, if the team catches 97% of errors with 0.5% false alarms. Each test still holds both risks to 10%; counting the small chance that the measurement itself is off, each overall risk is at most 15%. With a measuring set chosen for the worst case on the paper's accuracy grid, it's about 352 and 179. The model assumes independent notes and reviewers who are equally accurate on every tool, and the 60–100% range is an illustration: the few measured catch rates the paper cites are lower, about 25–37%, for physicians editing drafts and AI judges rather than dedicated reviewers.</p>
-      <figure>
-        <a href="figures/reviewers-pass-rate.png"><img src="figures/reviewers-pass-rate.png" width="1400" height="700" alt="Line chart. The chance that a tool with 30 percent bad notes passes falls from 52.3 percent at a 60 percent reviewer catch rate to 9.05 percent at 100 percent."></a>
-        <figcaption>Chance that a tool with 30% bad notes passes the 25-note test, by reviewer catch rate, with no false alarms or with 5%. Figure from the paper.</figcaption>
-      </figure>
-      <p class="status"><span class="pill">Preprint</span> <span>Not peer reviewed · Exact calculations on stated accuracy ranges</span> <a class="slot" href="https://ssrn.com/abstract=7682921">Read “Who checks the checkers?” on SSRN</a></p>
-    </article>
-
-    <article class="finding" id="consent">
-      <p class="topic">Patients and consent</p>
-      <h3>About 1 in 8 Ontario respondents told about an AI scribe recall only implied consent to AI tools, or never being asked.</h3>
-      <p>In a Canadian online panel, 12.8% of Ontario respondents who had been told their provider used an AI scribe said that, when asked to consent to AI tools, they typically gave only implied consent or were never asked (exploratory subset; conditional 95% interval 10.1 to 15.4). The question covers AI tools in general, not one visit, and the answers are recalled, not verified. Nationally it was 13.2%, and the share was highest at age 75 and over, at 27.8%, with a wide interval.</p>
-      <figure>
-        <a href="figures/consent-by-age.png"><img src="figures/consent-by-age.png" width="1400" height="719" alt="Dot and interval chart by age group: 9.4 percent at 16 to 34, 14.1 at 35 to 54, 13.4 at 55 to 74 and 27.8 at 75 and over."></a>
-        <figcaption>National estimates by age, with weighted percentages and conditional 95% intervals. The age comparison is exploratory.</figcaption>
-      </figure>
-      <p class="status"><span class="pill">Working paper</span> <span>Not peer reviewed · 2025 Canadian Digital Health Survey</span> <span class="slot" data-paper="consent">Paper: not posted yet</span></p>
-    </article>
-
-    <article class="finding" id="physician-pay">
-      <p class="topic">Paying for AI</p>
-      <h3>Saving a physician's time can lower their pay.</h3>
-      <p>In a worked scenario, five saved charting hours a month, used to finish earlier, cost CAD 650 under British Columbia's Longitudinal Family Physician model, CAD 577.50 under Alberta's Primary Care Physician Compensation Model and CAD 400 under Ontario's Family Health Organization Plus (less if the physician already logs a lot of indirect-care time), at their printed base rates. US Medicare pay doesn't change when service levels follow medical decision making. In the paper's schedule, using the time for extra completed, payable services raises pay in every setting, before costs. I haven't confirmed how these rules apply to any one physician's contract.</p>
-      <figure>
-        <a href="figures/scribe-pay.png"><img src="figures/scribe-pay.png" width="1428" height="561" alt="Bar chart of monthly pay lost from five saved hours: CAD 650 in British Columbia, CAD 577.50 in Alberta, CAD 400 in Ontario and USD 0 under US Medicare."></a>
-        <figcaption>Calculated from Table 1 of the working paper. The amounts change with which dates the hours fall on, and Ontario's also depends on its indirect-care allowance.</figcaption>
-      </figure>
-      <p class="status"><span class="pill">Working paper</span> <span>Not peer reviewed · Scenario on public payment rules, not observed behaviour</span> <span class="slot" data-paper="physician-pay">Paper: not posted yet</span></p>
-    </article>
-  </main>
-
-  <section class="papers" id="papers">
+  <section id="papers" class="block">
     <h2>Papers</h2>
-    <p class="note">Where each paper stands. Two are preprints on SSRN; I'll add the other's link once it's posted.</p>
-    <ul class="paper-list">
+    <ul class="papers">
       <li>
-        <cite>Who checks the checkers? The price of not knowing reviewer accuracy in AI testing</cite>
-        <span class="status"><span class="pill">Preprint</span> <span>Posted 11 Nov 2026 · Not peer reviewed · DOI <a href="https://doi.org/10.2139/ssrn.7682921">10.2139/ssrn.7682921</a></span> <a class="slot" href="https://ssrn.com/abstract=7682921">Read it on SSRN</a></span>
+        <span class="badge">Preprint</span>
+        <a class="title" href="https://ssrn.com/abstract=7682921">Who checks the checkers? The price of not knowing reviewer accuracy in AI testing</a>
+        <span class="where">SSRN, November 2026</span>
       </li>
       <li>
-        <cite>Access or reliance? Using AI chatbot advice instead of contacting a health professional among Canadian health-chatbot users</cite>
-        <span class="status"><span class="pill">Preprint</span> <span>Posted 11 Nov 2026 · Not peer reviewed · DOI <a href="https://doi.org/10.2139/ssrn.7683188">10.2139/ssrn.7683188</a></span> <a class="slot" href="https://ssrn.com/abstract=7683188">Read it on SSRN</a></span>
+        <span class="badge">Preprint</span>
+        <a class="title" href="https://ssrn.com/abstract=7683188">Access or reliance? Using AI chatbot advice instead of contacting a health professional among Canadian health-chatbot users</a>
+        <span class="where">SSRN, November 2026</span>
       </li>
       <li>
-        <cite>Who gets the time AI saves?</cite>
-        <span class="status"><span class="pill">In preparation</span> <span>When an AI scribe saves a family physician documentation time, where does the gain go under each payment design, and what does a public scribe program buy? Builds on the physician-pay finding above.</span></span>
-      </li>
-    </ul>
-  </section>
-
-  <section class="findings" id="public-data">
-    <div class="findings-head">
-      <h2>From public data</h2>
-      <p class="note">These are counts from public US government files, not papers. They haven't been peer reviewed.</p>
-    </div>
-
-    <article class="finding" id="hospital-ehr">
-      <p class="topic">Hospital records systems</p>
-      <h3>Epic is the main record system at 46% of matched US hospitals, and 37% of critical access hospitals.</h3>
-      <p>This is each hospital's main inpatient EHR, worked out by a written rule from ONC's public 2024 file. Of 4,054 hospitals that could be matched, Epic was the main system at 46.4%, Oracle Health at 20.8%, MEDITECH at 16.5% and TruBridge at 7.4%. At critical access hospitals, Epic's share was 36.7% and TruBridge's 15.5%. In Texas, 194 of 300 matched hospitals reported no Epic inpatient EHR. This shows what hospitals reported to Medicare's Promoting Interoperability program, not a full install base. The main-EHR call comes from that rule, not from a field in ONC's file. Of the 4,627 hospitals, 569 had no linked product and 4 reported only add-ons.</p>
-      <figure>
-        <a href="figures/hospital-ehr-2024.png"><img src="figures/hospital-ehr-2024.png" width="1428" height="550" alt="Bar chart of main EHR among 4,054 matched US hospitals in 2024: Epic 46.4 percent, Oracle Health 20.8, MEDITECH 16.5, TruBridge 7.4 and all others 8.8."></a>
-        <figcaption>Drawn from the counts in my table. "All others" covers 12 smaller groups, including hospitals that reported two main EHRs. Derived from ONC's public file; not an ONC product.</figcaption>
-      </figure>
-      <p class="status"><span class="pill">Public data</span> <span>A count under a written rule · Not peer reviewed · 2024 reporting year</span> <a class="slot" href="https://github.com/cadillacyz/us-hospital-ehr-table">Open the table</a></p>
-    </article>
-
-    <article class="finding" id="ai-risk-summaries">
-      <p class="topic">AI transparency rules</p>
-      <h3>53 of 216 EHR developers linked a public AI risk summary. The US duty to publish these summaries is ending.</h3>
-      <p>On 26 Oct 2026, 53 of the 216 developers certified for decision support in ONC's CHPL database linked a public summary of how they manage AI risk. The other 163 linked no summary; for those, CHPL shows its standard line that the developer "does not currently supply a Predictive DSI as part of its Health IT Module". ONC's HTI-5 final rule (91 FR 67916, published 28 Oct 2026) drops that duty from 28 Dec 2026. The 52 linked addresses (51 once a trailing slash is ignored) were recorded on 26 Oct, so a re-check from January can show which stay online. This is a count on one day. CHPL's "does not currently supply" line is its text for any listing with no summary link, not the developer's own words, and it covers only the certified software: other parties' tools can still run inside it.</p>
-      <figure>
-        <a href="figures/ai-risk-summaries.png"><img src="figures/ai-risk-summaries.png" width="1428" height="370" alt="Bar chart of 216 certified EHR developers on 26 October 2026: 53 linked a public AI risk summary and 163 linked none, which CHPL shows as not currently supplying a predictive decision-support tool as part of their certified software."></a>
-        <figcaption>Counted from ONC's public CHPL search. Six developers have a link on one listing and none on another, and they're counted as linked.</figcaption>
-      </figure>
-      <p class="status"><span class="pill">Public data</span> <span>A count on one day · Not peer reviewed · ONC CHPL, 26 Oct 2026</span> <a class="slot" href="ai-risk-summaries.html">Open the table</a></p>
-    </article>
-  </section>
-
-  <section class="data" id="data">
-    <h2>Data</h2>
-    <p class="note">Tables I've built, and the public sources behind the findings.</p>
-    <h3>Tables</h3>
-    <ul class="data-list">
-      <li>
-        <span><strong>US hospital EHR table.</strong> One row per hospital (4,627), with its main EHR in 2023 and 2024 and the rule used to choose it.</span>
-        <span class="status"><a class="slot" href="https://github.com/cadillacyz/us-hospital-ehr-table">Open the table</a></span>
+        <span class="badge muted">Submitted</span>
+        <span class="title">Who gets the time AI saves? Payment design and Canada's public AI-scribe program</span>
+        <span class="where">SSRN, link soon</span>
       </li>
       <li>
-        <span><strong>EHR developer AI risk summaries.</strong> Counts for the 53 of 216 developers that linked a summary on 26 Oct 2026, by group: how many name a tool and how many are dated. No developer is named. Re-checks are planned from January 2027.</span>
-        <span class="status"><a class="slot" href="ai-risk-summaries.html">Open the table</a></span>
+        <span class="badge muted">Registered plan</span>
+        <a class="title" href="https://osf.io/pmwgh">Grading the trends in CDC's provisional drug overdose death counts against final counts</a>
+        <span class="where">Analysis plan on OSF, November 2026 · paper in preparation</span>
       </li>
     </ul>
-    <h3>Sources</h3>
-    <ul class="data-list">
-      <li><span><a href="https://doi.org/10.5683/SP4/FXIQNS">2025 Canadian Digital Health Survey</a>, Canada Health Infoway, on Borealis. Used for the chatbot and consent findings. It's available from Borealis under its own licence, so I don't repost the rows.</span></li>
-      <li><span><a href="https://huggingface.co/datasets/ComposoAI/OmissionBench">OmissionBench</a>, a public benchmark (CC BY 4.0). Used for the two-recording finding.</span></li>
-      <li><span><a href="https://www.healthit.gov/data/datasets/certified-health-information-technology-reported-hospitals-promoting-interoperability">ONC hospital file</a>, for the EHR table, and <a href="https://chpl.healthit.gov/#/search">ONC's CHPL search</a>, for the developer count.</span></li>
-      <li><span>The reviewer and physician-pay findings are calculations, not data. Each paper will list its inputs.</span></li>
-    </ul>
+    <p class="note small"><strong>In preparation:</strong> five Canadian papers, on drug reviews, generic semaglutide, dental care costs, the Canada Health Transfer and automated decisions.</p>
   </section>
 
-  <section class="press" id="press">
-    <h2>For journalists and organizers</h2>
-    <div class="press-grid">
-      <div class="press-item wide">
-        <h3>Short bio</h3>
-        <p class="bio">Zhou Yang, PhD, is an economist in Toronto who studies how AI in health care gets tested, paid for and used. He spent four years evaluating health programs at Certilytics and earned his PhD in economics at the University of Washington.</p>
-      </div>
-      <div class="press-item">
-        <h3>What I can speak to</h3>
-        <ul>
-          <li>How many recordings a fair AI scribe test needs</li>
-          <li>Why reviewer accuracy changes what a test result means</li>
-          <li>How saved charting time affects physician pay</li>
-          <li>What Canadians report about chatbots and consent</li>
-        </ul>
-      </div>
-      <div class="press-item">
-        <h3>Before you cite a number</h3>
-        <p>Everything here is a working paper or a public-data count, and none of it has been peer reviewed. Please say so. I'm glad to walk through the limits of any figure.</p>
-      </div>
-      <div class="press-item">
-        <h3>Photo</h3>
-        <p><a href="figures/zhou-yang.jpg">Portrait (JPG, 640 × 640)</a></p>
-      </div>
-      <div class="press-item">
-        <h3>Reach me</h3>
-        <p><a href="mailto:cadillacyz@gmail.com">cadillacyz@gmail.com</a> or <a href="https://www.linkedin.com/in/zhou-yang-252661a7">LinkedIn</a></p>
-      </div>
+  <section id="data" class="block">
+    <h2>Public data tools</h2>
+    <div class="tiles">
+      <a class="tile" href="https://github.com/cadillacyz/us-hospital-ehr-table">
+        <strong>US hospital EHR table</strong>
+        <span>Main inpatient EHR, where reported, of 4,627 US hospitals in 2024.</span>
+      </a>
+      <a class="tile" href="ai-risk-summaries.html">
+        <strong>EHR developers' AI risk summaries</strong>
+        <span>Which of 216 certified developers linked a public AI risk summary, 26 Oct 2026.</span>
+      </a>
     </div>
   </section>
 
-  <section class="about" id="about">
-    <h2>About me</h2>
-    <p>Most people call me Joe. I came to Toronto from Seattle. For four years at Certilytics I worked out whether health programs really changed the use and cost of care, across more than 40 evaluations, and built cost-effectiveness and budget-impact models. Before that I worked on pricing and demand at Amazon and Oracle. My PhD in economics is from the University of Washington. <a href="cv.html">My CV</a> has the details.</p>
-    <p>Now I do independent research. I use AI tools for drafting, code and checking. I choose the questions, review the work and answer for the results.</p>
-    <p>I'd like to meet clinicians, quality teams and researchers who are trying to work out whether a change helped. I'm also looking for a role in public-sector or health care economics and data science. LinkedIn is the easiest way to reach me.</p>
+  <section id="about" class="block narrow">
+    <h2>About</h2>
+    <p>Four years at Certilytics measuring whether health programs changed the use and cost of care, and building cost-effectiveness and budget-impact models; before that, pricing and demand at Amazon and Oracle. PhD in economics, University of Washington; now independent. I use AI tools for drafting, code and checking; I choose the questions, review the work and answer for the results.</p>
+  </section>
+
+  <section id="contact" class="block narrow">
+    <h2>Contact</h2>
+    <p>Building, buying or studying AI for health care? Let's talk. I'm also looking for a role in public-sector or health care economics and data science.</p>
+    <p class="links">
+      <a href="mailto:cadillacyz@gmail.com">cadillacyz@gmail.com</a>
+      <a href="https://www.linkedin.com/in/zhou-yang-252661a7">LinkedIn</a>
+      <a href="https://orcid.org/0009-0006-5744-6769">ORCID</a>
+      <a href="press.html">Press kit</a>
+    </p>
   </section>
 
   <footer>
     <p>Survey findings use Canada Health Infoway's <a href="https://doi.org/10.5683/SP4/FXIQNS">2025 Canadian Digital Health Survey</a>. Infoway doesn't endorse this work.</p>
-    <p>Earlier work: <a href="https://pubmed.ncbi.nlm.nih.gov/32928164/">a paper in BMC Psychiatry</a> (2020) and <a href="https://patents.google.com/patent/US20230401589A1/en">a US patent application</a> (co-inventor).</p>
-    <p>Updated November 2026</p>
+    <p>Earlier work: <a href="https://pubmed.ncbi.nlm.nih.gov/32928164/">a paper in BMC Psychiatry</a> (2020) and <a href="https://patents.google.com/patent/US20230401589A1/en">a US patent application</a> (co-inventor). Updated November 2026.</p>
   </footer>
 </div>
+<script>
+/* Interactive finding charts, v5 (Mon 30 Nov 2026): headline count-ups, dot waffles, a growing grid of notes and
+   coin stacks. Plain JavaScript and CSS, no library. Without JavaScript the static v2 charts show instead.
+   Every value a reader can reach comes from the paper's own tables or figure data (sources beside each block);
+   count-ups pass through in-between numbers only while they run and always stop on the paper's value.
+   Animations start only when a chart scrolls into view. prefers-reduced-motion: final state at once, no animation. */
+(function () {
+  "use strict";
+  var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var canSee = "IntersectionObserver" in window;
+
+  /* e2 posted preprint, Figure 1, panels A-C (FIGURE-DATA.csv): model-standardized probability of using a chatbot
+     instead of contacting a professional, %, with 95% CI, and the access contrast within each trust level (Table 3).
+     Each waffle has 100 dots, one per percentage point: the lit count is the estimate rounded to a whole percent. */
+  var PATIENTS = {
+    provider: {
+      button: "Regular provider",
+      keys: ["Family doctor or nurse practitioner", "No regular provider"],
+      high: [[64.3, 62.0, 66.6], [61.0, 54.8, 67.3]],
+      other: [[29.9, 28.3, 31.5], [28.4, 24.4, 32.4]],
+      delta: { high: [-3.3, -9.9, 3.4], other: [-1.5, -5.8, 2.8] },
+      versus: "with a family doctor or nurse practitioner",
+      say: "In both trust groups, the provider difference’s 95% interval includes 0."
+    },
+    timely: {
+      button: "Timely care",
+      keys: ["Satisfied with how soon they got care", "Dissatisfied"],
+      high: [[63.7, 61.0, 66.5], [69.9, 65.6, 74.1]],
+      other: [[27.8, 25.8, 29.8], [32.4, 29.4, 35.3]],
+      delta: { high: [6.1, 1.1, 11.2], other: [4.5, 1.0, 8.1] },
+      versus: "satisfied users",
+      say: "Dissatisfied: 6.1 and 4.5 points more."
+    },
+    nearby: {
+      button: "Care nearby",
+      keys: ["Satisfied with access to care close to home", "Dissatisfied"],
+      high: [[63.4, 60.7, 66.0], [72.4, 67.9, 77.0]],
+      other: [[28.2, 26.4, 30.1], [33.5, 30.2, 36.8]],
+      delta: { high: [9.1, 3.8, 14.3], other: [5.3, 1.5, 9.0] },
+      versus: "satisfied users",
+      say: "Dissatisfied: 9.1 and 5.3 points more."
+    }
+  };
+  /* e2, Results (PDF p.10): among users (about 6,200), 42% (95% CI 40% to 43%) reported substitution. */
+  var OVERALL = [42, 40, 43];
+
+  /* T4 v2.7, Table 3: notes needed to hold both risks of a wrong verdict to 10%, true-error boundaries 10% and 30%.
+     pass = admit if flagged notes <= pass; risks = wrong admission / wrong rejection, %.
+     The grid draws one square per note. At 732, the first 75 (the most any known reviewer in the range needs) stay
+     teal and the other 657 turn violet: "at least 657 notes pay for not knowing which reviewer is grading". */
+  var TESTING = [
+    { known: true, lab: "Never wrong", n: 25, pass: 4, risks: "9.05 / 9.80",
+      say: "Perfect reviewers: 25 notes, passing the tool if 4 or fewer are flagged." },
+    { known: true, lab: "Catch 97%, 0.5% false alarms", n: 30, pass: 5, risks: "8.62 / 7.75",
+      say: "A strong team whose rates are measured: 30 notes." },
+    { known: true, lab: "Catch 80%, 5% false alarms", n: 49, pass: 9, risks: "9.84 / 7.87",
+      say: "A weaker reviewer, once measured: 49 notes." },
+    { known: true, lab: "Catch 60%, 5% false alarms", n: 75, pass: 11, risks: "9.29 / 9.11",
+      say: "The weakest reviewer in the range, once measured: 75 notes, the most any known reviewer here needs." },
+    { known: false, lab: "Somewhere in 60–90%, 0–5%", n: 432, pass: 67, risks: "9.77 / 9.99",
+      say: "Rates unknown, but catch rates above 90% ruled out: 432 notes." },
+    { known: false, lab: "Somewhere in 60–100%, 0–5%", n: 732, pass: 118, risks: "9.98 / 9.86",
+      say: "At least 657 of the 732 notes pay for not knowing which reviewer is grading.",
+      more: "For the assumed team (97% catch rate, 0.5% false alarms), measuring accuracy on a 51-note bank cuts the expected total for one product, bank included, to about 139." }
+  ];
+  var KNOWN_MAX = 75;
+
+  /* M1, Table 3 and Supplement S1 (results on the calendar): change in a family physician's pay in an illustrative
+     month when five saved hours of billed charting go to each use, CAD, 2026 base rates, before costs.
+     Ontario paid by visit: R = 0, A = CAD 668.25 (Table 3); other work changes no payment (equation 1).
+     Coin stacks: one coin per CAD 25, rounded to the nearest coin; the label always shows the exact amount. */
+  var PAYING = {
+    coin: 25,
+    modes: [
+      { key: "earlier", button: "Finishing earlier",
+        say: "Hourly pay falls; pay per visit is unchanged." },
+      { key: "paper", button: "Other paperwork",
+        say: "No change, if the paperwork is billed like the charting it replaced." },
+      { key: "visits", button: "15 more visits",
+        say: "Pay rises in every plan, most when paid by visit." }
+    ],
+    rows: [
+      { lab: "British Columbia, hourly", short: "BC, hourly", rate: "CAD 130 an hour; CAD 25 per added visit",
+        v: { earlier: [-650, "650"], paper: [0, "0"], visits: [375, "375"] } },
+      { lab: "Alberta, hourly", short: "Alberta, hourly", rate: "CAD 105 an hour plus 10% management; CAD 27.56 per added visit",
+        v: { earlier: [-577.5, "577.50"], paper: [0, "0"], visits: [413.4, "413.40"] } },
+      { lab: "Ontario, hourly", short: "Ontario, hourly", rate: "CAD 80 an hour; 30% premium on a CAD 44.55 visit, CAD 13.37",
+        v: { earlier: [-400, "400"], paper: [0, "0"], visits: [200.48, "200.48"] } },
+      { lab: "Ontario, paid by visit", short: "Ontario, per visit", rate: "Intermediate assessments (A007) at CAD 44.55; existing payable visits and billing codes unchanged; added visits completed and payable",
+        v: { earlier: [0, "0"], paper: [0, "0"], visits: [668.25, "668.25"] } }
+    ]
+  };
+
+  /* ---------- helpers ---------- */
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function one(n) { return n.toFixed(1).replace("-", "−"); }
+  function ci(a, b) { return "95% CI " + one(a) + " to " + one(b); }
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+  function whenSeen(node, fn, threshold) {
+    if (!canSee) { fn(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (x) { return x.isIntersecting; })) return;
+      io.disconnect();
+      fn();
+    }, { threshold: threshold || 0.3 });
+    io.observe(node);
+  }
+  /* Count a number from `from` to `to`; in-between frames show whole numbers, the last frame shows `final`. */
+  function countTo(node, from, to, ms, fmt, final, linear) {
+    if (node._raf) cancelAnimationFrame(node._raf);
+    if (reduce || ms <= 0 || from === to) { node.textContent = final; return; }
+    var t0 = null;
+    function frame(now) {
+      if (t0 === null) t0 = now;
+      var t = Math.min(1, (now - t0) / ms);
+      var k = linear ? t : easeOut(t);
+      if (t < 1) { node.textContent = fmt(Math.round(from + (to - from) * k)); node._raf = requestAnimationFrame(frame); }
+      else { node.textContent = final; node._raf = null; }
+    }
+    node._raf = requestAnimationFrame(frame);
+  }
+
+  /* Tooltip shared by a figure: hover (mouse), focus (keyboard), tap (touch). */
+  function tooltips(fig) {
+    var tip = el("div", "tip");
+    tip.setAttribute("role", "status");
+    tip.hidden = true;
+    fig.appendChild(tip);
+    var pinned = null;
+    function show(row) {
+      var t = row.getAttribute("data-tip");
+      if (!t) return;
+      tip.textContent = "";
+      t.split("\n").forEach(function (line, i) { tip.appendChild(el(i ? "span" : "strong", null, line)); });
+      tip.hidden = false;
+      var top = row.offsetTop + row.offsetHeight + 6;
+      if (top + tip.offsetHeight > fig.offsetHeight + 40) top = Math.max(0, row.offsetTop - tip.offsetHeight - 6);
+      tip.style.top = top + "px";
+    }
+    function hide() { tip.hidden = true; pinned = null; }
+    fig.addEventListener("pointerover", function (e) {
+      var row = e.target.closest("[data-tip]");
+      if (row && e.pointerType === "mouse") show(row);
+    });
+    fig.addEventListener("pointerout", function (e) {
+      if (e.pointerType === "mouse" && !pinned && !fig.contains(e.relatedTarget)) hide();
+    });
+    fig.addEventListener("click", function (e) {
+      var row = e.target.closest("[data-tip]");
+      if (!row) return;
+      if (pinned === row) { hide(); return; }
+      show(row); pinned = row;
+    });
+    fig.addEventListener("focusin", function (e) { if (e.target.hasAttribute("data-tip")) show(e.target); });
+    fig.addEventListener("focusout", function (e) { if (!fig.contains(e.relatedTarget)) hide(); });
+    fig.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
+    document.addEventListener("click", function (e) { if (!fig.contains(e.target)) hide(); });
+    return { hide: hide };
+  }
+
+  function segmented(label, items, current, onPick) {
+    var wrap = el("div", "ctl");
+    wrap.setAttribute("role", "group");
+    wrap.setAttribute("aria-label", label);
+    var visible = el("span", "ctl-label", label);
+    visible.setAttribute("aria-hidden", "true");
+    wrap.appendChild(visible);
+    var buttons = items.map(function (it) {
+      var b = el("button", "seg", it.button);
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(it.key === current));
+      b.addEventListener("click", function () {
+        buttons.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        onPick(it.key);
+      });
+      wrap.appendChild(b);
+      return b;
+    });
+    return wrap;
+  }
+
+  /* ---------- headline numbers count up when they scroll into view ---------- */
+  function headlines() {
+    Array.prototype.forEach.call(document.querySelectorAll(".card .headline .num"), function (span) {
+      var text = span.textContent;
+      var m = text.match(/^(\D*)(\d+)(.*)$/);
+      if (!m) return;
+      var target = Number(m[2]);
+      span.textContent = "";
+      var sr = el("span", "sr-only", text);
+      var vis = el("span");
+      vis.setAttribute("aria-hidden", "true");
+      var digits = el("span", "digits", m[2]);
+      digits.style.minWidth = m[2].length + "ch";
+      vis.appendChild(document.createTextNode(m[1]));
+      vis.appendChild(digits);
+      vis.appendChild(document.createTextNode(m[3]));
+      span.appendChild(sr);
+      span.appendChild(vis);
+      if (reduce || !canSee) return;
+      var h = span.closest(".headline");
+      if (h.getBoundingClientRect().top < window.innerHeight * 0.9) {
+        countTo(digits, 0, target, target > 20 ? 1200 : 700, String, m[2]);
+        return;
+      }
+      digits.textContent = "0";
+      /* Start when the card comes into view, so a fast scroll past the headline still ends on the paper's number. */
+      whenSeen(h.closest(".card") || h, function () { countTo(digits, 0, target, target > 20 ? 1200 : 700, String, m[2]); }, 0.12);
+    });
+  }
+
+  /* ---------- cards rise in, staggered, and lift on hover (CSS) ---------- */
+  function cardsRise() {
+    var cards = document.querySelectorAll(".cards .card");
+    if (reduce || !canSee || !cards.length) return;
+    var below = Array.prototype.filter.call(cards, function (c) { return c.getBoundingClientRect().top > window.innerHeight; });
+    below.forEach(function (c) { c.classList.add("rise"); });
+    below.forEach(function (c, i) {
+      whenSeen(c, function () {
+        c.style.transitionDelay = (i % 3) * 110 + "ms";
+        c.classList.remove("rise");
+        setTimeout(function () { c.style.transitionDelay = ""; c.classList.add("settled"); }, 900 + (i % 3) * 110);
+      }, 0.08);
+    });
+    Array.prototype.forEach.call(cards, function (c) { if (below.indexOf(c) < 0) c.classList.add("settled"); });
+  }
+
+  /* ---------- patients: dot waffles ---------- */
+  function waffle(extra) {
+    var w = el("div", "waffle" + (extra ? " " + extra : ""));
+    w.setAttribute("aria-hidden", "true");
+    var dots = [];
+    for (var r = 0; r < 10; r++) {
+      for (var c = 0; c < 10; c++) {
+        var d = el("i");
+        w.appendChild(d);
+        dots.push({ d: d, r: r, c: c });
+      }
+    }
+    /* Fill from the bottom row up, left to right. */
+    var order = dots.slice().sort(function (a, b) { return (b.r - a.r) || (a.c - b.c); }).map(function (x) { return x.d; });
+    return { node: w, order: order, lit: 0 };
+  }
+  function setLit(w, n, stepMs, baseMs) {
+    var prev = w.lit;
+    w.lit = n;
+    for (var k = 0; k < 100; k++) {
+      var d = w.order[k], on = k < n;
+      if (d.classList.contains("on") === on) continue;
+      var delay = reduce ? 0 : (baseMs || 0) + Math.abs(k - (on ? prev : n)) * stepMs;
+      d.style.transitionDelay = delay + "ms";
+      d.classList.toggle("on", on);
+    }
+  }
+
+  function patients(fig) {
+    var mode = "provider", started = false, tips;
+    var plot = el("div", "plot pat");
+    plot.setAttribute("role", "group");
+    plot.setAttribute("aria-label", "Waffle charts: share of health-chatbot users who used a chatbot instead of a professional, 100 dots per group");
+
+    var all = el("div", "pat-all");
+    all.tabIndex = 0;
+    all.setAttribute("role", "img");
+    var allLine = "All users: " + OVERALL[0] + "% (95% CI " + OVERALL[1] + " to " + OVERALL[2] + ")";
+    all.setAttribute("aria-label", allLine);
+    all.setAttribute("data-tip", allLine + "\nAbout 6,200 health-chatbot users, weighted.");
+    var allW = waffle("w-all");
+    var allText = el("p", "all-text");
+    var allNum = el("span", "allnum", reduce ? OVERALL[0] + "%" : "0%");
+    allText.appendChild(allNum);
+    allText.appendChild(el("span", null, "of all users did it"));
+    all.appendChild(allW.node);
+    all.appendChild(allText);
+    plot.appendChild(all);
+
+    var title = el("p", "ctitle", "About twice as common with high trust in chatbots");
+    var legend = el("p", "legend");
+    var keys = [el("span"), el("span")];
+    keys.forEach(function (k, i) { legend.appendChild(k); k.appendChild(el("i", i ? "key alt" : "key")); k.appendChild(el("b")); });
+    plot.appendChild(title);
+    plot.appendChild(legend);
+
+    var grid = el("div", "wgrid");
+    var cells = {};
+    [["high", "High trust in chatbots"], ["other", "Other users"]].forEach(function (g) {
+      grid.appendChild(el("p", "group", g[1]));
+      cells[g[0]] = [0, 1].map(function (i) {
+        var cell = el("div", "wcell" + (i ? " alt" : ""));
+        cell.tabIndex = 0;
+        cell.setAttribute("role", "img");
+        var w = waffle();
+        var val = el("span", "val", "0%");
+        cell.appendChild(w.node);
+        cell.appendChild(val);
+        grid.appendChild(cell);
+        return { cell: cell, w: w, val: val, group: g[1], shown: 0 };
+      });
+    });
+    plot.appendChild(grid);
+
+    var say = el("p", "say");
+    say.setAttribute("aria-live", "polite");
+
+    function draw() {
+      var d = PATIENTS[mode];
+      keys.forEach(function (k, i) { k.querySelector("b").textContent = d.keys[i]; });
+      ["high", "other"].forEach(function (g) {
+        cells[g].forEach(function (c, i) {
+          var x = d[g][i];
+          var n = Math.round(x[0]);
+          var line = c.group + ", " + d.keys[i].charAt(0).toLowerCase() + d.keys[i].slice(1) + ": " + one(x[0]) + "% (" + ci(x[1], x[2]) + ")";
+          var extra = "";
+          if (i === 1) {
+            var dd = d.delta[g];
+            extra = "\n" + one(Math.abs(dd[0])) + " points " + (dd[0] < 0 ? "lower" : "higher") + " than " + d.versus + " (" + ci(dd[1], dd[2]) + ")";
+          }
+          c.cell.setAttribute("data-tip", line + extra + "\nAdjusted model estimate, exploratory. Group sizes are not published.");
+          c.cell.setAttribute("aria-label", line + extra.replace("\n", "; "));
+          if (started) {
+            setLit(c.w, n, 14);
+            countTo(c.val, c.shown, n, 520, function (v) { return v + "%"; }, n + "%");
+            c.shown = n;
+          }
+        });
+      });
+      say.textContent = d.say;
+      if (tips) tips.hide();
+    }
+
+    /* The "All users" waffle and the 2x2 grid start independently, each when it comes into view, so jumping or
+       tabbing straight to the grid still lights it. A toggle before either is seen starts the grid at once. */
+    var allDone = false;
+    function startAll() {
+      if (allDone) return;
+      allDone = true;
+      var stepMs = reduce ? 0 : 22;
+      setLit(allW, OVERALL[0], stepMs);
+      countTo(allNum, 0, OVERALL[0], OVERALL[0] * stepMs, function (v) { return v + "%"; }, OVERALL[0] + "%", true);
+    }
+    function startGrid() {
+      if (started) return;
+      started = true;
+      draw();
+    }
+
+    var ctl = segmented("Compare by", Object.keys(PATIENTS).map(function (k) { return { key: k, button: PATIENTS[k].button }; }), mode,
+      function (k) { mode = k; started = true; draw(); });
+    return {
+      ctl: ctl, plot: plot, say: say, draw: draw,
+      after: function () {
+        tips = tooltips(fig);
+        if (reduce) { startAll(); startGrid(); return; }
+        whenSeen(all, startAll, 0.5);
+        whenSeen(grid, startGrid, 0.2);
+      }
+    };
+  }
+
+  /* ---------- testing: a growing grid of notes ---------- */
+  function testing(fig) {
+    var N = 732, MAXC = 28, MAXR = 27;
+    var step = TESTING.length, shown = 0, pitch = 10, playing = null, seen = false, tips;
+    var plot = el("div", "plot nplot");
+    plot.setAttribute("role", "group");
+    plot.setAttribute("aria-label", "Notes needed per test, by what is known about the reviewers");
+
+    var head = el("div", "nhead");
+    var num = el("p", "nnum");
+    num.setAttribute("aria-hidden", "true");
+    var count = el("span", "ncount", "0");
+    num.appendChild(count);
+    num.appendChild(el("span", "nunit", " notes"));
+    var caseLab = el("p", "ncase");
+    head.appendChild(num);
+    head.appendChild(caseLab);
+    plot.appendChild(head);
+
+    var gridEl = el("div", "ngrid");
+    gridEl.tabIndex = 0;
+    gridEl.setAttribute("role", "img");
+    var ghost = el("span", "ghost");
+    gridEl.appendChild(ghost);
+    var cells = [];
+    for (var i = 0; i < N; i++) { var c = el("i"); gridEl.appendChild(c); cells.push(c); }
+    plot.appendChild(gridEl);
+
+    var legend = el("p", "legend nlegend");
+    var k1 = el("span"); k1.appendChild(el("i", "key")); k1.appendChild(el("b", null, "Known rates: at most 75 notes"));
+    var k2 = el("span"); k2.appendChild(el("i", "key alt")); k2.appendChild(el("b", null, "At least 657: paying for not knowing"));
+    legend.appendChild(k1);
+    legend.appendChild(k2);
+    plot.appendChild(legend);
+
+    var ctl = el("div", "ctl slider");
+    var id = "testing-step";
+    var lab = el("label", "ctl-label", "What is known about the reviewers");
+    lab.htmlFor = id;
+    var input = el("input");
+    input.type = "range"; input.id = id; input.min = "1"; input.max = String(TESTING.length); input.step = "1";
+    ctl.appendChild(lab);
+    ctl.appendChild(input);
+    var say = el("p", "say");
+    say.setAttribute("aria-live", "polite");
+
+    function layout() {
+      var w = gridEl.clientWidth || 280;
+      pitch = Math.max(6, Math.floor(w / MAXC));
+      gridEl.style.setProperty("--cell", (pitch - 2) + "px");
+      gridEl.style.height = (MAXR * pitch) + "px";
+      ghost.style.width = (MAXC * pitch - 2) + "px";
+      ghost.style.height = (MAXR * pitch - 2) + "px";
+      place(shown, shown, false);
+    }
+    function place(n, prev, animate) {
+      var cols = Math.ceil(Math.sqrt(Math.max(n, 1)));
+      var grow = Math.max(1, n - prev);
+      var last = TESTING[TESTING.length - 1];
+      var split = n === last.n;
+      for (var j = 0; j < N; j++) {
+        var c = cells[j], on = j < n;
+        c.style.setProperty("--x", (j % cols) * pitch + "px");
+        c.style.setProperty("--y", Math.floor(j / cols) * pitch + "px");
+        c.style.transitionDelay = animate && on && j >= prev ? Math.round((j - prev) * Math.min(14, 650 / grow)) + "ms" : "0ms";
+        c.classList.toggle("on", on);
+        c.classList.toggle("extra", split && j >= KNOWN_MAX);
+      }
+    }
+    function draw(animate) {
+      var t = TESTING[step - 1];
+      var prev = shown;
+      shown = t.n;
+      place(shown, prev, animate && !reduce);
+      countTo(count, prev, shown, animate ? 600 : 0, String, String(shown));
+      caseLab.textContent = (t.known ? "Rates known" : "Rates known only as a range") + " · " + t.lab;
+      legend.style.visibility = step === TESTING.length ? "visible" : "hidden";
+      input.value = String(step);
+      input.setAttribute("aria-valuetext", t.lab + ": " + t.n + " notes");
+      gridEl.setAttribute("aria-label", t.n + " notes needed. " + (t.known ? "Rates known: " : "Rates known only as a range: ") + t.lab);
+      gridEl.setAttribute("data-tip", t.n + " notes\nPass if " + t.pass + " or fewer are flagged\nWrong admission / rejection risk: " + t.risks + "%" + (t.more ? "\n" + t.more : ""));
+      say.textContent = t.say;
+      if (tips) tips.hide();
+    }
+    function stop() { if (playing) { clearInterval(playing); playing = null; } }
+    /* Any slider use cancels autoplay, including autoplay still waiting for the chart to come into view. */
+    var touched = false;
+    function takeOver() { touched = true; stop(); }
+    input.addEventListener("input", function () { takeOver(); step = Number(input.value); draw(true); });
+    input.addEventListener("pointerdown", takeOver);
+    input.addEventListener("keydown", takeOver);
+    function play() {
+      if (reduce) { step = TESTING.length; draw(false); return; }
+      step = 1; draw(true);
+      playing = setInterval(function () {
+        if (step >= TESTING.length) { stop(); return; }
+        step += 1; draw(true);
+      }, 1000);
+    }
+    /* Before the chart is seen it shows the final case, empty; it plays once on view. */
+    caseLab.textContent = "";
+    input.value = String(step);
+    input.setAttribute("aria-valuetext", TESTING[step - 1].lab + ": " + TESTING[step - 1].n + " notes");
+    say.textContent = TESTING[step - 1].say;
+    legend.style.visibility = "hidden";
+    return {
+      ctl: ctl, plot: plot, say: say, draw: function () {},
+      after: function () {
+        tips = tooltips(fig);
+        layout();
+        window.addEventListener("resize", function () { layout(); });
+        if (reduce) { play(); return; }
+        whenSeen(gridEl, function () {
+          seen = true;
+          if (!touched) play();
+          else if (!shown) draw(true); /* touched before view without a change: show the chosen case */
+        }, 0.3);
+      }
+    };
+  }
+
+  /* ---------- paying: coin stacks ---------- */
+  function paying(fig) {
+    var mode = "earlier", started = false, tips;
+    var MAXC = 27, PITCH = 3, COIN_H = 10;
+    var HALF = MAXC * PITCH + COIN_H, H = 2 * HALF;
+    var plot = el("div", "plot coinplot");
+    plot.setAttribute("role", "group");
+    plot.setAttribute("aria-label", "Change in a family physician's pay in an illustrative month, by payment plan");
+    plot.appendChild(el("p", "axis", "Change in pay, CAD"));
+    var wrap = el("div", "coins");
+    var cols = PAYING.rows.map(function (p) {
+      var col = el("div", "ccol");
+      col.tabIndex = 0;
+      col.setAttribute("role", "img");
+      var amt = el("span", "camt", "0");
+      amt.setAttribute("aria-hidden", "true");
+      var stack = el("div", "cstack");
+      stack.setAttribute("aria-hidden", "true");
+      stack.style.height = H + "px";
+      stack.style.setProperty("--mid", HALF + "px");
+      var lab = el("span", "clab", p.short);
+      lab.setAttribute("aria-hidden", "true");
+      col.appendChild(amt);
+      col.appendChild(stack);
+      col.appendChild(lab);
+      wrap.appendChild(col);
+      return { p: p, col: col, amt: amt, stack: stack, coins: [], v: 0 };
+    });
+    plot.appendChild(wrap);
+    var say = el("p", "say");
+    say.setAttribute("aria-live", "polite");
+
+    function fmt(v) { return v < 0 ? "−" + Math.abs(v) : v > 0 ? "+" + v : "0"; }
+    function exact(v, shown) { return v < 0 ? "−" + shown : v > 0 ? "+" + shown : "0"; }
+    function restack(c, v, animate) {
+      c.coins.forEach(function (old) {
+        if (!animate || !old.animate) { old.remove(); return; }
+        var a = old.animate([{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(10px) scale(0.8)" }],
+          { duration: 220, easing: "ease-in", fill: "forwards" });
+        a.onfinish = function () { old.remove(); };
+      });
+      c.coins = [];
+      var k = Math.round(Math.abs(v) / PAYING.coin);
+      for (var j = 0; j < k; j++) {
+        var coin = el("span", "coin" + (v < 0 ? " loss" : ""));
+        var top = v < 0 ? H - COIN_H - j * PITCH : HALF - COIN_H - j * PITCH;
+        coin.style.top = top + "px";
+        coin.style.zIndex = String(j + 1);
+        c.stack.appendChild(coin);
+        c.coins.push(coin);
+        if (!animate || !coin.animate) continue;
+        if (v > 0) {
+          /* Gains drop in from above and stack up, bottom coin first. */
+          coin.animate([{ transform: "translateY(-46px)", opacity: 0 }, { transform: "translateY(3px)", opacity: 1, offset: 0.75 }, { transform: "translateY(0)", opacity: 1 }],
+            { duration: 420, delay: 180 + j * 26, easing: "cubic-bezier(.3,.7,.4,1)", fill: "backwards" });
+        } else {
+          /* Losses fall out of the stack at the zero line into a pile below, top of the pile last. */
+          var fall = HALF - COIN_H - top;
+          coin.animate([{ transform: "translateY(" + fall + "px)", opacity: 1 }, { transform: "translateY(0)", opacity: 1, offset: 0.8 }, { transform: "translateY(-3px)", opacity: 1, offset: 0.9 }, { transform: "translateY(0)", opacity: 1 }],
+            { duration: 520, delay: 180 + j * 26, easing: "cubic-bezier(.55,0,.85,.4)", fill: "backwards" });
+        }
+      }
+      return k;
+    }
+    function draw() {
+      cols.forEach(function (c) {
+        var pair = c.p.v[mode], v = pair[0], shown = pair[1];
+        var words = v < 0 ? "pay falls CAD " + shown : v > 0 ? "pay rises CAD " + shown : "no change";
+        c.col.setAttribute("aria-label", c.p.lab + ": " + words);
+        c.col.setAttribute("data-tip", c.p.lab + ": " + words + "\n" + c.p.rate);
+        if (!started) return;
+        var k = restack(c, v, !reduce);
+        countTo(c.amt, Math.round(c.v), Math.round(v), 180 + k * 26 + 420, fmt, exact(v, shown));
+        c.v = v;
+      });
+      var m = PAYING.modes.filter(function (x) { return x.key === mode; })[0];
+      say.textContent = m.say;
+      if (tips) tips.hide();
+    }
+    var ctl = segmented("The five saved hours go to", PAYING.modes, mode, function (k) { mode = k; draw(); });
+    return {
+      ctl: ctl, plot: plot, say: say, draw: draw,
+      after: function () {
+        tips = tooltips(fig);
+        if (reduce) { started = true; draw(); return; }
+        whenSeen(wrap, function () { started = true; draw(); }, 0.35);
+      }
+    };
+  }
+
+  /* ---------- wire up ---------- */
+  var BUILD = { patients: patients, testing: testing, paying: paying };
+  var live = 0;
+  Array.prototype.forEach.call(document.querySelectorAll("figure.chart[data-chart]"), function (fig) {
+    try {
+      var make = BUILD[fig.getAttribute("data-chart")];
+      if (!make) return;
+      var c = make(fig);
+      c.draw();
+      var old = fig.querySelector(".plot");
+      var cap = fig.querySelector("figcaption");
+      fig.insertBefore(c.ctl, old);
+      fig.replaceChild(c.plot, old);
+      fig.insertBefore(c.say, cap);
+      if (cap && fig.getAttribute("data-caption")) cap.textContent = fig.getAttribute("data-caption");
+      fig.classList.add("is-live");
+      if (reduce) fig.classList.add("is-still");
+      live += 1;
+      c.after();
+    } catch (err) {
+      /* Leave the static chart in place. */
+    }
+  });
+  try { headlines(); } catch (err) { /* headline keeps its static text */ }
+  try { cardsRise(); } catch (err) { /* cards stay as they are */ }
+  var note = document.getElementById("chart-note");
+  if (live && note) note.insertBefore(document.createTextNode("Tap or hover a chart for details. "), note.firstChild);
+})();
+</script>
 </body>
 </html>

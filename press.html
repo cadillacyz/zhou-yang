@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Press kit · Joe (Zhou) Yang, PhD</title>
+<meta name="description" content="Bio, photo, topics and the full numbers, with their limits, for journalists and organizers.">
+<meta property="og:title" content="Press kit · Joe (Zhou) Yang, PhD">
+<meta property="og:type" content="profile">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:wght@400;500;600&display=swap">
+<style>
+/* Redesign, Mon 30 Nov 2026: one column, a short first screen, three findings as big numbers with a small chart each,
+   then a compact list. One accent colour (teal). Light and dark; the paper figures on the press page keep a white frame. */
+:root {
+  color-scheme: light dark;
+  --bg: #fbfbf8;
+  --paper: #ffffff;
+  --ink: #17221f;
+  --muted: #5a6762;
+  --rule: #e2e7e4;
+  --axis: #c3ccc8;
+  --accent: #0b6b5f;
+  --accent-hover: #095a50;
+  --accent-soft: #e9f3f0;
+  --on-accent: #ffffff;
+  --bar: #008a75;
+  --bar-2: #6250d6;
+  --loss: #c4512a;
+  --shadow: rgba(15, 40, 35, 0.34);
+  --figure-bg: #ffffff;
+  --display: "Spectral", Georgia, "Times New Roman", serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1513;
+    --paper: #161e1b;
+    --ink: #e4ebe8;
+    --muted: #a3b1ab;
+    --rule: #2a3531;
+    --axis: #4b5854;
+    --accent: #5ec4b1;
+    --accent-hover: #86d6c7;
+    --accent-soft: #1b2d29;
+    --on-accent: #08201b;
+    --bar: #2fa392;
+    --bar-2: #9085e9;
+    --loss: #d9744c;
+    --shadow: rgba(0, 0, 0, 0.75);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+img { max-width: 100%; }
+p, h1, h2, h3, ul, figure { margin: 0; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, .btn:focus-visible, .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.wrap {
+  max-width: 1040px;
+  margin-inline: auto;
+  padding: 72px max(20px, env(safe-area-inset-right, 0px)) 48px max(20px, env(safe-area-inset-left, 0px));
+  display: grid;
+  gap: 96px;
+}
+
+/* First screen */
+.hero { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 48px; align-items: center; max-width: 860px; }
+.photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 1px solid var(--rule); background: var(--paper); }
+.hero-text { display: grid; gap: 14px; min-width: 0; }
+h1 { font-family: var(--display); font-weight: 500; font-size: clamp(2rem, 8.4vw, 3.5rem); line-height: 1.05; letter-spacing: -0.015em; }
+.byline { color: var(--muted); font-size: 1rem; }
+.lede { font-family: var(--display); font-size: clamp(1.375rem, 3vw, 1.75rem); line-height: 1.35; text-wrap: balance; max-width: 34ch; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+.btn {
+  display: inline-block; min-width: 108px; text-align: center;
+  padding: 10px 20px; border-radius: 999px; border: 1.5px solid var(--accent);
+  font-weight: 600; font-size: 0.9875rem; text-decoration: none; color: var(--accent); background: var(--paper);
+}
+.btn.primary { background: var(--accent); color: var(--on-accent); }
+.btn:hover { background: var(--accent-soft); }
+.btn.primary:hover { background: var(--accent-hover); }
+
+/* Sections */
+.block { display: grid; gap: 28px; }
+.block.narrow { max-width: 68ch; gap: 16px; }
+.head { display: grid; gap: 6px; }
+h2 { font-family: var(--display); font-weight: 500; font-size: 2rem; line-height: 1.2; }
+.note { color: var(--muted); }
+.note.small { font-size: 0.9375rem; max-width: 80ch; }
+
+/* Findings as three cards */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.card { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 28px 26px 24px; display: grid; gap: 12px; align-content: start; }
+.topic { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.big { font-family: var(--body); font-weight: 600; font-size: 3.25rem; line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
+.unit { display: block; margin-top: 8px; font-family: var(--body); font-weight: 500; font-size: 1rem; letter-spacing: 0; color: var(--muted); }
+.card > p:not(.topic):not(.big):not(.more) { font-size: 1rem; line-height: 1.55; }
+.more { margin-top: auto; padding-top: 6px; font-weight: 600; font-size: 0.9375rem; color: var(--muted); }
+.more a::after { content: " \2192"; }
+
+/* v4: each card leads with a one-line headline (its number in the accent colour) and a short hook. */
+.card .headline { font-family: var(--body); font-weight: 600; font-size: 1.5rem; line-height: 1.22; letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
+.card .headline .num { color: var(--accent); }
+.card .hook { color: var(--ink); }
+@media (max-width: 640px) { .card .headline { font-size: 1.375rem; } }
+
+/* Card charts: horizontal bars drawn in HTML, one series, every value labelled at the bar tip. */
+.chart { display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.chart .plot { display: grid; gap: 7px; }
+.chart .axis { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.chart .group { font-size: 0.8125rem; font-weight: 600; color: var(--ink); margin-top: 3px; }
+.chart .row { display: grid; gap: 2px; }
+.chart .lab { font-size: 0.8125rem; line-height: 1.35; color: var(--muted); }
+.chart .track { display: flex; align-items: center; gap: 8px; min-height: 18px; border-left: 1px solid var(--axis); }
+.chart .bar { flex: none; display: block; height: 14px; width: calc((100% - 4.75rem) * var(--f)); min-width: 3px; background: var(--bar); border-radius: 0 4px 4px 0; }
+.chart .val { font-size: 0.875rem; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.chart .ctitle { font-size: 0.9375rem; font-weight: 600; line-height: 1.35; color: var(--ink); }
+.chart .legend { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 0.8125rem; line-height: 1.4; color: var(--muted); }
+.chart .legend span { display: inline-flex; align-items: center; gap: 6px; }
+.chart .legend b { font-weight: inherit; }
+.chart .key { display: inline-block; flex: none; width: 12px; height: 10px; border-radius: 0 3px 3px 0; background: var(--bar); }
+.chart .key.alt, .chart .bar.alt { background: var(--bar-2); }
+.chart .pair { display: grid; gap: 2px; border-left: 1px solid var(--axis); }
+.chart .pair .track { border-left: 0; min-height: 14px; }
+.chart .bar.thin { height: 10px; }
+.chart figcaption { font-size: 0.8125rem; line-height: 1.45; color: var(--muted); }
+
+/* v3: interactive charts. charts.js builds these; without JavaScript the static bars above show. */
+.chart.is-live { position: relative; }
+.chart .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.chart .ctl-label { width: 100%; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.chart .seg { font: inherit; font-size: 0.8125rem; line-height: 1.2; min-height: 34px; padding: 6px 11px; border: 1px solid var(--axis); border-radius: 999px; background: var(--paper); color: var(--ink); cursor: pointer; }
+.chart .seg:hover { border-color: var(--accent); }
+.chart .seg[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.chart .seg:focus-visible, .chart [data-tip]:focus-visible, .chart input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chart .slider { display: grid; gap: 2px; }
+.chart .slider input { width: 100%; min-height: 30px; margin: 2px 0 0; accent-color: var(--accent); cursor: pointer; }
+.chart .say { font-size: 0.8125rem; line-height: 1.45; color: var(--ink); min-height: 2.9em; }
+.chart[data-chart="testing"] .say { min-height: 4.35em; }
+.chart.is-live .legend { min-height: 2.8em; align-content: flex-start; }
+.chart [data-tip] { cursor: pointer; border-radius: 4px; }
+.chart.is-live .row:hover .lab { color: var(--ink); }
+.chart .row.is-off .lab { opacity: 0.5; }
+.chart .row.is-off .bar { min-width: 0; }
+.chart .row.is-now .lab { color: var(--ink); font-weight: 600; }
+.chart[data-chart="testing"] .row:not(.is-now):not(.is-off) .bar { opacity: 0.5; }
+.chart .dtrack { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+.chart .dtrack .half { display: flex; align-items: center; gap: 6px; min-width: 0; height: 18px; }
+.chart .dtrack .neg { justify-content: flex-end; border-right: 1px solid var(--axis); }
+.chart .dtrack .bar { width: calc((100% - 4.25rem) * var(--f)); min-width: 0; }
+.chart .dtrack .neg .bar { border-radius: 4px 0 0 4px; }
+.chart .bar.loss { background: var(--loss); }
+.chart .tip { position: absolute; left: 0; right: 0; z-index: 3; display: grid; gap: 2px; padding: 8px 10px; border-radius: 8px; background: var(--ink); color: var(--bg); font-size: 0.8125rem; line-height: 1.4; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18); pointer-events: none; }
+.chart .tip[hidden] { display: none; }
+.chart .tip strong { font-weight: 600; }
+.chart.is-live .bar { transition: width 0.65s cubic-bezier(0.22, 0.8, 0.24, 1), opacity 0.3s; }
+.chart.is-live .val { transition: opacity 0.3s; }
+.chart.is-pre .bar { width: 0 !important; }
+.chart.is-pre .val { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .chart.is-live .bar, .chart.is-live .val { transition: none; }
+}
+
+/* v5: fancier motion. Headline count-ups, dot waffles, a growing grid of notes, coin stacks; cards rise in and lift. */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.card .headline .num .digits { display: inline-block; text-align: right; font-variant-numeric: tabular-nums; }
+.cards .card { transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease, box-shadow 0.3s ease; }
+.cards .card.rise { transform: translateY(22px); opacity: 0.35; }
+@media (hover: hover) {
+  .cards .card.settled { transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease; }
+  .cards .card.settled:hover { transform: translateY(-4px); box-shadow: 0 18px 34px -20px var(--shadow); }
+}
+.chart .pat-all { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; align-items: center; }
+.chart .all-text { display: grid; gap: 4px; font-size: 0.8125rem; line-height: 1.35; color: var(--muted); }
+.chart .allnum { font-size: 1.75rem; font-weight: 600; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.chart .waffle { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2px; }
+.chart .waffle i { display: block; aspect-ratio: 1; border-radius: 50%; background: var(--rule); transform: scale(0.6); transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease; }
+.chart .waffle i.on { background: var(--dot, var(--bar)); transform: scale(1); }
+.chart .w-all { --dot: var(--ink); }
+.chart .wgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; }
+.chart .wgrid .group { grid-column: 1 / -1; }
+.chart .wcell { display: grid; gap: 4px; }
+.chart .wcell.alt { --dot: var(--bar-2); }
+.chart .wcell .val, .chart .camt { font-variant-numeric: tabular-nums; }
+.chart .nnum { line-height: 1; }
+.chart .ncount { font-size: 2rem; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.chart .nunit { font-size: 0.9375rem; font-weight: 600; color: var(--muted); }
+.chart .ncase { min-height: 2.9em; font-size: 0.8125rem; line-height: 1.45; color: var(--muted); }
+.chart .ngrid { position: relative; width: 100%; }
+.chart .ngrid .ghost { position: absolute; left: -1px; top: -1px; border: 1px dashed var(--axis); border-radius: 3px; pointer-events: none; }
+.chart .ngrid i { position: absolute; left: 0; top: 0; width: var(--cell, 8px); height: var(--cell, 8px); border-radius: 2px; background: var(--bar); opacity: 0;
+  transform: translate(var(--x, 0px), var(--y, 0px)) scale(0.2); transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.3s ease, background-color 0.5s ease; }
+.chart .ngrid i.on { opacity: 1; transform: translate(var(--x, 0px), var(--y, 0px)) scale(1); }
+.chart .ngrid i.extra { background: var(--bar-2); }
+.chart .nlegend { min-height: 2.8em; }
+.chart .coins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.chart .ccol { display: grid; align-content: start; justify-items: center; gap: 4px; padding-block: 2px; text-align: center; }
+.chart .camt { font-size: 0.8125rem; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.chart .cstack { position: relative; width: 100%; }
+.chart .cstack::before { content: ""; position: absolute; left: 0; right: 0; top: var(--mid); border-top: 1px solid var(--axis); }
+.chart .coin { position: absolute; left: calc(50% - 20px); width: 40px; height: 10px; border-radius: 50%; background: var(--bar);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 1px 0 rgba(0, 0, 0, 0.12); }
+.chart .coin.loss { background: var(--loss); }
+.chart .clab { font-size: 0.75rem; line-height: 1.3; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+  .cards .card, .cards .card.settled { transition: none; }
+  .cards .card.settled:hover { transform: none; }
+  .chart .waffle i, .chart .ngrid i { transition: none; }
+}
+
+/* Papers */
+.papers { list-style: none; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--rule); max-width: 860px; }
+.papers li { display: grid; grid-template-columns: 132px minmax(0, 1fr); column-gap: 18px; row-gap: 2px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.papers .badge { grid-row: 1 / span 2; align-self: start; justify-self: start; margin-top: 3px; }
+.papers .title { font-weight: 500; }
+.papers a.title { color: var(--ink); text-decoration-color: var(--rule); }
+.papers a.title:hover { color: var(--accent); }
+.papers .where { color: var(--muted); font-size: 0.9375rem; }
+.badge { font-size: 0.75rem; font-weight: 600; line-height: 1.5; padding: 2px 10px; border-radius: 999px; background: var(--accent); color: var(--on-accent); white-space: nowrap; }
+.badge.muted { background: var(--paper); color: var(--accent); border: 1px solid var(--accent); padding: 1px 9px; }
+
+/* Public data tools */
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 860px; }
+.tile { display: grid; gap: 4px; padding: 18px 20px; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); text-decoration: none; color: var(--ink); }
+.tile strong { color: var(--accent); font-weight: 600; }
+.tile span { color: var(--muted); font-size: 0.9375rem; }
+.tile:hover { border-color: var(--accent); }
+
+.links { display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 600; }
+
+footer { display: grid; gap: 6px; padding-top: 24px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.875rem; }
+
+/* Press page */
+.back { font-weight: 600; font-size: 0.9375rem; }
+.press { display: grid; gap: 56px; max-width: 760px; }
+.press h1 { font-size: clamp(2.25rem, 5vw, 3rem); }
+.press h2 { font-size: 1.625rem; }
+.press section { display: grid; gap: 14px; }
+.press .bio { background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; }
+.press ul.plain { padding-left: 1.1em; display: grid; gap: 4px; }
+.press .num { display: grid; gap: 12px; padding-top: 24px; border-top: 1px solid var(--rule); }
+.press .num h3 { font-family: var(--display); font-weight: 500; font-size: 1.375rem; line-height: 1.3; }
+.press figure { display: grid; gap: 8px; }
+.press figure a { display: block; background: var(--figure-bg); border: 1px solid var(--rule); border-radius: 10px; padding: 10px; }
+.press figure img { display: block; width: 100%; height: auto; }
+.press figcaption { font-size: 0.875rem; color: var(--muted); }
+.press .portrait { width: 160px; height: auto; border-radius: 12px; border: 1px solid var(--rule); }
+
+@media (max-width: 900px) {
+  .cards { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .card { padding: 22px 20px 20px; }
+}
+@media (max-width: 640px) {
+  .wrap { padding-top: 40px; gap: 64px; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .photo { width: 132px; }
+  h2 { font-size: 1.625rem; }
+  .big { font-size: 2.75rem; }
+  .papers li { grid-template-columns: minmax(0, 1fr); }
+  .papers .badge { grid-row: auto; margin: 0 0 4px; }
+  .tiles { grid-template-columns: minmax(0, 1fr); }
+  .btn { min-width: 0; flex: 1 1 0; padding: 10px 12px; }
+}
+</style>
+<link rel="canonical" href="https://cadillacyz.github.io/zhou-yang/press.html">
+<link rel="icon" href="figures/zhou-yang.jpg">
+<meta property="og:url" content="https://cadillacyz.github.io/zhou-yang/press.html">
+<meta property="og:image" content="https://cadillacyz.github.io/zhou-yang/figures/zhou-yang.jpg">
+</head>
+<body>
+<div class="wrap">
+  <main class="press">
+    <p class="back"><a href="index.html">&larr; Joe (Zhou) Yang, PhD</a></p>
+    <h1>Press kit</h1>
+
+    <section>
+      <h2>Short bio</h2>
+      <p class="bio">Joe (Zhou) Yang, PhD, is an economist in Toronto who studies how AI in health care gets tested, paid for and used. He spent four years evaluating health programs at Certilytics and earned his PhD in economics at the University of Washington. He publishes as Zhou Yang.</p>
+    </section>
+
+    <section>
+      <h2>Photo</h2>
+      <a href="figures/zhou-yang.jpg"><img class="portrait" src="figures/zhou-yang.jpg" width="640" height="640" alt="Portrait of Joe (Zhou) Yang"></a>
+      <p><a href="figures/zhou-yang.jpg">Portrait (JPG, 640 × 640)</a></p>
+    </section>
+
+    <section>
+      <h2>What I can speak to</h2>
+      <ul class="plain">
+        <li>How large a fair test of an AI tool needs to be</li>
+        <li>Why reviewer accuracy changes what a test result means</li>
+        <li>How saved charting time affects physician pay</li>
+        <li>What Canadians report about using chatbots for health advice</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Before you cite a number</h2>
+      <p>Everything here comes from a preprint or working paper, and none of it has been peer reviewed. Please say so. I'm glad to walk through the limits of any figure.</p>
+    </section>
+
+    <section id="numbers">
+      <h2>The numbers in full</h2>
+
+      <article class="num">
+        <h3>Patients and chatbots</h3>
+        <p>In the 2025 Canadian Digital Health Survey, an online panel run in early 2026, 42% of about 6,200 people who had used general AI chatbots for health said they had used one to seek medical advice or guidance instead of contacting a health professional. Having no regular provider, compared with having a family doctor or nurse practitioner, showed no evidence of a higher rate (−2.7 points, 90% CI −5.9 to 0.5, under the survey's own weights). People unhappy with how soon or how close care was were 4.0 (95% CI 1.0 to 7.1) and 6.2 (95% CI 3.0 to 9.5) percentage points more likely to report doing so, after adjustment. People with high trust in chatbot health information were 34.4 points more likely (95% CI 31.7 to 37.0), though a gap like that is expected, since the trust question and the outcome are about the same chatbot advice. People in the top third of self-rated eHealth literacy were 14.6 points more likely than those in the bottom third (95% CI 11.3 to 18.0), about half that (7.4) in a later check holding the other measures fixed. Trust and access are measured differently, so these numbers don't rank one above the other. People who did this were also more likely, not less, to report professional care in the past year: any walk-in or non-regular GP contact (10.4 points, 95% CI 7.7 to 13.1), emergency or urgent-care contact (7.9, 5.4 to 10.4) and regular-provider contact (3.3, 1.2 to 5.4). These are survey associations: they don't show why people turned to chatbots, or that chatbots replaced any care.</p>
+        <figure>
+          <a href="figures/chatbots-trust-access.png"><img src="figures/chatbots-trust-access.png" width="1600" height="677" alt="Three panels of chatbot substitution by access measure. High-trust users sit near 61 to 72 percent and not-high-trust users near 30 percent, whatever their access to care."></a>
+          <figcaption>Exploratory figure from the paper. The two trust lines sit far apart in every panel, and the access differences within each line are smaller.</figcaption>
+        </figure>
+        <p class="more"><a href="https://ssrn.com/abstract=7683188">Read the preprint on SSRN</a></p>
+      </article>
+
+      <article class="num">
+        <h3>Testing the testers</h3>
+        <p>Take the textbook test for error-free review: pass a tool if at most 4 of 25 notes are flagged. A tool with 30% bad notes passes about 9% of the time when review is error-free, with every error caught and no false alarms. If the reviewer catches 60% of errors and raises no false alarms, it passes about 52% of the time. To tell a tool with 10% bad notes from one with 30%, keeping each wrong decision to 10% or less, a test needs 25 notes with error-free review, and at most 75 when the reviewer's catch and false-alarm rates are known, anywhere within 60–100% and 0–5%. If you only know the rates lie somewhere in that range, it needs 732. Measuring a reviewer team once, with a bank of notes whose errors are already known, brings the expected cost to 139 notes per product, measuring notes included (though not the cost of making them), or 65 per product across 20 products, if the team catches 97% of errors with 0.5% false alarms. Each test still holds both risks to 10%; counting the small chance that the measurement itself is off, each overall risk is at most 15%. With a measuring set chosen for the worst case on the paper's accuracy grid, it's about 352 and 179. The model assumes independent notes and reviewers who are equally accurate on every tool, and the 60–100% range is an illustration: the few measured catch rates the paper cites are lower, about 25–37%, for physicians editing drafts and AI judges rather than dedicated reviewers.</p>
+        <figure>
+          <a href="figures/reviewers-pass-rate.png"><img src="figures/reviewers-pass-rate.png" width="1400" height="700" alt="Line chart. With no false alarms, the chance that a tool with 30 percent bad notes passes falls from 52.3 percent at a 60 percent reviewer catch rate to 9.05 percent at 100 percent."></a>
+          <figcaption>Chance that a tool with 30% bad notes passes the 25-note test, by reviewer catch rate, with no false alarms or with 5%. Figure from the paper.</figcaption>
+        </figure>
+        <p class="more"><a href="https://ssrn.com/abstract=7682921">Read “Who checks the checkers?” on SSRN</a></p>
+      </article>
+
+      <article class="num">
+        <h3>Paying for AI</h3>
+        <p>In a worked scenario, five saved hours a month of charting the physician had been billing, used to finish earlier, cost CAD 650 under British Columbia's Longitudinal Family Physician model, CAD 577.50 under Alberta's Primary Care Physician Compensation Model and CAD 400 under Ontario's Family Health Organization Plus (less if the physician already logs a lot of indirect-care time), at their printed base rates. US Medicare pay doesn't change when service levels follow medical decision making. In the paper's schedule, using the time for extra completed, payable services raises pay in every setting, before costs. I haven't confirmed how these rules apply to any one physician's contract.</p>
+        <figure>
+          <a href="figures/scribe-pay.png"><img src="figures/scribe-pay.png" width="1428" height="561" alt="Bar chart of monthly pay lost from five saved hours: CAD 650 in British Columbia, CAD 577.50 in Alberta, CAD 400 in Ontario and USD 0 under US Medicare."></a>
+          <figcaption>Calculated from the working paper's payment tables. The amounts change with which dates the hours fall on, and Ontario's also depends on its indirect-care allowance.</figcaption>
+        </figure>
+        <p class="more"><span>Paper submitted to SSRN; link soon</span></p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Reach me</h2>
+      <p><a href="mailto:cadillacyz@gmail.com">cadillacyz@gmail.com</a> or <a href="https://www.linkedin.com/in/zhou-yang-252661a7">LinkedIn</a></p>
+    </section>
+  </main>
+</div>
+</body>
+</html>
