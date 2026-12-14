@@ -12,44 +12,51 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:wght@400;500;600&display=swap">
 <style>
-/* Redesign, Mon 30 Nov 2026: one column, a short first screen, three findings as big numbers with a small chart each,
+/* Colours: navy and gold (Joe's pick, Sun 13 Dec 2026), with a navy dark mode; the teal version is site.v4-teal.css.
+   Redesign, Mon 30 Nov 2026: one column, a short first screen, three findings as big numbers with a small chart each,
    then a compact list. One accent colour (teal). Light and dark; the paper figures on the press page keep a white frame. */
 :root {
   color-scheme: light dark;
-  --bg: #fbfbf8;
+  --bg: #f7f8fb;
   --paper: #ffffff;
-  --ink: #17221f;
-  --muted: #5a6762;
-  --rule: #e2e7e4;
-  --axis: #c3ccc8;
-  --accent: #0b6b5f;
-  --accent-hover: #095a50;
-  --accent-soft: #e9f3f0;
+  --ink: #0b1b33;
+  --muted: #4a5568;
+  --rule: #e3e7ef;
+  --axis: #c2c9d6;
+  --accent: #1c3d7a;
+  --accent-hover: #142d5c;
+  --accent-soft: #edf1f9;
   --on-accent: #ffffff;
-  --bar: #008a75;
-  --bar-2: #6250d6;
-  --loss: #c4512a;
-  --shadow: rgba(15, 40, 35, 0.34);
+  --bar: #1c3d7a;
+  --bar-2: #a87a10;
+  --loss: #b83a2e;
+  --shadow: rgba(11, 27, 51, 0.30);
   --figure-bg: #ffffff;
+  --ctl: #7c8698;
   --display: "Spectral", Georgia, "Times New Roman", serif;
   --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --card-border: #e3e7ef;
+  --card-shadow: 0 1px 2px rgba(11, 27, 51, 0.05), 0 10px 28px rgba(11, 27, 51, 0.06);
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0f1513;
-    --paper: #161e1b;
-    --ink: #e4ebe8;
-    --muted: #a3b1ab;
-    --rule: #2a3531;
-    --axis: #4b5854;
-    --accent: #5ec4b1;
-    --accent-hover: #86d6c7;
-    --accent-soft: #1b2d29;
-    --on-accent: #08201b;
-    --bar: #2fa392;
-    --bar-2: #9085e9;
-    --loss: #d9744c;
+    --bg: #0b1220;
+    --paper: #131c2e;
+    --ink: #e6ecf5;
+    --muted: #a4b0c3;
+    --rule: #243049;
+    --axis: #3a4762;
+    --accent: #e0b54a;
+    --accent-hover: #ecc970;
+    --accent-soft: #1d2840;
+    --on-accent: #1a1405;
+    --bar: #7fa3e6;
+    --bar-2: #e0b54a;
+    --loss: #ff8a7a;
     --shadow: rgba(0, 0, 0, 0.75);
+    --ctl: #5f6d84;
+    --card-border: #243049;
+    --card-shadow: none;
   }
 }
 * { box-sizing: border-box; }
@@ -81,7 +88,7 @@ a:focus-visible, .btn:focus-visible, .tile:focus-visible { outline: 2px solid va
 .hero-text { display: grid; gap: 14px; min-width: 0; }
 h1 { font-family: var(--display); font-weight: 500; font-size: clamp(2rem, 8.4vw, 3.5rem); line-height: 1.05; letter-spacing: -0.015em; }
 .byline { color: var(--muted); font-size: 1rem; }
-.lede { font-family: var(--display); font-size: clamp(1.375rem, 3vw, 1.75rem); line-height: 1.35; text-wrap: balance; max-width: 34ch; }
+.lede { font-family: var(--display); font-size: clamp(1.375rem, 3vw, 1.75rem); line-height: 1.35; text-wrap: balance; max-width: 40ch; }
 .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
 .btn {
   display: inline-block; min-width: 108px; text-align: center;
@@ -102,7 +109,7 @@ h2 { font-family: var(--display); font-weight: 500; font-size: 2rem; line-height
 
 /* Findings as three cards */
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.card { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 28px 26px 24px; display: grid; gap: 12px; align-content: start; }
+.card { background: var(--paper); border: 1px solid var(--card-border); box-shadow: var(--card-shadow); border-radius: 14px; padding: 28px 26px 24px; display: flex; flex-direction: column; gap: 12px; }
 .topic { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
 .big { font-family: var(--body); font-weight: 600; font-size: 3.25rem; line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
 .unit { display: block; margin-top: 8px; font-family: var(--body); font-weight: 500; font-size: 1rem; letter-spacing: 0; color: var(--muted); }
@@ -141,12 +148,12 @@ h2 { font-family: var(--display); font-weight: 500; font-size: 2rem; line-height
 .chart.is-live { position: relative; }
 .chart .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .chart .ctl-label { width: 100%; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-.chart .seg { font: inherit; font-size: 0.8125rem; line-height: 1.2; min-height: 34px; padding: 6px 11px; border: 1px solid var(--axis); border-radius: 999px; background: var(--paper); color: var(--ink); cursor: pointer; }
+.chart .seg { font: inherit; font-size: 0.8125rem; line-height: 1.2; min-height: 44px; padding: 6px 14px; border: 1px solid var(--ctl); border-radius: 999px; background: var(--paper); color: var(--ink); cursor: pointer; }
 .chart .seg:hover { border-color: var(--accent); }
 .chart .seg[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .chart .seg:focus-visible, .chart [data-tip]:focus-visible, .chart input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .chart .slider { display: grid; gap: 2px; }
-.chart .slider input { width: 100%; min-height: 30px; margin: 2px 0 0; accent-color: var(--accent); cursor: pointer; }
+.chart .slider input { width: 100%; min-height: 44px; margin: 2px 0 0; accent-color: var(--accent); cursor: pointer; }
 .chart .say { font-size: 0.8125rem; line-height: 1.45; color: var(--ink); min-height: 2.9em; }
 .chart[data-chart="testing"] .say { min-height: 4.35em; }
 .chart.is-live .legend { min-height: 2.8em; align-content: flex-start; }
@@ -162,10 +169,9 @@ h2 { font-family: var(--display); font-weight: 500; font-size: 2rem; line-height
 .chart .dtrack .bar { width: calc((100% - 4.25rem) * var(--f)); min-width: 0; }
 .chart .dtrack .neg .bar { border-radius: 4px 0 0 4px; }
 .chart .bar.loss { background: var(--loss); }
-.chart .tip { position: absolute; left: 0; right: 0; z-index: 3; display: grid; gap: 2px; padding: 8px 10px; border-radius: 8px; background: var(--ink); color: var(--bg); font-size: 0.8125rem; line-height: 1.4; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18); pointer-events: none; }
+.chart .tip { display: none; position: absolute; left: 0; right: 0; z-index: 3; display: grid; gap: 2px; padding: 8px 10px; border-radius: 8px; background: var(--ink); color: var(--bg); font-size: 0.8125rem; line-height: 1.4; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18); pointer-events: none; }
 .chart .tip[hidden] { display: none; }
 .chart .tip strong { font-weight: 600; }
-.chart.is-live .bar { transition: width 0.65s cubic-bezier(0.22, 0.8, 0.24, 1), opacity 0.3s; }
 .chart.is-live .val { transition: opacity 0.3s; }
 .chart.is-pre .bar { width: 0 !important; }
 .chart.is-pre .val { opacity: 0; }
@@ -173,51 +179,32 @@ h2 { font-family: var(--display); font-weight: 500; font-size: 2rem; line-height
   .chart.is-live .bar, .chart.is-live .val { transition: none; }
 }
 
-/* v5: fancier motion. Headline count-ups, dot waffles, a growing grid of notes, coin stacks; cards rise in and lift. */
+/* Sun 13 Dec 2026, after a design review: calm charts. Final numbers show at once; bars ease for 180 ms when the
+   reader switches; details sit in a line under the chart; no card lift or bounce. */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-.card .headline .num .digits { display: inline-block; text-align: right; font-variant-numeric: tabular-nums; }
-.cards .card { transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease, box-shadow 0.3s ease; }
-.cards .card.rise { transform: translateY(22px); opacity: 0.35; }
-@media (hover: hover) {
-  .cards .card.settled { transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease; }
-  .cards .card.settled:hover { transform: translateY(-4px); box-shadow: 0 18px 34px -20px var(--shadow); }
-}
-.chart .pat-all { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; align-items: center; }
-.chart .all-text { display: grid; gap: 4px; font-size: 0.8125rem; line-height: 1.35; color: var(--muted); }
-.chart .allnum { font-size: 1.75rem; font-weight: 600; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
-.chart .waffle { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2px; }
-.chart .waffle i { display: block; aspect-ratio: 1; border-radius: 50%; background: var(--rule); transform: scale(0.6); transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease; }
-.chart .waffle i.on { background: var(--dot, var(--bar)); transform: scale(1); }
-.chart .w-all { --dot: var(--ink); }
-.chart .wgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; }
-.chart .wgrid .group { grid-column: 1 / -1; }
-.chart .wcell { display: grid; gap: 4px; }
-.chart .wcell.alt { --dot: var(--bar-2); }
-.chart .wcell .val, .chart .camt { font-variant-numeric: tabular-nums; }
+.chart.is-live .bar { transition: width 0.18s ease-out; }
+.chart .bar.ink { background: var(--muted); }
+.chart .row.all { margin-bottom: 6px; }
+.chart .detail { display: grid; gap: 2px; padding: 8px 0 0; border-top: 1px dashed var(--rule); font-size: 0.8125rem; line-height: 1.45; color: var(--ink); }
+.chart .detail strong { font-weight: 600; }
+.chart .detail .hint { color: var(--muted); font-size: 0.75rem; }
+.chart .detail.is-on { padding: 8px 10px; border-top: 0; border-radius: 8px; background: var(--accent-soft); }
+.chart .is-picked { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chart .ends { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); }
+.chart .daxis { display: flex; justify-content: space-between; }
+.chart .dtrack .pos .val, .chart .dtrack .neg .val { font-variant-numeric: tabular-nums; }
 .chart .nnum { line-height: 1; }
 .chart .ncount { font-size: 2rem; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 .chart .nunit { font-size: 0.9375rem; font-weight: 600; color: var(--muted); }
 .chart .ncase { min-height: 2.9em; font-size: 0.8125rem; line-height: 1.45; color: var(--muted); }
 .chart .ngrid { position: relative; width: 100%; }
-.chart .ngrid .ghost { position: absolute; left: -1px; top: -1px; border: 1px dashed var(--axis); border-radius: 3px; pointer-events: none; }
-.chart .ngrid i { position: absolute; left: 0; top: 0; width: var(--cell, 8px); height: var(--cell, 8px); border-radius: 2px; background: var(--bar); opacity: 0;
-  transform: translate(var(--x, 0px), var(--y, 0px)) scale(0.2); transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.3s ease, background-color 0.5s ease; }
-.chart .ngrid i.on { opacity: 1; transform: translate(var(--x, 0px), var(--y, 0px)) scale(1); }
-.chart .ngrid i.extra { background: var(--bar-2); }
+.chart .ngrid i { position: absolute; left: 0; top: 0; width: var(--cell, 6px); height: var(--cell, 6px); border-radius: 1.5px; background: var(--rule);
+  transform: translate(var(--x, 0px), var(--y, 0px)); transition: background-color 0.18s ease-out; }
+.chart .ngrid i.on { background: var(--bar); }
+.chart .ngrid i.on.extra { background: var(--bar-2); }
 .chart .nlegend { min-height: 2.8em; }
-.chart .coins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-.chart .ccol { display: grid; align-content: start; justify-items: center; gap: 4px; padding-block: 2px; text-align: center; }
-.chart .camt { font-size: 0.8125rem; font-weight: 600; color: var(--ink); white-space: nowrap; }
-.chart .cstack { position: relative; width: 100%; }
-.chart .cstack::before { content: ""; position: absolute; left: 0; right: 0; top: var(--mid); border-top: 1px solid var(--axis); }
-.chart .coin { position: absolute; left: calc(50% - 20px); width: 40px; height: 10px; border-radius: 50%; background: var(--bar);
-  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 1px 0 rgba(0, 0, 0, 0.12); }
-.chart .coin.loss { background: var(--loss); }
-.chart .clab { font-size: 0.75rem; line-height: 1.3; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
-  .cards .card, .cards .card.settled { transition: none; }
-  .cards .card.settled:hover { transform: none; }
-  .chart .waffle i, .chart .ngrid i { transition: none; }
+  .chart.is-live .bar, .chart .ngrid i { transition: none; }
 }
 
 /* Papers */
@@ -225,7 +212,7 @@ h2 { font-family: var(--display); font-weight: 500; font-size: 2rem; line-height
 .papers li { display: grid; grid-template-columns: 132px minmax(0, 1fr); column-gap: 18px; row-gap: 2px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
 .papers .badge { grid-row: 1 / span 2; align-self: start; justify-self: start; margin-top: 3px; }
 .papers .title { font-weight: 500; }
-.papers a.title { color: var(--ink); text-decoration-color: var(--rule); }
+.papers a.title { color: var(--ink); text-decoration-color: var(--ctl); text-decoration-thickness: 1px; }
 .papers a.title:hover { color: var(--accent); }
 .papers .where { color: var(--muted); font-size: 0.9375rem; }
 .badge { font-size: 0.75rem; font-weight: 600; line-height: 1.5; padding: 2px 10px; border-radius: 999px; background: var(--accent); color: var(--on-accent); white-space: nowrap; }
@@ -263,9 +250,10 @@ footer { display: grid; gap: 6px; padding-top: 24px; border-top: 1px solid var(-
   .card { padding: 22px 20px 20px; }
 }
 @media (max-width: 640px) {
-  .wrap { padding-top: 40px; gap: 64px; }
+  .wrap { padding-top: 24px; gap: 48px; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .photo { width: 132px; }
+  .photo { width: 96px; }
+  .byline { text-wrap: balance; }
   h2 { font-size: 1.625rem; }
   .big { font-size: 2.75rem; }
   .papers li { grid-template-columns: minmax(0, 1fr); }
@@ -273,6 +261,32 @@ footer { display: grid; gap: 6px; padding-top: 24px; border-top: 1px solid var(-
   .tiles { grid-template-columns: minmax(0, 1fr); }
   .btn { min-width: 0; flex: 1 1 0; padding: 10px 12px; }
 }
+
+/* Collaborate page and the home-page line (update, Sun 13 Dec 2026) */
+.cta { font-weight: 600; }
+.collab .lede { font-size: 1.1875rem; line-height: 1.5; max-width: none; }
+.collab ol.plain { padding-left: 1.4em; display: grid; gap: 4px; }
+.collab .fine { font-size: 0.9375rem; color: var(--muted); }
+@media (max-width: 640px) {
+  /* Four menu buttons: two rows of two on phones, so "Collaborate" fits */
+  .hero .buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero .btn { flex: none; }
+}
+
+/* Home landmark, paper metadata and citations (Sun 13 Dec 2026) */
+.wrap > main { display: grid; gap: inherit; }
+.papers .meta { grid-column: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; font-size: 0.875rem; color: var(--muted); }
+.papers .meta a { font-weight: 500; }
+.papers details.cite summary { cursor: pointer; color: var(--accent); font-weight: 500; }
+.papers details.cite summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.papers details.cite[open] { flex-basis: 100%; }
+.papers details.cite pre { margin: 6px 0 0; padding: 10px 12px; overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); color: var(--ink); font-size: 0.75rem; line-height: 1.5; white-space: pre; }
+.more .src { font-weight: 400; }
+.chart figcaption .src { display: block; margin-top: 2px; }
+@media (max-width: 640px) { .papers .meta { grid-column: 1; } }
+.press .lead { font-weight: 600; }
+.nw { white-space: nowrap; }
+@media (max-width: 640px) { .byline .sep { display: none; } .byline .nw { display: block; } }
 </style>
 <link rel="canonical" href="https://cadillacyz.github.io/zhou-yang/">
 <link rel="icon" href="figures/zhou-yang.jpg">
@@ -285,16 +299,18 @@ footer { display: grid; gap: 6px; padding-top: 24px; border-top: 1px solid var(-
     <img class="photo" src="figures/zhou-yang.jpg" width="640" height="640" alt="Portrait of Joe (Zhou) Yang">
     <div class="hero-text">
       <h1>Joe (Zhou) Yang, PhD</h1>
-      <p class="byline">Economist in Toronto · publishes as Zhou Yang</p>
-      <p class="lede">AI is moving into the doctor's office. I check whether it works, who pays and who wins.</p>
+      <p class="byline"><span class="nw">Economist in Toronto</span><span class="sep"> · </span><span class="nw">publishes as Zhou Yang</span></p>
+      <p class="lede">I study how AI in health care gets tested, paid for and used by patients.</p>
       <nav class="buttons" aria-label="Main">
-        <a class="btn primary" href="#research">Research</a>
+        <a class="btn primary" href="#papers">Papers</a>
         <a class="btn" href="cv.html">CV</a>
+        <a class="btn" href="collaborate.html">Collaborate</a>
         <a class="btn" href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
+  <main>
   <section id="research" class="block">
     <div class="head">
       <h2>What I found</h2>
@@ -303,9 +319,9 @@ footer { display: grid; gap: 6px; padding-top: 24px; border-top: 1px solid var(-
     <div class="cards">
       <article class="card">
         <p class="topic">Patients and AI</p>
-        <h3 class="headline"><span class="num">4 in 10</span> surveyed Canadians who have used health chatbots asked one instead of a professional</h3>
-        <p class="hook">No regular provider? No clear difference. Trust in chatbots? About twice the rate.</p>
-        <figure class="chart" data-chart="patients" data-caption="Share who did it, adjusted for age, income and more (exploratory); dots and percentages rounded. The trust gap is expected: trust concerns the same advice.">
+        <h3 class="headline"><span class="num">4 in 10</span> surveyed Canadian <span class="nw">health-chatbot</span> users say they asked a chatbot instead of a professional</h3>
+        <p class="hook">No regular provider? No clear difference. High trust in chatbots? About twice the rate.</p>
+        <figure class="chart" data-chart="patients">
           <div class="plot" role="img" aria-label="Grouped bar chart of the share who used a chatbot instead of a professional, adjusted. Users with high trust in chatbot health information: 64% with a family doctor or nurse practitioner and 61% with no regular provider. Other users: 30% and 28%.">
             <p class="ctitle">About twice as common with high trust in chatbots</p>
             <p class="legend"><span><i class="key"></i>Family doctor or nurse practitioner</span><span><i class="key alt"></i>No regular provider</span></p>
@@ -320,14 +336,14 @@ footer { display: grid; gap: 6px; padding-top: 24px; border-top: 1px solid var(-
               <span class="track"><span class="bar thin alt" style="--f:0.284"></span><span class="val">28%</span></span>
             </div>
           </div>
-          <figcaption>Share who did it, adjusted for age, income and more (exploratory). The trust gap is expected: trust concerns the same advice.</figcaption>
+          <figcaption>Trust-group bars are adjusted for age, income and more (exploratory). The trust gap is expected: people who trusted chatbot health information more were likelier to say they had sought advice from one instead of a professional. <span class="src">Source: Figure 1 and Table 3 of the preprint.</span></figcaption>
         </figure>
-        <p class="more"><a href="https://ssrn.com/abstract=7683188">Read the preprint</a></p>
+        <p class="more"><a href="https://ssrn.com/abstract=7683188">Read the preprint</a> · <a href="press.html#chatbots">Limits</a></p>
       </article>
       <article class="card">
         <p class="topic">Testing AI</p>
         <h3 class="headline">Grading an AI scribe can take <span class="num">732 notes</span>, not 25</h3>
-        <p class="hook">Why? Most of them pay for not knowing how accurate the human checkers are.</p>
+        <p class="hook">Why the jump? Most of those notes are the price of not knowing how accurate the human checkers are.</p>
         <figure class="chart" data-chart="testing">
           <div class="plot" role="img" aria-label="Bar chart of notes needed per test, each risk of a wrong verdict held to 10%. Reviewers who never make a mistake: 25 notes. Reviewers who catch 60 to 100% of errors with 0 to 5% false alarms, exact rates known: up to 75. Same range; exact rates unknown: 732.">
             <p class="axis">What is known about the reviewers</p>
@@ -335,27 +351,26 @@ footer { display: grid; gap: 6px; padding-top: 24px; border-top: 1px solid var(-
             <div class="row"><span class="lab">They catch 60–100% of errors, 0–5% false alarms; rates known</span><span class="track"><span class="bar" style="--f:calc(75 / 732)"></span><span class="val">up to 75</span></span></div>
             <div class="row"><span class="lab">Same range; exact rates unknown</span><span class="track"><span class="bar" style="--f:1"></span><span class="val">732</span></span></div>
           </div>
-          <figcaption>Notes needed to tell 10% from 30% flawed notes, each wrong-verdict risk held to 10%</figcaption>
+          <figcaption>Notes needed to tell 10% from 30% flawed notes, each wrong-verdict risk held to 10%. The 60–100% catch range is illustrative; the few measured catch rates the paper cites are lower. <span class="src">Source: Table 3 of the preprint.</span></figcaption>
         </figure>
-        <p class="more"><a href="https://ssrn.com/abstract=7682921">Read the preprint</a></p>
+        <p class="more"><a href="https://ssrn.com/abstract=7682921">Read the preprint</a> · <a href="press.html#testing">Limits</a></p>
       </article>
       <article class="card">
         <p class="topic">Paying for AI</p>
-        <h3 class="headline">If AI saves a BC family doctor 5 charting hours a month, pay can drop <span class="num">CAD 650</span></h3>
-        <p class="hook">Paid by the hour, going home early costs them. Fitting in 15 more visits pays more.</p>
-        <figure class="chart" data-chart="paying" data-caption="Illustrative month, 2026 base rates, before costs; hourly plans assume billed charting. One coin is about CAD 25.">
+        <h3 class="headline">Finishing earlier can cost a BC family doctor <span class="num">CAD 650</span> in a month</h3>
+        <p class="hook">A worked example: AI saves 5 hours of billed charting and the doctor, paid by the hour, goes home early. Fitting in 15 more visits instead pays more.</p>
+        <figure class="chart" data-chart="paying">
           <div class="plot" role="img" aria-label="Bar chart of pay lost in an illustrative month when five saved hours of billed charting go to finishing earlier, at 2026 base rates: CAD 650 in British Columbia, CAD 577.50 in Alberta and CAD 400 in Ontario.">
             <p class="axis">Family physician payment plan</p>
-            <div class="row"><span class="lab">British Columbia</span><span class="track"><span class="bar" style="--f:1"></span><span class="val">650</span></span></div>
-            <div class="row"><span class="lab">Alberta</span><span class="track"><span class="bar" style="--f:calc(577.5 / 650)"></span><span class="val">577.50</span></span></div>
-            <div class="row"><span class="lab">Ontario</span><span class="track"><span class="bar" style="--f:calc(400 / 650)"></span><span class="val">400</span></span></div>
+            <div class="row"><span class="lab">British Columbia</span><span class="track"><span class="bar" style="--f:calc(650 / 668.25)"></span><span class="val">650</span></span></div>
+            <div class="row"><span class="lab">Alberta</span><span class="track"><span class="bar" style="--f:calc(577.5 / 668.25)"></span><span class="val">577.50</span></span></div>
+            <div class="row"><span class="lab">Ontario</span><span class="track"><span class="bar" style="--f:calc(400 / 668.25)"></span><span class="val">400</span></span></div>
           </div>
-          <figcaption>Pay lost in an illustrative month, CAD, at 2026 base rates. Spent on 15 extra completed, payable visits instead, pay rises in all three, before costs.</figcaption>
+          <figcaption>Change in pay in an illustrative month, CAD, at 2026 base rates, before costs; hourly plans assume billed charting. The fixed chart shows finishing earlier; with 15 extra completed, payable visits instead, pay rises in every plan. <span class="src">Source: Table 3 and Supplement S1 of the paper.</span></figcaption>
         </figure>
-        <p class="more"><span>Paper submitted to SSRN; link soon</span></p>
+        <p class="more"><a href="https://ssrn.com/abstract=7751819">Read the preprint</a> · <a href="press.html#paying">Limits</a></p>
       </article>
     </div>
-    <p class="note small" id="chart-note"><a href="press.html#numbers">Full numbers and limits</a></p>
   </section>
 
   <section id="papers" class="block">
@@ -363,26 +378,49 @@ footer { display: grid; gap: 6px; padding-top: 24px; border-top: 1px solid var(-
     <ul class="papers">
       <li>
         <span class="badge">Preprint</span>
-        <a class="title" href="https://ssrn.com/abstract=7682921">Who checks the checkers? The price of not knowing reviewer accuracy in AI testing</a>
-        <span class="where">SSRN, November 2026</span>
+        <a class="title" href="https://ssrn.com/abstract=7683188">Access or reliance? Using AI chatbot advice instead of contacting a health professional among Canadian health-chatbot users</a>
+        <span class="meta"><span>SSRN, posted 11 Nov 2026</span><a href="https://doi.org/10.2139/ssrn.7683188">doi:10.2139/ssrn.7683188</a><details class="cite"><summary>Cite (BibTeX)</summary><pre>@misc{yang2026access,
+  author = {Yang, Zhou},
+  title = {Access or reliance? Using {AI} chatbot advice instead of contacting a health professional among Canadian health-chatbot users},
+  year = {2026},
+  month = nov,
+  howpublished = {SSRN preprint},
+  doi = {10.2139/ssrn.7683188},
+  url = {https://ssrn.com/abstract=7683188}
+}</pre></details></span>
       </li>
       <li>
         <span class="badge">Preprint</span>
-        <a class="title" href="https://ssrn.com/abstract=7683188">Access or reliance? Using AI chatbot advice instead of contacting a health professional among Canadian health-chatbot users</a>
-        <span class="where">SSRN, November 2026</span>
+        <a class="title" href="https://ssrn.com/abstract=7682921">Who checks the checkers? The price of not knowing reviewer accuracy in AI testing</a>
+        <span class="meta"><span>SSRN, posted 11 Nov 2026</span><a href="https://doi.org/10.2139/ssrn.7682921">doi:10.2139/ssrn.7682921</a><details class="cite"><summary>Cite (BibTeX)</summary><pre>@misc{yang2026checkers,
+  author = {Yang, Zhou},
+  title = {Who checks the checkers? The price of not knowing reviewer accuracy in {AI} testing},
+  year = {2026},
+  month = nov,
+  howpublished = {SSRN preprint},
+  doi = {10.2139/ssrn.7682921},
+  url = {https://ssrn.com/abstract=7682921}
+}</pre></details></span>
       </li>
       <li>
-        <span class="badge muted">Submitted</span>
-        <span class="title">Who gets the time AI saves? Payment design and Canada's public AI-scribe program</span>
-        <span class="where">SSRN, link soon</span>
+        <span class="badge">Preprint</span>
+        <a class="title" href="https://ssrn.com/abstract=7751819">Who gets the time AI saves? Payment design and Canada's public AI-scribe program</a>
+        <span class="meta"><span>SSRN, 2026</span><a href="https://doi.org/10.2139/ssrn.7751819">doi:10.2139/ssrn.7751819</a><details class="cite"><summary>Cite (BibTeX)</summary><pre>@misc{yang2026time,
+  author = {Yang, Zhou},
+  title = {Who gets the time {AI} saves? Payment design and Canada's public {AI}-scribe program},
+  year = {2026},
+  howpublished = {SSRN preprint},
+  doi = {10.2139/ssrn.7751819},
+  url = {https://ssrn.com/abstract=7751819}
+}</pre></details></span>
       </li>
       <li>
         <span class="badge muted">Registered plan</span>
         <a class="title" href="https://osf.io/pmwgh">Grading the trends in CDC's provisional drug overdose death counts against final counts</a>
-        <span class="where">Analysis plan on OSF, November 2026 · paper in preparation</span>
+        <span class="meta"><span>Analysis plan on OSF, November 2026 · paper in preparation</span></span>
       </li>
     </ul>
-    <p class="note small"><strong>In preparation:</strong> five Canadian papers, on drug reviews, generic semaglutide, dental care costs, the Canada Health Transfer and automated decisions.</p>
+    <p class="note small"><strong>In preparation:</strong> buying accuracy evidence for clinical AI; Medicare's ACCESS payments; Canadian drug reviews, generic semaglutide, dental care costs, the Canada Health Transfer and automated decisions.</p>
   </section>
 
   <section id="data" class="block">
@@ -407,6 +445,7 @@ footer { display: grid; gap: 6px; padding-top: 24px; border-top: 1px solid var(-
   <section id="contact" class="block narrow">
     <h2>Contact</h2>
     <p>Building, buying or studying AI for health care? Let's talk. I'm also looking for a role in public-sector or health care economics and data science.</p>
+    <p class="cta"><a href="collaborate.html">I also help clinicians turn hospital data into papers &rarr;</a></p>
     <p class="links">
       <a href="mailto:cadillacyz@gmail.com">cadillacyz@gmail.com</a>
       <a href="https://www.linkedin.com/in/zhou-yang-252661a7">LinkedIn</a>
@@ -414,26 +453,25 @@ footer { display: grid; gap: 6px; padding-top: 24px; border-top: 1px solid var(-
       <a href="press.html">Press kit</a>
     </p>
   </section>
+  </main>
 
   <footer>
     <p>Survey findings use Canada Health Infoway's <a href="https://doi.org/10.5683/SP4/FXIQNS">2025 Canadian Digital Health Survey</a>. Infoway doesn't endorse this work.</p>
-    <p>Earlier work: <a href="https://pubmed.ncbi.nlm.nih.gov/32928164/">a paper in BMC Psychiatry</a> (2020) and <a href="https://patents.google.com/patent/US20230401589A1/en">a US patent application</a> (co-inventor). Updated November 2026.</p>
+    <p>Earlier work: <a href="https://pubmed.ncbi.nlm.nih.gov/32928164/">a paper in BMC Psychiatry</a> (2020) and <a href="https://patents.google.com/patent/US20230401589A1/en">a US patent application</a> (co-inventor). Updated December 2026.</p>
   </footer>
 </div>
 <script>
-/* Interactive finding charts, v5 (Mon 30 Nov 2026): headline count-ups, dot waffles, a growing grid of notes and
-   coin stacks. Plain JavaScript and CSS, no library. Without JavaScript the static v2 charts show instead.
-   Every value a reader can reach comes from the paper's own tables or figure data (sources beside each block);
-   count-ups pass through in-between numbers only while they run and always stop on the paper's value.
-   Animations start only when a chart scrolls into view. prefers-reduced-motion: final state at once, no animation. */
+/* Finding charts, update of Sun 13 Dec 2026 (after a design review): calm, labelled bars and one grid of notes.
+   Numbers appear at their final values at once; nothing counts up or plays by itself. The reader switches views,
+   and bars ease for 180 ms (none with reduced motion). Details show in a line under each chart, never over it.
+   Every value a reader can reach comes from the paper's own tables or figure data (sources beside each block).
+   Without JavaScript the static charts show instead. */
 (function () {
   "use strict";
-  var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  var canSee = "IntersectionObserver" in window;
 
   /* e2 posted preprint, Figure 1, panels A-C (FIGURE-DATA.csv): model-standardized probability of using a chatbot
      instead of contacting a professional, %, with 95% CI, and the access contrast within each trust level (Table 3).
-     Each waffle has 100 dots, one per percentage point: the lit count is the estimate rounded to a whole percent. */
+     Bars show the estimate rounded to a whole percent; the details line gives one decimal and the 95% interval. */
   var PATIENTS = {
     provider: {
       button: "Regular provider",
@@ -483,16 +521,15 @@ footer { display: grid; gap: 6px; padding-top: 24px; border-top: 1px solid var(-
       say: "Rates unknown, but catch rates above 90% ruled out: 432 notes." },
     { known: false, lab: "Somewhere in 60–100%, 0–5%", n: 732, pass: 118, risks: "9.98 / 9.86",
       say: "At least 657 of the 732 notes pay for not knowing which reviewer is grading.",
-      more: "For the assumed team (97% catch rate, 0.5% false alarms), measuring accuracy on a 51-note bank cuts the expected total for one product, bank included, to about 139." }
+      more: "For the assumed team (97% catch rate, 0.5% false alarms), measuring accuracy on a 51-note bank cuts the expected total for one product, bank included, to about 139 (Table 4)." }
   ];
   var KNOWN_MAX = 75;
 
   /* M1, Table 3 and Supplement S1 (results on the calendar): change in a family physician's pay in an illustrative
      month when five saved hours of billed charting go to each use, CAD, 2026 base rates, before costs.
      Ontario paid by visit: R = 0, A = CAD 668.25 (Table 3); other work changes no payment (equation 1).
-     Coin stacks: one coin per CAD 25, rounded to the nearest coin; the label always shows the exact amount. */
+     Bars are drawn to one fixed scale (the largest change, CAD 668.25); every label shows the exact amount. */
   var PAYING = {
-    coin: 25,
     modes: [
       { key: "earlier", button: "Finishing earlier",
         say: "Hourly pay falls; pay per visit is unchanged." },
@@ -522,67 +559,38 @@ footer { display: grid; gap: 6px; padding-top: 24px; border-top: 1px solid var(-
   }
   function one(n) { return n.toFixed(1).replace("-", "−"); }
   function ci(a, b) { return "95% CI " + one(a) + " to " + one(b); }
-  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
-  function whenSeen(node, fn, threshold) {
-    if (!canSee) { fn(); return; }
-    var io = new IntersectionObserver(function (entries) {
-      if (!entries.some(function (x) { return x.isIntersecting; })) return;
-      io.disconnect();
-      fn();
-    }, { threshold: threshold || 0.3 });
-    io.observe(node);
-  }
-  /* Count a number from `from` to `to`; in-between frames show whole numbers, the last frame shows `final`. */
-  function countTo(node, from, to, ms, fmt, final, linear) {
-    if (node._raf) cancelAnimationFrame(node._raf);
-    if (reduce || ms <= 0 || from === to) { node.textContent = final; return; }
-    var t0 = null;
-    function frame(now) {
-      if (t0 === null) t0 = now;
-      var t = Math.min(1, (now - t0) / ms);
-      var k = linear ? t : easeOut(t);
-      if (t < 1) { node.textContent = fmt(Math.round(from + (to - from) * k)); node._raf = requestAnimationFrame(frame); }
-      else { node.textContent = final; node._raf = null; }
-    }
-    node._raf = requestAnimationFrame(frame);
-  }
 
-  /* Tooltip shared by a figure: hover (mouse), focus (keyboard), tap (touch). */
-  function tooltips(fig) {
-    var tip = el("div", "tip");
-    tip.setAttribute("role", "status");
-    tip.hidden = true;
-    fig.appendChild(tip);
+  /* Details line under a chart. It opens on a default item (filled, not empty), and hover (mouse), focus (keyboard)
+     or tap shows another; it sits in the flow, so it never covers the chart or the explanation. */
+  function details(fig, hint, fallback) {
+    var box = el("div", "detail");
+    box.setAttribute("aria-live", "polite");
     var pinned = null;
-    function show(row) {
-      var t = row.getAttribute("data-tip");
-      if (!t) return;
-      tip.textContent = "";
-      t.split("\n").forEach(function (line, i) { tip.appendChild(el(i ? "span" : "strong", null, line)); });
-      tip.hidden = false;
-      var top = row.offsetTop + row.offsetHeight + 6;
-      if (top + tip.offsetHeight > fig.offsetHeight + 40) top = Math.max(0, row.offsetTop - tip.offsetHeight - 6);
-      tip.style.top = top + "px";
+    function fill(row, picked) {
+      var t = row && row.getAttribute("data-tip");
+      box.textContent = "";
+      if (t) t.split("\n").forEach(function (line, i) { box.appendChild(el(i ? "span" : "strong", null, line)); });
+      box.appendChild(el("span", "hint", hint));
+      box.classList.toggle("is-on", !!picked);
+      Array.prototype.forEach.call(fig.querySelectorAll(".is-picked"), function (x) { x.classList.remove("is-picked"); });
+      if (picked) row.classList.add("is-picked");
     }
-    function hide() { tip.hidden = true; pinned = null; }
+    function reset() { pinned = null; fill(fallback(), false); }
     fig.addEventListener("pointerover", function (e) {
       var row = e.target.closest("[data-tip]");
-      if (row && e.pointerType === "mouse") show(row);
+      if (row && e.pointerType === "mouse" && !pinned) fill(row, true);
     });
-    fig.addEventListener("pointerout", function (e) {
-      if (e.pointerType === "mouse" && !pinned && !fig.contains(e.relatedTarget)) hide();
-    });
+    fig.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse" && !pinned) reset(); });
     fig.addEventListener("click", function (e) {
       var row = e.target.closest("[data-tip]");
       if (!row) return;
-      if (pinned === row) { hide(); return; }
-      show(row); pinned = row;
+      if (pinned === row) { reset(); return; }
+      fill(row, true); pinned = row;
     });
-    fig.addEventListener("focusin", function (e) { if (e.target.hasAttribute("data-tip")) show(e.target); });
-    fig.addEventListener("focusout", function (e) { if (!fig.contains(e.relatedTarget)) hide(); });
-    fig.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
-    document.addEventListener("click", function (e) { if (!fig.contains(e.target)) hide(); });
-    return { hide: hide };
+    fig.addEventListener("focusin", function (e) { if (e.target.hasAttribute("data-tip")) fill(e.target, true); });
+    fig.addEventListener("keydown", function (e) { if (e.key === "Escape") reset(); });
+    reset();
+    return { node: box, reset: reset, refresh: function () { if (pinned) fill(pinned, true); else reset(); } };
   }
 
   function segmented(label, items, current, onPick) {
@@ -606,99 +614,33 @@ footer { display: grid; gap: 6px; padding-top: 24px; border-top: 1px solid var(-
     return wrap;
   }
 
-  /* ---------- headline numbers count up when they scroll into view ---------- */
-  function headlines() {
-    Array.prototype.forEach.call(document.querySelectorAll(".card .headline .num"), function (span) {
-      var text = span.textContent;
-      var m = text.match(/^(\D*)(\d+)(.*)$/);
-      if (!m) return;
-      var target = Number(m[2]);
-      span.textContent = "";
-      var sr = el("span", "sr-only", text);
-      var vis = el("span");
-      vis.setAttribute("aria-hidden", "true");
-      var digits = el("span", "digits", m[2]);
-      digits.style.minWidth = m[2].length + "ch";
-      vis.appendChild(document.createTextNode(m[1]));
-      vis.appendChild(digits);
-      vis.appendChild(document.createTextNode(m[3]));
-      span.appendChild(sr);
-      span.appendChild(vis);
-      if (reduce || !canSee) return;
-      var h = span.closest(".headline");
-      if (h.getBoundingClientRect().top < window.innerHeight * 0.9) {
-        countTo(digits, 0, target, target > 20 ? 1200 : 700, String, m[2]);
-        return;
-      }
-      digits.textContent = "0";
-      /* Start when the card comes into view, so a fast scroll past the headline still ends on the paper's number. */
-      whenSeen(h.closest(".card") || h, function () { countTo(digits, 0, target, target > 20 ? 1200 : 700, String, m[2]); }, 0.12);
-    });
+  /* One labelled horizontal bar; width is a share of the track (0 to 1). */
+  function hbar(cls) {
+    var track = el("span", "track");
+    var bar = el("span", "bar" + (cls ? " " + cls : ""));
+    var val = el("span", "val");
+    track.appendChild(bar);
+    track.appendChild(val);
+    return { track: track, bar: bar, val: val };
   }
 
-  /* ---------- cards rise in, staggered, and lift on hover (CSS) ---------- */
-  function cardsRise() {
-    var cards = document.querySelectorAll(".cards .card");
-    if (reduce || !canSee || !cards.length) return;
-    var below = Array.prototype.filter.call(cards, function (c) { return c.getBoundingClientRect().top > window.innerHeight; });
-    below.forEach(function (c) { c.classList.add("rise"); });
-    below.forEach(function (c, i) {
-      whenSeen(c, function () {
-        c.style.transitionDelay = (i % 3) * 110 + "ms";
-        c.classList.remove("rise");
-        setTimeout(function () { c.style.transitionDelay = ""; c.classList.add("settled"); }, 900 + (i % 3) * 110);
-      }, 0.08);
-    });
-    Array.prototype.forEach.call(cards, function (c) { if (below.indexOf(c) < 0) c.classList.add("settled"); });
-  }
-
-  /* ---------- patients: dot waffles ---------- */
-  function waffle(extra) {
-    var w = el("div", "waffle" + (extra ? " " + extra : ""));
-    w.setAttribute("aria-hidden", "true");
-    var dots = [];
-    for (var r = 0; r < 10; r++) {
-      for (var c = 0; c < 10; c++) {
-        var d = el("i");
-        w.appendChild(d);
-        dots.push({ d: d, r: r, c: c });
-      }
-    }
-    /* Fill from the bottom row up, left to right. */
-    var order = dots.slice().sort(function (a, b) { return (b.r - a.r) || (a.c - b.c); }).map(function (x) { return x.d; });
-    return { node: w, order: order, lit: 0 };
-  }
-  function setLit(w, n, stepMs, baseMs) {
-    var prev = w.lit;
-    w.lit = n;
-    for (var k = 0; k < 100; k++) {
-      var d = w.order[k], on = k < n;
-      if (d.classList.contains("on") === on) continue;
-      var delay = reduce ? 0 : (baseMs || 0) + Math.abs(k - (on ? prev : n)) * stepMs;
-      d.style.transitionDelay = delay + "ms";
-      d.classList.toggle("on", on);
-    }
-  }
-
+  /* ---------- patients: labelled bars, compared three ways ---------- */
   function patients(fig) {
-    var mode = "provider", started = false, tips;
-    var plot = el("div", "plot pat");
+    var mode = "provider", det;
+    var plot = el("div", "plot");
     plot.setAttribute("role", "group");
-    plot.setAttribute("aria-label", "Waffle charts: share of health-chatbot users who used a chatbot instead of a professional, 100 dots per group");
+    plot.setAttribute("aria-label", "Share of health-chatbot users who used a chatbot instead of a professional: all users (weighted share), then by trust and access (adjusted)");
 
-    var all = el("div", "pat-all");
+    var all = el("div", "row all");
     all.tabIndex = 0;
-    all.setAttribute("role", "img");
     var allLine = "All users: " + OVERALL[0] + "% (95% CI " + OVERALL[1] + " to " + OVERALL[2] + ")";
     all.setAttribute("aria-label", allLine);
-    all.setAttribute("data-tip", allLine + "\nAbout 6,200 health-chatbot users, weighted.");
-    var allW = waffle("w-all");
-    var allText = el("p", "all-text");
-    var allNum = el("span", "allnum", reduce ? OVERALL[0] + "%" : "0%");
-    allText.appendChild(allNum);
-    allText.appendChild(el("span", null, "of all users did it"));
-    all.appendChild(allW.node);
-    all.appendChild(allText);
+    all.setAttribute("data-tip", allLine + "\nAbout 6,200 health-chatbot users, weighted. Results section of the preprint.");
+    all.appendChild(el("span", "lab", "All users"));
+    var ab = hbar("ink");
+    ab.bar.style.setProperty("--f", OVERALL[0] / 100);
+    ab.val.textContent = OVERALL[0] + "%";
+    all.appendChild(ab.track);
     plot.appendChild(all);
 
     var title = el("p", "ctitle", "About twice as common with high trust in chatbots");
@@ -708,23 +650,18 @@ footer { display: grid; gap: 6px; padding-top: 24px; border-top: 1px solid var(-
     plot.appendChild(title);
     plot.appendChild(legend);
 
-    var grid = el("div", "wgrid");
     var cells = {};
     [["high", "High trust in chatbots"], ["other", "Other users"]].forEach(function (g) {
-      grid.appendChild(el("p", "group", g[1]));
+      plot.appendChild(el("p", "group", g[1]));
+      var pair = el("div", "pair");
       cells[g[0]] = [0, 1].map(function (i) {
-        var cell = el("div", "wcell" + (i ? " alt" : ""));
-        cell.tabIndex = 0;
-        cell.setAttribute("role", "img");
-        var w = waffle();
-        var val = el("span", "val", "0%");
-        cell.appendChild(w.node);
-        cell.appendChild(val);
-        grid.appendChild(cell);
-        return { cell: cell, w: w, val: val, group: g[1], shown: 0 };
+        var b = hbar("thin" + (i ? " alt" : ""));
+        b.track.tabIndex = 0;
+        pair.appendChild(b.track);
+        return { b: b, group: g[1] };
       });
+      plot.appendChild(pair);
     });
-    plot.appendChild(grid);
 
     var say = el("p", "say");
     say.setAttribute("aria-live", "polite");
@@ -735,59 +672,34 @@ footer { display: grid; gap: 6px; padding-top: 24px; border-top: 1px solid var(-
       ["high", "other"].forEach(function (g) {
         cells[g].forEach(function (c, i) {
           var x = d[g][i];
-          var n = Math.round(x[0]);
           var line = c.group + ", " + d.keys[i].charAt(0).toLowerCase() + d.keys[i].slice(1) + ": " + one(x[0]) + "% (" + ci(x[1], x[2]) + ")";
           var extra = "";
           if (i === 1) {
             var dd = d.delta[g];
             extra = "\n" + one(Math.abs(dd[0])) + " points " + (dd[0] < 0 ? "lower" : "higher") + " than " + d.versus + " (" + ci(dd[1], dd[2]) + ")";
           }
-          c.cell.setAttribute("data-tip", line + extra + "\nAdjusted model estimate, exploratory. Group sizes are not published.");
-          c.cell.setAttribute("aria-label", line + extra.replace("\n", "; "));
-          if (started) {
-            setLit(c.w, n, 14);
-            countTo(c.val, c.shown, n, 520, function (v) { return v + "%"; }, n + "%");
-            c.shown = n;
-          }
+          c.b.bar.style.setProperty("--f", x[0] / 100);
+          c.b.val.textContent = Math.round(x[0]) + "%";
+          c.b.track.setAttribute("data-tip", line + extra + "\nAdjusted model estimate, exploratory. Figure 1 and Table 3 of the preprint.");
+          c.b.track.setAttribute("aria-label", line + extra.replace("\n", "; "));
         });
       });
       say.textContent = d.say;
-      if (tips) tips.hide();
-    }
-
-    /* The "All users" waffle and the 2x2 grid start independently, each when it comes into view, so jumping or
-       tabbing straight to the grid still lights it. A toggle before either is seen starts the grid at once. */
-    var allDone = false;
-    function startAll() {
-      if (allDone) return;
-      allDone = true;
-      var stepMs = reduce ? 0 : 22;
-      setLit(allW, OVERALL[0], stepMs);
-      countTo(allNum, 0, OVERALL[0], OVERALL[0] * stepMs, function (v) { return v + "%"; }, OVERALL[0] + "%", true);
-    }
-    function startGrid() {
-      if (started) return;
-      started = true;
-      draw();
+      if (det) det.refresh();
     }
 
     var ctl = segmented("Compare by", Object.keys(PATIENTS).map(function (k) { return { key: k, button: PATIENTS[k].button }; }), mode,
-      function (k) { mode = k; started = true; draw(); });
+      function (k) { mode = k; draw(); });
     return {
       ctl: ctl, plot: plot, say: say, draw: draw,
-      after: function () {
-        tips = tooltips(fig);
-        if (reduce) { startAll(); startGrid(); return; }
-        whenSeen(all, startAll, 0.5);
-        whenSeen(grid, startGrid, 0.2);
-      }
+      after: function () { det = details(fig, "Select any bar for its value and 95% interval.", function () { return all; }); fig.insertBefore(det.node, say.nextSibling); }
     };
   }
 
-  /* ---------- testing: a growing grid of notes ---------- */
+  /* ---------- testing: one square per note, moved by the reader ---------- */
   function testing(fig) {
-    var N = 732, MAXC = 28, MAXR = 27;
-    var step = TESTING.length, shown = 0, pitch = 10, playing = null, seen = false, tips;
+    var N = 732, COLS = 36, ROWS = Math.ceil(N / COLS);
+    var step = TESTING.length, pitch = 8, det;
     var plot = el("div", "plot nplot");
     plot.setAttribute("role", "group");
     plot.setAttribute("aria-label", "Notes needed per test, by what is known about the reviewers");
@@ -795,7 +707,7 @@ footer { display: grid; gap: 6px; padding-top: 24px; border-top: 1px solid var(-
     var head = el("div", "nhead");
     var num = el("p", "nnum");
     num.setAttribute("aria-hidden", "true");
-    var count = el("span", "ncount", "0");
+    var count = el("span", "ncount");
     num.appendChild(count);
     num.appendChild(el("span", "nunit", " notes"));
     var caseLab = el("p", "ncase");
@@ -806,8 +718,6 @@ footer { display: grid; gap: 6px; padding-top: 24px; border-top: 1px solid var(-
     var gridEl = el("div", "ngrid");
     gridEl.tabIndex = 0;
     gridEl.setAttribute("role", "img");
-    var ghost = el("span", "ghost");
-    gridEl.appendChild(ghost);
     var cells = [];
     for (var i = 0; i < N; i++) { var c = el("i"); gridEl.appendChild(c); cells.push(c); }
     plot.appendChild(gridEl);
@@ -825,179 +735,113 @@ footer { display: grid; gap: 6px; padding-top: 24px; border-top: 1px solid var(-
     lab.htmlFor = id;
     var input = el("input");
     input.type = "range"; input.id = id; input.min = "1"; input.max = String(TESTING.length); input.step = "1";
+    var ends = el("p", "ends");
+    ends.setAttribute("aria-hidden", "true");
+    ends.appendChild(el("span", null, "Never wrong"));
+    ends.appendChild(el("span", null, "Rates unknown"));
     ctl.appendChild(lab);
     ctl.appendChild(input);
+    ctl.appendChild(ends);
     var say = el("p", "say");
     say.setAttribute("aria-live", "polite");
 
     function layout() {
       var w = gridEl.clientWidth || 280;
-      pitch = Math.max(6, Math.floor(w / MAXC));
+      pitch = Math.max(5, Math.floor(w / COLS));
       gridEl.style.setProperty("--cell", (pitch - 2) + "px");
-      gridEl.style.height = (MAXR * pitch) + "px";
-      ghost.style.width = (MAXC * pitch - 2) + "px";
-      ghost.style.height = (MAXR * pitch - 2) + "px";
-      place(shown, shown, false);
-    }
-    function place(n, prev, animate) {
-      var cols = Math.ceil(Math.sqrt(Math.max(n, 1)));
-      var grow = Math.max(1, n - prev);
-      var last = TESTING[TESTING.length - 1];
-      var split = n === last.n;
+      gridEl.style.height = (ROWS * pitch) + "px";
       for (var j = 0; j < N; j++) {
-        var c = cells[j], on = j < n;
-        c.style.setProperty("--x", (j % cols) * pitch + "px");
-        c.style.setProperty("--y", Math.floor(j / cols) * pitch + "px");
-        c.style.transitionDelay = animate && on && j >= prev ? Math.round((j - prev) * Math.min(14, 650 / grow)) + "ms" : "0ms";
-        c.classList.toggle("on", on);
-        c.classList.toggle("extra", split && j >= KNOWN_MAX);
+        cells[j].style.setProperty("--x", (j % COLS) * pitch + "px");
+        cells[j].style.setProperty("--y", Math.floor(j / COLS) * pitch + "px");
       }
     }
-    function draw(animate) {
+    function draw() {
       var t = TESTING[step - 1];
-      var prev = shown;
-      shown = t.n;
-      place(shown, prev, animate && !reduce);
-      countTo(count, prev, shown, animate ? 600 : 0, String, String(shown));
+      var split = t.n === TESTING[TESTING.length - 1].n;
+      for (var j = 0; j < N; j++) {
+        cells[j].classList.toggle("on", j < t.n);
+        cells[j].classList.toggle("extra", split && j >= KNOWN_MAX);
+      }
+      count.textContent = String(t.n);
       caseLab.textContent = (t.known ? "Rates known" : "Rates known only as a range") + " · " + t.lab;
-      legend.style.visibility = step === TESTING.length ? "visible" : "hidden";
+      legend.style.visibility = split ? "visible" : "hidden";
       input.value = String(step);
       input.setAttribute("aria-valuetext", t.lab + ": " + t.n + " notes");
       gridEl.setAttribute("aria-label", t.n + " notes needed. " + (t.known ? "Rates known: " : "Rates known only as a range: ") + t.lab);
-      gridEl.setAttribute("data-tip", t.n + " notes\nPass if " + t.pass + " or fewer are flagged\nWrong admission / rejection risk: " + t.risks + "%" + (t.more ? "\n" + t.more : ""));
+      gridEl.setAttribute("data-tip", t.n + " notes\nPass if " + t.pass + " or fewer are flagged\nWrong admission / rejection risk: " + t.risks + "%. Table 3 of the preprint." + (t.more ? "\n" + t.more : ""));
       say.textContent = t.say;
-      if (tips) tips.hide();
+      if (det) det.refresh();
     }
-    function stop() { if (playing) { clearInterval(playing); playing = null; } }
-    /* Any slider use cancels autoplay, including autoplay still waiting for the chart to come into view. */
-    var touched = false;
-    function takeOver() { touched = true; stop(); }
-    input.addEventListener("input", function () { takeOver(); step = Number(input.value); draw(true); });
-    input.addEventListener("pointerdown", takeOver);
-    input.addEventListener("keydown", takeOver);
-    function play() {
-      if (reduce) { step = TESTING.length; draw(false); return; }
-      step = 1; draw(true);
-      playing = setInterval(function () {
-        if (step >= TESTING.length) { stop(); return; }
-        step += 1; draw(true);
-      }, 1000);
-    }
-    /* Before the chart is seen it shows the final case, empty; it plays once on view. */
-    caseLab.textContent = "";
-    input.value = String(step);
-    input.setAttribute("aria-valuetext", TESTING[step - 1].lab + ": " + TESTING[step - 1].n + " notes");
-    say.textContent = TESTING[step - 1].say;
-    legend.style.visibility = "hidden";
+    input.addEventListener("input", function () { step = Number(input.value); draw(); });
     return {
-      ctl: ctl, plot: plot, say: say, draw: function () {},
+      ctl: ctl, plot: plot, say: say, draw: draw,
       after: function () {
-        tips = tooltips(fig);
         layout();
-        window.addEventListener("resize", function () { layout(); });
-        if (reduce) { play(); return; }
-        whenSeen(gridEl, function () {
-          seen = true;
-          if (!touched) play();
-          else if (!shown) draw(true); /* touched before view without a change: show the chosen case */
-        }, 0.3);
+        window.addEventListener("resize", layout);
+        det = details(fig, "Move the slider to compare what is known about the reviewers.", function () { return gridEl; });
+        fig.insertBefore(det.node, say.nextSibling);
       }
     };
   }
 
-  /* ---------- paying: coin stacks ---------- */
+  /* ---------- paying: bars either side of zero ---------- */
   function paying(fig) {
-    var mode = "earlier", started = false, tips;
-    var MAXC = 27, PITCH = 3, COIN_H = 10;
-    var HALF = MAXC * PITCH + COIN_H, H = 2 * HALF;
-    var plot = el("div", "plot coinplot");
+    var mode = "earlier", det;
+    var MAX = 668.25; /* largest change in any mode, so the scale holds still while the reader switches */
+    var plot = el("div", "plot");
     plot.setAttribute("role", "group");
-    plot.setAttribute("aria-label", "Change in a family physician's pay in an illustrative month, by payment plan");
-    plot.appendChild(el("p", "axis", "Change in pay, CAD"));
-    var wrap = el("div", "coins");
-    var cols = PAYING.rows.map(function (p) {
-      var col = el("div", "ccol");
-      col.tabIndex = 0;
-      col.setAttribute("role", "img");
-      var amt = el("span", "camt", "0");
-      amt.setAttribute("aria-hidden", "true");
-      var stack = el("div", "cstack");
-      stack.setAttribute("aria-hidden", "true");
-      stack.style.height = H + "px";
-      stack.style.setProperty("--mid", HALF + "px");
-      var lab = el("span", "clab", p.short);
-      lab.setAttribute("aria-hidden", "true");
-      col.appendChild(amt);
-      col.appendChild(stack);
-      col.appendChild(lab);
-      wrap.appendChild(col);
-      return { p: p, col: col, amt: amt, stack: stack, coins: [], v: 0 };
+    plot.setAttribute("aria-label", "Change in a family physician's pay in an illustrative month, by payment plan, CAD");
+    var axis = el("p", "axis daxis");
+    var axNeg = el("span"), axPos = el("span");
+    axis.appendChild(axNeg);
+    axis.appendChild(axPos);
+    plot.appendChild(axis);
+    var rows = PAYING.rows.map(function (p) {
+      var row = el("div", "row");
+      row.tabIndex = 0;
+      row.appendChild(el("span", "lab", p.lab));
+      var d = el("span", "dtrack");
+      var neg = el("span", "half neg"), pos = el("span", "half pos");
+      var nb = el("span", "bar loss"), pb = el("span", "bar");
+      var nv = el("span", "val"), pv = el("span", "val");
+      neg.appendChild(nv); neg.appendChild(nb);
+      pos.appendChild(pb); pos.appendChild(pv);
+      d.appendChild(neg); d.appendChild(pos);
+      row.appendChild(d);
+      plot.appendChild(row);
+      return { p: p, row: row, nb: nb, pb: pb, nv: nv, pv: pv };
     });
-    plot.appendChild(wrap);
     var say = el("p", "say");
     say.setAttribute("aria-live", "polite");
 
-    function fmt(v) { return v < 0 ? "−" + Math.abs(v) : v > 0 ? "+" + v : "0"; }
-    function exact(v, shown) { return v < 0 ? "−" + shown : v > 0 ? "+" + shown : "0"; }
-    function restack(c, v, animate) {
-      c.coins.forEach(function (old) {
-        if (!animate || !old.animate) { old.remove(); return; }
-        var a = old.animate([{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(10px) scale(0.8)" }],
-          { duration: 220, easing: "ease-in", fill: "forwards" });
-        a.onfinish = function () { old.remove(); };
-      });
-      c.coins = [];
-      var k = Math.round(Math.abs(v) / PAYING.coin);
-      for (var j = 0; j < k; j++) {
-        var coin = el("span", "coin" + (v < 0 ? " loss" : ""));
-        var top = v < 0 ? H - COIN_H - j * PITCH : HALF - COIN_H - j * PITCH;
-        coin.style.top = top + "px";
-        coin.style.zIndex = String(j + 1);
-        c.stack.appendChild(coin);
-        c.coins.push(coin);
-        if (!animate || !coin.animate) continue;
-        if (v > 0) {
-          /* Gains drop in from above and stack up, bottom coin first. */
-          coin.animate([{ transform: "translateY(-46px)", opacity: 0 }, { transform: "translateY(3px)", opacity: 1, offset: 0.75 }, { transform: "translateY(0)", opacity: 1 }],
-            { duration: 420, delay: 180 + j * 26, easing: "cubic-bezier(.3,.7,.4,1)", fill: "backwards" });
-        } else {
-          /* Losses fall out of the stack at the zero line into a pile below, top of the pile last. */
-          var fall = HALF - COIN_H - top;
-          coin.animate([{ transform: "translateY(" + fall + "px)", opacity: 1 }, { transform: "translateY(0)", opacity: 1, offset: 0.8 }, { transform: "translateY(-3px)", opacity: 1, offset: 0.9 }, { transform: "translateY(0)", opacity: 1 }],
-            { duration: 520, delay: 180 + j * 26, easing: "cubic-bezier(.55,0,.85,.4)", fill: "backwards" });
-        }
-      }
-      return k;
-    }
     function draw() {
-      cols.forEach(function (c) {
-        var pair = c.p.v[mode], v = pair[0], shown = pair[1];
+      rows.forEach(function (r) {
+        var pair = r.p.v[mode], v = pair[0], shown = pair[1];
         var words = v < 0 ? "pay falls CAD " + shown : v > 0 ? "pay rises CAD " + shown : "no change";
-        c.col.setAttribute("aria-label", c.p.lab + ": " + words);
-        c.col.setAttribute("data-tip", c.p.lab + ": " + words + "\n" + c.p.rate);
-        if (!started) return;
-        var k = restack(c, v, !reduce);
-        countTo(c.amt, Math.round(c.v), Math.round(v), 180 + k * 26 + 420, fmt, exact(v, shown));
-        c.v = v;
+        r.nb.style.setProperty("--f", v < 0 ? -v / MAX : 0);
+        r.pb.style.setProperty("--f", v > 0 ? v / MAX : 0);
+        r.nv.textContent = v < 0 ? "−" + shown : "";
+        r.pv.textContent = v > 0 ? "+" + shown : v === 0 ? "0" : "";
+        r.row.setAttribute("aria-label", r.p.lab + ": " + words);
+        r.row.setAttribute("data-tip", r.p.lab + ": " + words + "\n" + r.p.rate + ". Table 3 and Supplement S1 of the paper.");
       });
+      var vals = rows.map(function (r) { return r.p.v[mode][0]; });
+      var neg = vals.some(function (v) { return v < 0; }), pos = vals.some(function (v) { return v > 0; });
+      axNeg.textContent = neg ? "Pay falls, CAD" : "";
+      axPos.textContent = pos ? "Pay rises, CAD" : (neg ? "" : "No change, CAD");
       var m = PAYING.modes.filter(function (x) { return x.key === mode; })[0];
       say.textContent = m.say;
-      if (tips) tips.hide();
+      if (det) det.refresh();
     }
     var ctl = segmented("The five saved hours go to", PAYING.modes, mode, function (k) { mode = k; draw(); });
     return {
       ctl: ctl, plot: plot, say: say, draw: draw,
-      after: function () {
-        tips = tooltips(fig);
-        if (reduce) { started = true; draw(); return; }
-        whenSeen(wrap, function () { started = true; draw(); }, 0.35);
-      }
+      after: function () { det = details(fig, "Select any row for the pay rule behind it.", function () { return rows[0].row; }); fig.insertBefore(det.node, say.nextSibling); }
     };
   }
 
   /* ---------- wire up ---------- */
   var BUILD = { patients: patients, testing: testing, paying: paying };
-  var live = 0;
   Array.prototype.forEach.call(document.querySelectorAll("figure.chart[data-chart]"), function (fig) {
     try {
       var make = BUILD[fig.getAttribute("data-chart")];
@@ -1009,19 +853,12 @@ footer { display: grid; gap: 6px; padding-top: 24px; border-top: 1px solid var(-
       fig.insertBefore(c.ctl, old);
       fig.replaceChild(c.plot, old);
       fig.insertBefore(c.say, cap);
-      if (cap && fig.getAttribute("data-caption")) cap.textContent = fig.getAttribute("data-caption");
       fig.classList.add("is-live");
-      if (reduce) fig.classList.add("is-still");
-      live += 1;
       c.after();
     } catch (err) {
       /* Leave the static chart in place. */
     }
   });
-  try { headlines(); } catch (err) { /* headline keeps its static text */ }
-  try { cardsRise(); } catch (err) { /* cards stay as they are */ }
-  var note = document.getElementById("chart-note");
-  if (live && note) note.insertBefore(document.createTextNode("Tap or hover a chart for details. "), note.firstChild);
 })();
 </script>
 </body>

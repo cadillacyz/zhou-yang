@@ -11,44 +11,51 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:wght@400;500;600&display=swap">
 <style>
-/* Redesign, Mon 30 Nov 2026: one column, a short first screen, three findings as big numbers with a small chart each,
+/* Colours: navy and gold (Joe's pick, Sun 13 Dec 2026), with a navy dark mode; the teal version is site.v4-teal.css.
+   Redesign, Mon 30 Nov 2026: one column, a short first screen, three findings as big numbers with a small chart each,
    then a compact list. One accent colour (teal). Light and dark; the paper figures on the press page keep a white frame. */
 :root {
   color-scheme: light dark;
-  --bg: #fbfbf8;
+  --bg: #f7f8fb;
   --paper: #ffffff;
-  --ink: #17221f;
-  --muted: #5a6762;
-  --rule: #e2e7e4;
-  --axis: #c3ccc8;
-  --accent: #0b6b5f;
-  --accent-hover: #095a50;
-  --accent-soft: #e9f3f0;
+  --ink: #0b1b33;
+  --muted: #4a5568;
+  --rule: #e3e7ef;
+  --axis: #c2c9d6;
+  --accent: #1c3d7a;
+  --accent-hover: #142d5c;
+  --accent-soft: #edf1f9;
   --on-accent: #ffffff;
-  --bar: #008a75;
-  --bar-2: #6250d6;
-  --loss: #c4512a;
-  --shadow: rgba(15, 40, 35, 0.34);
+  --bar: #1c3d7a;
+  --bar-2: #a87a10;
+  --loss: #b83a2e;
+  --shadow: rgba(11, 27, 51, 0.30);
   --figure-bg: #ffffff;
+  --ctl: #7c8698;
   --display: "Spectral", Georgia, "Times New Roman", serif;
   --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --card-border: #e3e7ef;
+  --card-shadow: 0 1px 2px rgba(11, 27, 51, 0.05), 0 10px 28px rgba(11, 27, 51, 0.06);
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0f1513;
-    --paper: #161e1b;
-    --ink: #e4ebe8;
-    --muted: #a3b1ab;
-    --rule: #2a3531;
-    --axis: #4b5854;
-    --accent: #5ec4b1;
-    --accent-hover: #86d6c7;
-    --accent-soft: #1b2d29;
-    --on-accent: #08201b;
-    --bar: #2fa392;
-    --bar-2: #9085e9;
-    --loss: #d9744c;
+    --bg: #0b1220;
+    --paper: #131c2e;
+    --ink: #e6ecf5;
+    --muted: #a4b0c3;
+    --rule: #243049;
+    --axis: #3a4762;
+    --accent: #e0b54a;
+    --accent-hover: #ecc970;
+    --accent-soft: #1d2840;
+    --on-accent: #1a1405;
+    --bar: #7fa3e6;
+    --bar-2: #e0b54a;
+    --loss: #ff8a7a;
     --shadow: rgba(0, 0, 0, 0.75);
+    --ctl: #5f6d84;
+    --card-border: #243049;
+    --card-shadow: none;
   }
 }
 * { box-sizing: border-box; }
@@ -80,7 +87,7 @@ a:focus-visible, .btn:focus-visible, .tile:focus-visible { outline: 2px solid va
 .hero-text { display: grid; gap: 14px; min-width: 0; }
 h1 { font-family: var(--display); font-weight: 500; font-size: clamp(2rem, 8.4vw, 3.5rem); line-height: 1.05; letter-spacing: -0.015em; }
 .byline { color: var(--muted); font-size: 1rem; }
-.lede { font-family: var(--display); font-size: clamp(1.375rem, 3vw, 1.75rem); line-height: 1.35; text-wrap: balance; max-width: 34ch; }
+.lede { font-family: var(--display); font-size: clamp(1.375rem, 3vw, 1.75rem); line-height: 1.35; text-wrap: balance; max-width: 40ch; }
 .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
 .btn {
   display: inline-block; min-width: 108px; text-align: center;
@@ -101,7 +108,7 @@ h2 { font-family: var(--display); font-weight: 500; font-size: 2rem; line-height
 
 /* Findings as three cards */
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.card { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 28px 26px 24px; display: grid; gap: 12px; align-content: start; }
+.card { background: var(--paper); border: 1px solid var(--card-border); box-shadow: var(--card-shadow); border-radius: 14px; padding: 28px 26px 24px; display: flex; flex-direction: column; gap: 12px; }
 .topic { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
 .big { font-family: var(--body); font-weight: 600; font-size: 3.25rem; line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
 .unit { display: block; margin-top: 8px; font-family: var(--body); font-weight: 500; font-size: 1rem; letter-spacing: 0; color: var(--muted); }
@@ -140,12 +147,12 @@ h2 { font-family: var(--display); font-weight: 500; font-size: 2rem; line-height
 .chart.is-live { position: relative; }
 .chart .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .chart .ctl-label { width: 100%; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-.chart .seg { font: inherit; font-size: 0.8125rem; line-height: 1.2; min-height: 34px; padding: 6px 11px; border: 1px solid var(--axis); border-radius: 999px; background: var(--paper); color: var(--ink); cursor: pointer; }
+.chart .seg { font: inherit; font-size: 0.8125rem; line-height: 1.2; min-height: 44px; padding: 6px 14px; border: 1px solid var(--ctl); border-radius: 999px; background: var(--paper); color: var(--ink); cursor: pointer; }
 .chart .seg:hover { border-color: var(--accent); }
 .chart .seg[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .chart .seg:focus-visible, .chart [data-tip]:focus-visible, .chart input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .chart .slider { display: grid; gap: 2px; }
-.chart .slider input { width: 100%; min-height: 30px; margin: 2px 0 0; accent-color: var(--accent); cursor: pointer; }
+.chart .slider input { width: 100%; min-height: 44px; margin: 2px 0 0; accent-color: var(--accent); cursor: pointer; }
 .chart .say { font-size: 0.8125rem; line-height: 1.45; color: var(--ink); min-height: 2.9em; }
 .chart[data-chart="testing"] .say { min-height: 4.35em; }
 .chart.is-live .legend { min-height: 2.8em; align-content: flex-start; }
@@ -161,10 +168,9 @@ h2 { font-family: var(--display); font-weight: 500; font-size: 2rem; line-height
 .chart .dtrack .bar { width: calc((100% - 4.25rem) * var(--f)); min-width: 0; }
 .chart .dtrack .neg .bar { border-radius: 4px 0 0 4px; }
 .chart .bar.loss { background: var(--loss); }
-.chart .tip { position: absolute; left: 0; right: 0; z-index: 3; display: grid; gap: 2px; padding: 8px 10px; border-radius: 8px; background: var(--ink); color: var(--bg); font-size: 0.8125rem; line-height: 1.4; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18); pointer-events: none; }
+.chart .tip { display: none; position: absolute; left: 0; right: 0; z-index: 3; display: grid; gap: 2px; padding: 8px 10px; border-radius: 8px; background: var(--ink); color: var(--bg); font-size: 0.8125rem; line-height: 1.4; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18); pointer-events: none; }
 .chart .tip[hidden] { display: none; }
 .chart .tip strong { font-weight: 600; }
-.chart.is-live .bar { transition: width 0.65s cubic-bezier(0.22, 0.8, 0.24, 1), opacity 0.3s; }
 .chart.is-live .val { transition: opacity 0.3s; }
 .chart.is-pre .bar { width: 0 !important; }
 .chart.is-pre .val { opacity: 0; }
@@ -172,51 +178,32 @@ h2 { font-family: var(--display); font-weight: 500; font-size: 2rem; line-height
   .chart.is-live .bar, .chart.is-live .val { transition: none; }
 }
 
-/* v5: fancier motion. Headline count-ups, dot waffles, a growing grid of notes, coin stacks; cards rise in and lift. */
+/* Sun 13 Dec 2026, after a design review: calm charts. Final numbers show at once; bars ease for 180 ms when the
+   reader switches; details sit in a line under the chart; no card lift or bounce. */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-.card .headline .num .digits { display: inline-block; text-align: right; font-variant-numeric: tabular-nums; }
-.cards .card { transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease, box-shadow 0.3s ease; }
-.cards .card.rise { transform: translateY(22px); opacity: 0.35; }
-@media (hover: hover) {
-  .cards .card.settled { transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease; }
-  .cards .card.settled:hover { transform: translateY(-4px); box-shadow: 0 18px 34px -20px var(--shadow); }
-}
-.chart .pat-all { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; align-items: center; }
-.chart .all-text { display: grid; gap: 4px; font-size: 0.8125rem; line-height: 1.35; color: var(--muted); }
-.chart .allnum { font-size: 1.75rem; font-weight: 600; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
-.chart .waffle { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2px; }
-.chart .waffle i { display: block; aspect-ratio: 1; border-radius: 50%; background: var(--rule); transform: scale(0.6); transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease; }
-.chart .waffle i.on { background: var(--dot, var(--bar)); transform: scale(1); }
-.chart .w-all { --dot: var(--ink); }
-.chart .wgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; }
-.chart .wgrid .group { grid-column: 1 / -1; }
-.chart .wcell { display: grid; gap: 4px; }
-.chart .wcell.alt { --dot: var(--bar-2); }
-.chart .wcell .val, .chart .camt { font-variant-numeric: tabular-nums; }
+.chart.is-live .bar { transition: width 0.18s ease-out; }
+.chart .bar.ink { background: var(--muted); }
+.chart .row.all { margin-bottom: 6px; }
+.chart .detail { display: grid; gap: 2px; padding: 8px 0 0; border-top: 1px dashed var(--rule); font-size: 0.8125rem; line-height: 1.45; color: var(--ink); }
+.chart .detail strong { font-weight: 600; }
+.chart .detail .hint { color: var(--muted); font-size: 0.75rem; }
+.chart .detail.is-on { padding: 8px 10px; border-top: 0; border-radius: 8px; background: var(--accent-soft); }
+.chart .is-picked { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chart .ends { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); }
+.chart .daxis { display: flex; justify-content: space-between; }
+.chart .dtrack .pos .val, .chart .dtrack .neg .val { font-variant-numeric: tabular-nums; }
 .chart .nnum { line-height: 1; }
 .chart .ncount { font-size: 2rem; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 .chart .nunit { font-size: 0.9375rem; font-weight: 600; color: var(--muted); }
 .chart .ncase { min-height: 2.9em; font-size: 0.8125rem; line-height: 1.45; color: var(--muted); }
 .chart .ngrid { position: relative; width: 100%; }
-.chart .ngrid .ghost { position: absolute; left: -1px; top: -1px; border: 1px dashed var(--axis); border-radius: 3px; pointer-events: none; }
-.chart .ngrid i { position: absolute; left: 0; top: 0; width: var(--cell, 8px); height: var(--cell, 8px); border-radius: 2px; background: var(--bar); opacity: 0;
-  transform: translate(var(--x, 0px), var(--y, 0px)) scale(0.2); transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.3s ease, background-color 0.5s ease; }
-.chart .ngrid i.on { opacity: 1; transform: translate(var(--x, 0px), var(--y, 0px)) scale(1); }
-.chart .ngrid i.extra { background: var(--bar-2); }
+.chart .ngrid i { position: absolute; left: 0; top: 0; width: var(--cell, 6px); height: var(--cell, 6px); border-radius: 1.5px; background: var(--rule);
+  transform: translate(var(--x, 0px), var(--y, 0px)); transition: background-color 0.18s ease-out; }
+.chart .ngrid i.on { background: var(--bar); }
+.chart .ngrid i.on.extra { background: var(--bar-2); }
 .chart .nlegend { min-height: 2.8em; }
-.chart .coins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-.chart .ccol { display: grid; align-content: start; justify-items: center; gap: 4px; padding-block: 2px; text-align: center; }
-.chart .camt { font-size: 0.8125rem; font-weight: 600; color: var(--ink); white-space: nowrap; }
-.chart .cstack { position: relative; width: 100%; }
-.chart .cstack::before { content: ""; position: absolute; left: 0; right: 0; top: var(--mid); border-top: 1px solid var(--axis); }
-.chart .coin { position: absolute; left: calc(50% - 20px); width: 40px; height: 10px; border-radius: 50%; background: var(--bar);
-  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 1px 0 rgba(0, 0, 0, 0.12); }
-.chart .coin.loss { background: var(--loss); }
-.chart .clab { font-size: 0.75rem; line-height: 1.3; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
-  .cards .card, .cards .card.settled { transition: none; }
-  .cards .card.settled:hover { transform: none; }
-  .chart .waffle i, .chart .ngrid i { transition: none; }
+  .chart.is-live .bar, .chart .ngrid i { transition: none; }
 }
 
 /* Papers */
@@ -224,7 +211,7 @@ h2 { font-family: var(--display); font-weight: 500; font-size: 2rem; line-height
 .papers li { display: grid; grid-template-columns: 132px minmax(0, 1fr); column-gap: 18px; row-gap: 2px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
 .papers .badge { grid-row: 1 / span 2; align-self: start; justify-self: start; margin-top: 3px; }
 .papers .title { font-weight: 500; }
-.papers a.title { color: var(--ink); text-decoration-color: var(--rule); }
+.papers a.title { color: var(--ink); text-decoration-color: var(--ctl); text-decoration-thickness: 1px; }
 .papers a.title:hover { color: var(--accent); }
 .papers .where { color: var(--muted); font-size: 0.9375rem; }
 .badge { font-size: 0.75rem; font-weight: 600; line-height: 1.5; padding: 2px 10px; border-radius: 999px; background: var(--accent); color: var(--on-accent); white-space: nowrap; }
@@ -262,9 +249,10 @@ footer { display: grid; gap: 6px; padding-top: 24px; border-top: 1px solid var(-
   .card { padding: 22px 20px 20px; }
 }
 @media (max-width: 640px) {
-  .wrap { padding-top: 40px; gap: 64px; }
+  .wrap { padding-top: 24px; gap: 48px; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .photo { width: 132px; }
+  .photo { width: 96px; }
+  .byline { text-wrap: balance; }
   h2 { font-size: 1.625rem; }
   .big { font-size: 2.75rem; }
   .papers li { grid-template-columns: minmax(0, 1fr); }
@@ -272,6 +260,32 @@ footer { display: grid; gap: 6px; padding-top: 24px; border-top: 1px solid var(-
   .tiles { grid-template-columns: minmax(0, 1fr); }
   .btn { min-width: 0; flex: 1 1 0; padding: 10px 12px; }
 }
+
+/* Collaborate page and the home-page line (update, Sun 13 Dec 2026) */
+.cta { font-weight: 600; }
+.collab .lede { font-size: 1.1875rem; line-height: 1.5; max-width: none; }
+.collab ol.plain { padding-left: 1.4em; display: grid; gap: 4px; }
+.collab .fine { font-size: 0.9375rem; color: var(--muted); }
+@media (max-width: 640px) {
+  /* Four menu buttons: two rows of two on phones, so "Collaborate" fits */
+  .hero .buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero .btn { flex: none; }
+}
+
+/* Home landmark, paper metadata and citations (Sun 13 Dec 2026) */
+.wrap > main { display: grid; gap: inherit; }
+.papers .meta { grid-column: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; font-size: 0.875rem; color: var(--muted); }
+.papers .meta a { font-weight: 500; }
+.papers details.cite summary { cursor: pointer; color: var(--accent); font-weight: 500; }
+.papers details.cite summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.papers details.cite[open] { flex-basis: 100%; }
+.papers details.cite pre { margin: 6px 0 0; padding: 10px 12px; overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); color: var(--ink); font-size: 0.75rem; line-height: 1.5; white-space: pre; }
+.more .src { font-weight: 400; }
+.chart figcaption .src { display: block; margin-top: 2px; }
+@media (max-width: 640px) { .papers .meta { grid-column: 1; } }
+.press .lead { font-weight: 600; }
+.nw { white-space: nowrap; }
+@media (max-width: 640px) { .byline .sep { display: none; } .byline .nw { display: block; } }
 </style>
 <link rel="canonical" href="https://cadillacyz.github.io/zhou-yang/press.html">
 <link rel="icon" href="figures/zhou-yang.jpg">
@@ -313,34 +327,42 @@ footer { display: grid; gap: 6px; padding-top: 24px; border-top: 1px solid var(-
     <section id="numbers">
       <h2>The numbers in full</h2>
 
-      <article class="num">
+      <article class="num" id="chatbots">
         <h3>Patients and chatbots</h3>
-        <p>In the 2025 Canadian Digital Health Survey, an online panel run in early 2026, 42% of about 6,200 people who had used general AI chatbots for health said they had used one to seek medical advice or guidance instead of contacting a health professional. Having no regular provider, compared with having a family doctor or nurse practitioner, showed no evidence of a higher rate (−2.7 points, 90% CI −5.9 to 0.5, under the survey's own weights). People unhappy with how soon or how close care was were 4.0 (95% CI 1.0 to 7.1) and 6.2 (95% CI 3.0 to 9.5) percentage points more likely to report doing so, after adjustment. People with high trust in chatbot health information were 34.4 points more likely (95% CI 31.7 to 37.0), though a gap like that is expected, since the trust question and the outcome are about the same chatbot advice. People in the top third of self-rated eHealth literacy were 14.6 points more likely than those in the bottom third (95% CI 11.3 to 18.0), about half that (7.4) in a later check holding the other measures fixed. Trust and access are measured differently, so these numbers don't rank one above the other. People who did this were also more likely, not less, to report professional care in the past year: any walk-in or non-regular GP contact (10.4 points, 95% CI 7.7 to 13.1), emergency or urgent-care contact (7.9, 5.4 to 10.4) and regular-provider contact (3.3, 1.2 to 5.4). These are survey associations: they don't show why people turned to chatbots, or that chatbots replaced any care.</p>
+        <p><span class="lead">Finding.</span> In the 2025 Canadian Digital Health Survey, an online panel run in early 2026, 42% of about 6,200 people who had used general AI chatbots for health said they had used one to seek medical advice or guidance instead of contacting a health professional.</p>
+        <p><span class="lead">What goes with it.</span> Having no regular provider, compared with having a family doctor or nurse practitioner, showed no evidence of a higher rate (−2.7 points, 90% CI −5.9 to 0.5, under the survey's own weights). People unhappy with how soon or how close care was were 4.0 (95% CI 1.0 to 7.1) and 6.2 (95% CI 3.0 to 9.5) percentage points more likely to report doing so, after adjustment. People with high trust in chatbot health information were 34.4 points more likely (95% CI 31.7 to 37.0), though a gap like that is expected: one question asks about trust in chatbot health information, the other about turning to a chatbot instead of a professional. People in the top third of self-rated eHealth literacy were 14.6 points more likely than those in the bottom third (95% CI 11.3 to 18.0), about half that (7.4) in a later check holding the other measures fixed. Trust and access are measured differently, so these numbers don't rank one above the other.</p>
+        <p><span class="lead">Care they also used.</span> People who did this were also more likely, not less, to report professional care in the past year: any walk-in or non-regular GP contact (10.4 points, 95% CI 7.7 to 13.1), emergency or urgent-care contact (7.9, 5.4 to 10.4) and regular-provider contact (3.3, 1.2 to 5.4).</p>
+        <p><span class="lead">Limits.</span> These are survey associations: they don't show why people turned to chatbots, or that chatbots replaced any care.</p>
         <figure>
-          <a href="figures/chatbots-trust-access.png"><img src="figures/chatbots-trust-access.png" width="1600" height="677" alt="Three panels of chatbot substitution by access measure. High-trust users sit near 61 to 72 percent and not-high-trust users near 30 percent, whatever their access to care."></a>
+          <a href="figures/chatbots-trust-access.png"><img src="figures/chatbots-trust-access.png" width="1600" height="677" alt="Three panels of chatbot substitution by access measure. High-trust users sit near 61 to 72 percent and not-high-trust users near 30 percent, in every access group shown."></a>
           <figcaption>Exploratory figure from the paper. The two trust lines sit far apart in every panel, and the access differences within each line are smaller.</figcaption>
         </figure>
         <p class="more"><a href="https://ssrn.com/abstract=7683188">Read the preprint on SSRN</a></p>
       </article>
 
-      <article class="num">
+      <article class="num" id="testing">
         <h3>Testing the testers</h3>
-        <p>Take the textbook test for error-free review: pass a tool if at most 4 of 25 notes are flagged. A tool with 30% bad notes passes about 9% of the time when review is error-free, with every error caught and no false alarms. If the reviewer catches 60% of errors and raises no false alarms, it passes about 52% of the time. To tell a tool with 10% bad notes from one with 30%, keeping each wrong decision to 10% or less, a test needs 25 notes with error-free review, and at most 75 when the reviewer's catch and false-alarm rates are known, anywhere within 60–100% and 0–5%. If you only know the rates lie somewhere in that range, it needs 732. Measuring a reviewer team once, with a bank of notes whose errors are already known, brings the expected cost to 139 notes per product, measuring notes included (though not the cost of making them), or 65 per product across 20 products, if the team catches 97% of errors with 0.5% false alarms. Each test still holds both risks to 10%; counting the small chance that the measurement itself is off, each overall risk is at most 15%. With a measuring set chosen for the worst case on the paper's accuracy grid, it's about 352 and 179. The model assumes independent notes and reviewers who are equally accurate on every tool, and the 60–100% range is an illustration: the few measured catch rates the paper cites are lower, about 25–37%, for physicians editing drafts and AI judges rather than dedicated reviewers.</p>
+        <p><span class="lead">The textbook test.</span> Take the textbook test for error-free review: pass a tool if at most 4 of 25 notes are flagged. A tool with 30% bad notes passes about 9% of the time when review is error-free, with every error caught and no false alarms. If the reviewer catches 60% of errors and raises no false alarms, it passes about 52% of the time.</p>
+        <p><span class="lead">How many notes a test needs.</span> To tell a tool with 10% bad notes from one with 30%, keeping each wrong decision to 10% or less, a test needs 25 notes with error-free review, and at most 75 when the reviewer's catch and false-alarm rates are known, anywhere within 60–100% and 0–5%. If you only know the rates lie somewhere in that range, it needs 732.</p>
+        <p><span class="lead">Measuring the reviewers first.</span> Measuring a reviewer team once, with a bank of notes whose errors are already known, brings the expected cost to 139 notes per product, measuring notes included (though not the cost of making them), or 65 per product across 20 products, if the team catches 97% of errors with 0.5% false alarms. Each test still holds both risks to 10%, provided the reviewers' accuracy really lies within the stated bounds; counting the small chance that the measurement itself is off, each overall risk is at most 15%. With a measuring set chosen for the worst case on the paper's accuracy grid, it's about 352 and 179.</p>
+        <p><span class="lead">Limits.</span> The model assumes independent notes and reviewers who are equally accurate on every tool, and the 60–100% range is an illustration: the few measured catch rates the paper cites are lower, about 25–37%, for physicians editing drafts and AI judges rather than dedicated reviewers.</p>
         <figure>
           <a href="figures/reviewers-pass-rate.png"><img src="figures/reviewers-pass-rate.png" width="1400" height="700" alt="Line chart. With no false alarms, the chance that a tool with 30 percent bad notes passes falls from 52.3 percent at a 60 percent reviewer catch rate to 9.05 percent at 100 percent."></a>
-          <figcaption>Chance that a tool with 30% bad notes passes the 25-note test, by reviewer catch rate, with no false alarms or with 5%. Figure from the paper.</figcaption>
+          <figcaption>A different measure from the home-page chart: this is the chance that a tool with 30% bad notes passes the 25-note test, by reviewer catch rate, with no false alarms or with 5%; the home-page chart shows how many notes a test needs. Figure from the paper.</figcaption>
         </figure>
         <p class="more"><a href="https://ssrn.com/abstract=7682921">Read “Who checks the checkers?” on SSRN</a></p>
       </article>
 
-      <article class="num">
+      <article class="num" id="paying">
         <h3>Paying for AI</h3>
-        <p>In a worked scenario, five saved hours a month of charting the physician had been billing, used to finish earlier, cost CAD 650 under British Columbia's Longitudinal Family Physician model, CAD 577.50 under Alberta's Primary Care Physician Compensation Model and CAD 400 under Ontario's Family Health Organization Plus (less if the physician already logs a lot of indirect-care time), at their printed base rates. US Medicare pay doesn't change when service levels follow medical decision making. In the paper's schedule, using the time for extra completed, payable services raises pay in every setting, before costs. I haven't confirmed how these rules apply to any one physician's contract.</p>
+        <p><span class="lead">Finding.</span> In a worked scenario, five saved hours a month of charting the physician had been billing, used to finish earlier, cost CAD 650 under British Columbia's Longitudinal Family Physician model, CAD 577.50 under Alberta's Primary Care Physician Compensation Model and CAD 400 under Ontario's Family Health Organization Plus (less if the physician already logs a lot of indirect-care time), at their printed base rates.</p>
+        <p><span class="lead">Other settings and other uses of the time.</span> US Medicare allowed charges don't change when service levels follow medical decision making; when levels are set by total time, removing documentation time can lower a level. In the paper's schedule, using the time for extra completed, payable services raises practice receipts under the Canadian schedules and allowed charges under US Medicare, before costs.</p>
+        <p><span class="lead">Limits.</span> I haven't confirmed how these rules apply to any one physician's contract.</p>
         <figure>
-          <a href="figures/scribe-pay.png"><img src="figures/scribe-pay.png" width="1428" height="561" alt="Bar chart of monthly pay lost from five saved hours: CAD 650 in British Columbia, CAD 577.50 in Alberta, CAD 400 in Ontario and USD 0 under US Medicare."></a>
-          <figcaption>Calculated from the working paper's payment tables. The amounts change with which dates the hours fall on, and Ontario's also depends on its indirect-care allowance.</figcaption>
+          <a href="figures/scribe-pay-u13.png"><img src="figures/scribe-pay-u13.png" width="1428" height="615" alt="Bar chart of monthly pay lost from five saved hours of billed charting used to finish earlier: CAD 650 in British Columbia, CAD 577.50 in Alberta, CAD 400 in Ontario, and USD 0 under US Medicare when visit levels are set by medical decision making."></a>
+          <figcaption>Calculated from Table 3 and Supplement S1 of the paper. In British Columbia and Ontario the amounts change with which dates the hours fall on, and Ontario's also depends on its indirect-care allowance.</figcaption>
         </figure>
-        <p class="more"><span>Paper submitted to SSRN; link soon</span></p>
+        <p class="more"><a href="https://ssrn.com/abstract=7751819">Read “Who gets the time AI saves?” on SSRN</a></p>
       </article>
     </section>
 
