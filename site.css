@@ -1,5 +1,5 @@
 /* One family (Radio Canada Big, drawn for the Canadian broadcaster), flat colour that changes with the data, no boxes. */
-:root { color-scheme: light; --ink: #0a1020; --pink: #eef2f7; --sky: #d6e2ff; --yellow: #ffffff; --white: #ffffff; --night: #0a1240; --red: #2b55ff; --ground: var(--pink); --poster: #1433e6; --ptext: #ffffff; --accent: #ffffff; --on: #8fe6ff; --pline: #4a65f2; --pquiet: #d3ddff; }
+:root { color-scheme: light; --ink: #0a1020; --pink: #eef2f7; --sky: #d6e2ff; --yellow: #ffffff; --white: #ffffff; --night: #0a1240; --red: #2b55ff; --ground: var(--pink); --poster: #ffffff; --ptext: #0a1020; --accent: #1f45ff; --on: #1f45ff; --pline: #d5dce8; --pquiet: #4d5b76; }
 * { box-sizing: border-box; min-width: 0; }
 html { -webkit-text-size-adjust: 100%; background: var(--pink); }
 body { margin: 0; color: var(--ink); background: var(--ground); font: 400 18px/1.45 "Radio Canada Big", "Trebuchet MS", sans-serif; overflow-x: clip; transition: background-color 0.9s ease, color 0.5s ease; }
@@ -22,7 +22,7 @@ a:focus-visible, select:focus-visible, .scrub:focus-visible { outline: 3px solid
 .corner a:hover { text-decoration: underline; }
 .corner > a { font-weight: 700; }
 .corner span { font-size: 14px; }
-.corner nav { display: flex; gap: 22px; }
+.corner nav { display: flex; gap: 22px; } .corner a { white-space: nowrap; }
 .scene { padding: 40px clamp(18px, 3vw, 44px); }
 .copy { display: grid; gap: 16px; }
 
@@ -137,6 +137,13 @@ body[data-scene="4"] #hits { display: block; }
 .work .how summary { cursor: pointer; font-weight: 600; min-height: 44px; display: list-item; padding: 9px 0; } .work .how summary:hover { color: var(--red); } .work .how summary:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; } .work .how p + p { margin-top: 13px; }
 .work .mail { overflow-wrap: anywhere; }
 
+/* Research and About: one screen each */
+.solo { background: var(--g); color: #0a1020; min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: auto 1fr; } .read .solo .corner { background: none; }
+.solo main { display: grid; align-content: center; gap: clamp(12px, 2.4vh, 26px); padding: 0 clamp(18px, 3vw, 44px) clamp(18px, 4vh, 44px); } .solo h1 { font-size: clamp(36px, min(4.9vw, 9vh), 74px); }
+.solo .list { margin: 0; } .solo .list li { grid-template-columns: minmax(0, 1fr) 120px; border-top: 1px solid #0a1020; padding: clamp(6px, 1.15vh, 13px) 0; } .solo .list li:last-child { border-bottom: 1px solid #0a1020; } .solo .list a { font-size: clamp(16.5px, 1.45vw, 21px); line-height: 1.28; }
+.solo .aside { font-size: 14px; max-width: 100ch; }
+.solo.about main { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px clamp(28px, 5vw, 80px); align-items: center; align-content: stretch; } .solo .words { display: grid; gap: clamp(10px, 1.9vh, 18px); font-size: clamp(17px, 1.35vw, 20px); line-height: 1.5; max-width: 36em; } .solo canvas { width: 100%; height: min(68vh, 620px); display: block; }
+
 /* Work with me: one screen, six verbs, one cloud of dots */
 .poster { background: var(--poster); color: var(--ptext); min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: auto 1fr; }
 .read .poster .corner { background: none; color: inherit; } .poster a { color: inherit; }
@@ -197,5 +204,8 @@ body[data-scene="4"] #hits { display: block; }
   .end { font-size: 23px; }
   .two { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 820px) { .solo main { align-content: start; } .solo h1 { font-size: 34px; } .solo .list li { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 7px 0; } .solo .list a { font-size: 16px; } .solo .list span { font-size: 13.5px; } .solo .aside { font-size: 13px; }
+  .solo.about main { grid-template-columns: minmax(0, 1fr); align-content: start; } .solo canvas { height: 210px; grid-row: 1; } .solo .words { font-size: 16px; line-height: 1.45; } }
 @media (max-width: 420px) { .corner span { display: none; } .corner { font-size: 15px; gap: 8px; } .corner nav { gap: 11px; } }
+@media (max-width: 380px) { .corner { font-size: 13.5px; } .corner nav { gap: 9px; } }
 @media (prefers-reduced-motion: reduce) { body, .js .copy, .js .copy.on { transition: none; } }

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How the doctor's sum works | Joe Yang</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400..700&display=swap">
+<link rel="stylesheet" href="site.css">
+<meta name="description" content="Joe Yang is a health economist in Toronto.">
+<link rel="canonical" href="https://yeconomist.com/doctors-sum.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'><rect width='34' height='34' rx='7' fill='%231433e6'/><circle cx='8' cy='9' r='2.5' fill='%23ffffff'/><circle cx='14' cy='9' r='2.5' fill='%23ffffff'/><circle cx='20' cy='9' r='2.5' fill='%23ffffff'/><circle cx='26' cy='9' r='2.5' fill='%23ffffff'/><circle cx='5' cy='14.5' r='2.5' fill='%23ffffff'/><circle cx='11' cy='14.5' r='2.5' fill='%23ffffff'/><circle cx='17' cy='14.5' r='2.5' fill='%23ffffff'/><circle cx='23' cy='14.5' r='2.5' fill='%23ffffff'/><circle cx='29' cy='14.5' r='2.5' fill='%23ffffff'/><circle cx='8' cy='20' r='2.5' fill='%23ffffff'/><circle cx='14' cy='20' r='2.5' fill='%23ffffff'/><circle cx='20' cy='20' r='2.5' fill='%23ffffff'/><circle cx='26' cy='20' r='2.5' fill='%23ffffff'/><circle cx='11' cy='25.5' r='2.5' fill='%23ffffff'/><circle cx='17' cy='25.5' r='2.5' fill='%23ffffff'/><circle cx='23' cy='25.5' r='2.5' fill='%23ffffff'/><circle cx='17' cy='30' r='2.5' fill='%23ffffff'/></svg>">
+<meta property="og:title" content="How the doctor&#x27;s sum works">
+<meta property="og:description" content="Joe Yang is a health economist in Toronto.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yeconomist.com/doctors-sum.html">
+<meta property="og:image" content="https://yeconomist.com/share.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="read">
+<div class="posthead night"><header class="corner"><a href="index.html">Joe Yang</a><nav><a href="about.html">About</a><a href="research.html">Research</a><a href="blog.html">Blog</a><a href="work-with-me.html">Work with me</a></nav></header>
+<div class="in"><div><h1>How the doctor's sum works</h1><p>The numbers behind the page about AI note-takers.</p></div><figure style="margin:0"><canvas data-pic="house" role="img" aria-label="A month of saved time. One dot in the house is one minute at home. One person is one extra 20-minute visit."></canvas><p class="cap">A month of saved time. One dot in the house is one minute at home. One person is one extra 20-minute visit.</p></figure></div></div>
+<main class="paper plainpage doctors-sum"><p>The time saved is 24.6 minutes a working day, or 7.9 hours in an average month. About 57% was saved after clinic hours, so at least that much goes home; that caps the picture at 10 visits. It opens on 4, close to my reading of what clinicians said they did with the time. Up to 40 minutes a month goes to other work and isn't drawn. The doctor pays CAD 115 a month for the licence. British Columbia's plan also pays about CAD 26 for each visit, so "by the hour" is shorthand.</p>
+    <p>The AI note-taker is what clinics call an AI scribe. The sum follows my paper <a href="https://ssrn.com/abstract=7751819">Who gets the time AI saves?</a> Contracts that pay by the hour stop paying for billed charting that no longer happens, so a tool that works can still cost the doctor money. The doctor pays for the licence, and each extra visit costs CAD 5 in supplies and time.</p>
+    <p>The weak spots: the time saved is what 423 doctors reported themselves, with no comparison group. Nobody publishes how much evening charting doctors bill, so I use my own estimates (77.5% in British Columbia, which is the plan shown for pay by the hour). <span id="range"></span></p>
+    <p>Pay by the visit is Ontario's fee for each visit. Other hourly plans give other amounts, and in Ontario's a doctor past the 25% limit on time away from patients can come out ahead. This is a rough guide, not billing advice.</p></main>
+<script src="engine.js"></script><script>
+{ const C = window.CALC, cad = v => 'CAD\u00a0' + Math.abs(Math.round(v)).toLocaleString('en-CA'), say = n => (n < 0 ? 'a loss of ' : 'a gain of ') + cad(n);
+  const sum = (prov, pay) => { const i = { prov, pay, payer: 'you', licence: C.DEFAULT_LICENCE, minDay: C.DEFAULT_MIN, visits: Math.min(C.BOUND, 4 / 3 / C.hoursPerMonth(C.DEFAULT_MIN)) }; i.bill = pay === 'ffs' ? 0 : C.defaultBill(i); return C.evaluate(i).range.physician; };
+  const h = sum('bc', 'hourly'), v = sum('on', 'ffs');
+  document.getElementById('range').textContent = `With 4 more patients, half to double the minutes and my range for billing, pay by the hour runs from ${say(h[0])} to ${say(h[1])}. Pay by the visit runs from ${say(v[0])} to ${say(v[1])}.`; }
+</script>
+<script src="blog.js"></script>
+</body>
+</html>

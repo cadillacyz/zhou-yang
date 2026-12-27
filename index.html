@@ -9,7 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400..700&display=swap">
 <link rel="stylesheet" href="site.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');
+{ const to = { blog: 'blog', index: 'research', papers: 'research', data: 'research', sums: 'doctors-sum', work: 'work-with-me' }[location.hash.slice(1)]; if (to) location.replace(to + '.html'); }</script>
 <link rel="canonical" href="https://yeconomist.com/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'><rect width='34' height='34' rx='7' fill='%231433e6'/><circle cx='8' cy='9' r='2.5' fill='%23ffffff'/><circle cx='14' cy='9' r='2.5' fill='%23ffffff'/><circle cx='20' cy='9' r='2.5' fill='%23ffffff'/><circle cx='26' cy='9' r='2.5' fill='%23ffffff'/><circle cx='5' cy='14.5' r='2.5' fill='%23ffffff'/><circle cx='11' cy='14.5' r='2.5' fill='%23ffffff'/><circle cx='17' cy='14.5' r='2.5' fill='%23ffffff'/><circle cx='23' cy='14.5' r='2.5' fill='%23ffffff'/><circle cx='29' cy='14.5' r='2.5' fill='%23ffffff'/><circle cx='8' cy='20' r='2.5' fill='%23ffffff'/><circle cx='14' cy='20' r='2.5' fill='%23ffffff'/><circle cx='20' cy='20' r='2.5' fill='%23ffffff'/><circle cx='26' cy='20' r='2.5' fill='%23ffffff'/><circle cx='11' cy='25.5' r='2.5' fill='%23ffffff'/><circle cx='17' cy='25.5' r='2.5' fill='%23ffffff'/><circle cx='23' cy='25.5' r='2.5' fill='%23ffffff'/><circle cx='17' cy='30' r='2.5' fill='%23ffffff'/></svg>">
 <meta property="og:title" content="Joe Yang: I build with AI, and find out what it&#x27;s worth">
@@ -25,7 +26,7 @@
 <header class="corner">
   <a href="#city">Joe Yang</a>
   
-  <nav><a href="#me">About</a><a href="#blog">Blog</a><a href="work-with-me.html">Work with me</a></nav>
+  <nav><a href="about.html">About</a><a href="research.html">Research</a><a href="blog.html">Blog</a><a href="work-with-me.html">Work with me</a></nav>
 </header>
 
 <main>
@@ -71,76 +72,21 @@
   <p class="lead">Each month, the doctor ends up <b id="pay">CAD 684 worse off</b>.</p>
   <p id="why"></p>
 </div>
-<p class="cap">In the house, one dot is one minute at home. One person is one 20-minute visit. <span id="other"></span><a href="#sums">How it's worked out</a></p><div id="hits"></div></section>
+<p class="cap">In the house, one dot is one minute at home. One person is one 20-minute visit. <span id="other"></span><a href="doctors-sum.html">How it's worked out</a></p><div id="hits"></div></section>
 
 <section class="scene" id="side" data-s="5"><div class="copy">
   <h2>Next, AI may help decide. Whose side will it take?</h2>
   <p class="lead">An insurer and a patient ask the same AI about the same claim.</p>
   <p>Will it lean toward the one who is asking?</p>
   <p>I'm testing that now. My early tests aren't ready to share.</p>
+  <p class="links"><a href="work-with-me.html">Work with me</a> <a href="blog.html">Read the blog</a></p>
 </div>
 <p class="cap">Move your cursor. The AI's eyes follow you.</p></section>
 
-<section class="scene" id="work" data-s="6"><div class="copy">
-  <h2>What are you trying to decide?</h2>
-  <p>Got an idea, a job, a mess or a hunch? Bring it.</p>
-  <p><b>Projects.</b> AI tools and apps, evaluations, forecasts, cost models, papers.</p>
-  <p><b>Roles.</b> AI, data science, health economics, policy or research. Contract, part-time or full-time.</p>
-  <p><b>Or just say hello.</b> I like meeting people who care about these questions.</p>
-  <p class="mail"><a href="mailto:joe@yeconomist.com">joe@yeconomist.com</a> <button class="tap" id="copy" type="button">Copy</button></p>
-  <p class="links"><a href="work-with-me.html">Everything I can help with</a> <a href="#index">My papers</a> <a href="cv.html">My CV</a></p>
-</div></section>
 </main>
 
-<section class="blog" id="blog">
-  <div class="bloghead"><h2>Blog</h2><p class="lead">Two-minute reads on what health care costs, and what you get for it.</p></div>
-  <a class="postrow night" href="blog-drug-forecast.html"><div><h3>How much of a new drug's benefit has anyone seen?</h3><p>In the typical Canadian review, about a tenth. The rest is a forecast.</p><small>2 min read</small></div><canvas data-pic="pill" aria-hidden="true"></canvas></a>
-  <a class="postrow pink" href="blog-chatbot-doctor.html"><div><h3>Why ask a chatbot instead of a doctor?</h3><p>About four in ten people who use chatbots for health had done it. Trust stood out more than access.</p><small>2 min read</small></div><canvas data-pic="crowd" aria-hidden="true"></canvas></a>
-  <a class="postrow sky" href="blog-wegovy-good-days.html"><div><h3>How many good days does Wegovy buy?</h3><p>About 19. At its 2025 list price, it would have needed to buy about 70.</p><small>2 min read</small></div><canvas data-pic="days" aria-hidden="true"></canvas></a>
-  <a class="postrow yellow" href="blog-93-cents.html"><div><h3>Why did Medicare pay 93 cents?</h3><p>Practices in 13 states had asked for USD 1.4 million.</p><small>2 min read</small></div><canvas data-pic="cents" aria-hidden="true"></canvas></a>
-  <a class="postrow night" href="blog-doctors-time.html"><div><h3>AI saves doctors time. Who gains?</h3><p>Same software, same time saved. One doctor ends up worse off, another better off.</p><small>2 min read</small></div><canvas data-pic="house" aria-hidden="true"></canvas></a>
-  <a class="postrow pink" href="blog-ai-licence.html"><div><h3>Is that AI tool licensed in Canada?</h3><p>For about two in five on the US list, I found a licence.</p><small>2 min read</small></div><canvas data-pic="leaf" aria-hidden="true"></canvas></a>
-</section>
-<div class="after">
-<section id="index"><span id="papers"></span><span id="data"></span>
-  <h2>Reports, papers and data</h2>
-  <ul class="list">
-    <li><a href="report-ai-devices.html">Is an FDA-authorized AI device licensed in Canada?</a><span>Report, 2026</span></li>
-    <li><a href="report-medicare-brain-scans.html">Where Medicare pays for AI brain scan analysis, and where it paid 93 cents</a><span>Report, 2026</span></li>
-    <li><a href="https://ssrn.com/abstract=7751819">Who gets the time AI saves? Payment design and Canada's public AI-scribe program</a><span>Preprint, 2026</span></li>
-    <li><a href="https://doi.org/10.2139/ssrn.7682921">Who checks the checkers? What not knowing a checker's accuracy costs an AI evaluation</a><span>Preprint, 2026</span></li>
-    <li><a href="https://doi.org/10.2139/ssrn.7683188">Access or reliance? Using AI chatbot advice instead of contacting a health professional</a><span>Preprint, 2026</span></li>
-    <li><a href="https://osf.io/pmwgh">How far can early overdose death counts be trusted? The analysis plan</a><span>Plan, 2026</span></li>
-    <li><a href="https://github.com/cadillacyz/us-hospital-ehr-table">Main records system, where reported, of 4,627 US hospitals</a><span>Data, 2024</span></li>
-    <li><a href="ai-risk-summaries.html">Which of 216 EHR developers linked a public AI risk summary</a><span>Data, 2026</span></li>
-    <li><a href="collaborate.html">Analysis for clinician-led studies</a><span>For clinicians</span></li>
-    <li><a href="press.html">Press kit, with the limits of each paper's findings</a><span>For journalists</span></li>
-  </ul>
-  <p class="aside">None of the preprints has been peer reviewed yet.</p>
-</section>
-
-<section class="two">
-  <div>
-    <h2>The small print about me</h2>
-    <p>PhD in economics, University of Washington. Four years at Certilytics, building cost-effectiveness and budget-impact models and measuring whether health programs changed the use and cost of care. I also helped build a medical AI assistant there. Before that, pricing and demand at Amazon and Oracle. On my own, I made <a href="https://apps.apple.com/ca/app/stillpare-before-after/id6812502099">Stillpare</a>, an iPhone app.</p>
-    <p>I publish as Zhou Yang. I use AI tools for drafting, code and checking. I choose the questions and answer for the results.</p>
-    <p>I'm open to roles in AI, data science, health economics, evaluation, policy and research. <a href="cv.html">CV</a>, <a href="https://www.linkedin.com/in/zhou-yang-252661a7">LinkedIn</a>, <a href="mailto:joe@yeconomist.com">joe@yeconomist.com</a></p>
-  </div>
-  <div id="sums">
-    <h2>How the doctor's sum works</h2>
-    <p>The time saved is 24.6 minutes a working day, or 7.9 hours in an average month. About 57% was saved after clinic hours, so at least that much goes home; that caps the picture at 10 visits. It opens on 4, close to my reading of what clinicians said they did with the time. Up to 40 minutes a month goes to other work and isn't drawn. The doctor pays CAD 115 a month for the licence. British Columbia's plan also pays about CAD 26 for each visit, so "by the hour" is shorthand.</p>
-    <p>The AI note-taker is what clinics call an AI scribe. The sum follows my paper <a href="https://ssrn.com/abstract=7751819">Who gets the time AI saves?</a> Contracts that pay by the hour stop paying for billed charting that no longer happens, so a tool that works can still cost the doctor money. The doctor pays for the licence, and each extra visit costs CAD 5 in supplies and time.</p>
-    <p>The weak spots: the time saved is what 423 doctors reported themselves, with no comparison group. Nobody publishes how much evening charting doctors bill, so I use my own estimates (77.5% in British Columbia, which is the plan shown for pay by the hour). <span id="range"></span></p>
-    <p>Pay by the visit is Ontario's fee for each visit. Other hourly plans give other amounts, and in Ontario's a doctor past the 25% limit on time away from patients can come out ahead. This is a rough guide, not billing advice.</p>
-  </div>
-</section>
-<footer>
-  <p>The chatbot paper uses Canada Health Infoway's <a href="https://doi.org/10.5683/SP4/FXIQNS">2025 Canadian Digital Health Survey</a>. Infoway doesn't endorse this work. Earlier work: <a href="https://pubmed.ncbi.nlm.nih.gov/32928164/">a paper in BMC Psychiatry</a> (2020) and <a href="https://patents.google.com/patent/US20230401589A1/en">a US patent application</a> (co-inventor).</p>
-</footer>
-</div>
 <script src="engine.js"></script>
 <script src="pictures.js"></script>
 <script src="dots.js"></script>
-<script src="blog.js"></script>
 </body>
 </html>

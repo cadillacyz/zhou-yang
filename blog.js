@@ -67,7 +67,7 @@
     days: (W, H) => part(fill(70, ...box(W, H, 0.92), heart), 19, RED, INK),
     cents: (W, H) => { const L = fill(480, ...box(W, H, 0.56), letters('93¢')); return L.at.map(([x, y]) => [x, y, L.s * 0.42, RED]); },
     leaf: (W, H) => part(fill(1614, ...box(W, H, 1.03), leaf), 671, RED, INK),
-    face: (W, H) => { const [x, y, w] = box(W, H, 1.182), R = w * 4.1 / 560; return window.PORTRAIT.map(([a, c, r]) => [x + a * w, y + c * w, Math.max(0.6, r * R), INK]); },
+    face: (W, H) => { const [x, y, w] = box(W, H, window.PORTRAIT_TALL), R = w * 4.1 / 560; return window.PORTRAIT.map(([a, c, r]) => [x + a * w, y + c * w, Math.max(0.6, r * R), INK]); },
     quote: (W, H) => { const L = fill(460, ...box(W, H, 0.72), quotes); return L.at.map(([x, y]) => [x, y, L.s * 0.42, RED]); },
     study: (W, H) => { const L = fill(900, ...box(W, H, 1.22), study); return L.at.map(([x, y]) => [x, y, L.s * 0.42, INK]); },
     sheet: (W, H) => part(fill(216, ...box(W, H, 1.22), sheet), 53, RED, '#c8d5ff'),

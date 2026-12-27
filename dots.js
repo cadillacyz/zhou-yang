@@ -72,7 +72,7 @@
       }
     },
     () => {   // Joe
-      const a = room(), w = Math.min(a[2] * 0.94, a[3] / 1.182), box = { w, top: a[1] + (a[3] - w * 1.182) / 2 }, x = a[0] + (a[2] - w) / 2, R = w * 4.1 / 560;
+      const a = room(), w = Math.min(a[2] * 0.94, a[3] / window.PORTRAIT_TALL), box = { w, top: a[1] + (a[3] - w * window.PORTRAIT_TALL) / 2 }, x = a[0] + (a[2] - w) / 2, R = w * 4.1 / 560;
       for (const d of D) { const f = FACE[d.face]; put(d, x + f[0] * box.w, box.top + f[1] * box.w, Math.max(0.6, f[2] * R)); }
     },
     () => {   // a heart is a year: red days are the ones the treatment has to give
@@ -123,11 +123,6 @@
       for (const [x, y] of P.at) put(D[i++], x, y, P.s * 0.41, RED);
       for (; i < N; i++) away(D[i]);
       const f = thin ? 14 : 18; marks.push({ t: 'the insurer', x: mx - hw / 2 - gap - sw / 2, y: base + f + 6, s: f, al: 'center' }, { t: 'the AI', x: mx, y: base + f + 6, s: f, al: 'center' }, { t: 'the patient', x: mx + hw / 2 + gap + sw / 2, y: base + f + 6, s: f, al: 'center' });
-    },
-    () => {   // an envelope: write to me
-      const a = room(), w = Math.min(a[2] * 0.92, a[3] * 0.9 / 0.66), h = w * 0.66;
-      const L = fill(1900, a[0] + (a[2] - w) / 2, a[1] + (a[3] - h) / 2, w, h, envelope); L.at.forEach(([x, y], i) => put(D[i], x, y, L.s * 0.41, y - (a[1] + (a[3] - h) / 2) < h * 0.60 - Math.abs(x - a[0] - a[2] / 2) / w * h * 1.16 ? RED : INK));
-      for (let i = 1900; i < N; i++) away(D[i]);
     }
   ];
 
@@ -145,7 +140,7 @@
   const write = () => {
     for (const k of BIG) { const e = $(k); e.textContent = st[k].toLocaleString('en-CA'); e.setAttribute('aria-valuemin', RANGE[k][0]); e.setAttribute('aria-valuemax', RANGE[k][1]); e.setAttribute('aria-valuenow', st[k]); }
     const g = need(); $('days').textContent = g ? `Then it must give you ${g.toLocaleString('en-CA')} extra good day${g === 1 ? '' : 's'}.` : 'Then it has nothing to prove.';
-    const o = money(), v = Math.round(o.physician), r = o.range.physician, say = n => (n < 0 ? 'a loss of ' : 'a gain of ') + cad(n), hour = st.way === 'bc';
+    const o = money(), v = Math.round(o.physician), hour = st.way === 'bc';
     $('end').textContent = `${Math.round(o.hoursHome)} hours at home, ${st.seen || 'no'} more patient${st.seen === 1 ? '' : 's'}.`;
     $('pay').textContent = v < 0 ? `${cad(v)} worse off` : v > 0 ? `${cad(v)} better off` : 'no better or worse off';
     $('pay-bc').setAttribute('aria-pressed', hour); $('pay-ffs').setAttribute('aria-pressed', !hour);
@@ -153,7 +148,6 @@
     $('other').textContent = other ? `Another ${other} minutes go to other work. ` : '';
     $('why').textContent = hour ? 'Why? By the hour (British Columbia), doctors stop being paid for notes they no longer write. They also pay CAD\u00a0115 for the software.' : 'Why? By the visit (Ontario), only extra patients bring in money, and the software costs CAD\u00a0115.';
     $('asked').setAttribute('aria-pressed', !paid); $('got').setAttribute('aria-pressed', paid);
-    $('range').textContent = `With half to double the minutes${hour ? ' and across my range for billing' : ''}, the current answer runs from ${say(r[0])} to ${say(r[1])}.`;
   };
   const change = () => { write(); if (scene === 2 || scene === 4) arrange(0); };
   $('hits').innerHTML = '<button type="button" class="hit"></button>'.repeat(MOST);
@@ -171,7 +165,6 @@
     e.addEventListener('keydown', p => { const m = { ArrowRight: step, ArrowUp: step, ArrowLeft: -step, ArrowDown: -step, PageUp: step * 5, PageDown: -step * 5 }[p.key]; if (m) { p.preventDefault(); set(st[k] + m); } else if (p.key === 'Home' || p.key === 'End') { p.preventDefault(); set(p.key === 'Home' ? lo : hi); } });
   }
 
-  $('copy').addEventListener('click', async e => { try { await navigator.clipboard.writeText('joe@yeconomist.com'); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Select the address to copy it'; } });
 
   /* ---- motion ---- */
   const mouse = { x: -999, y: -999, on: 0 };
@@ -197,7 +190,7 @@
         for (let q = 0; q < 3; q++) d.c[q] += (d.tc[q] - d.c[q]) * 0.1;
       }
       const dx = d.x - mouse.x, dy = d.y - mouse.y, m = dx * dx + dy * dy;
-      if (mouse.on && (scene < 4 || scene === 6) && m < reach * reach && m > 0.01) { const l = Math.sqrt(m), f = (1 - l / reach) ** 2 * 9; d.vx += dx / l * f; d.vy += dy / l * f; }
+      if (mouse.on && scene < 4 && m < reach * reach && m > 0.01) { const l = Math.sqrt(m), f = (1 - l / reach) ** 2 * 9; d.vx += dx / l * f; d.vy += dy / l * f; }
       d.vx *= 0.76; d.vy *= 0.76; d.x += d.vx; d.y += d.vy;
       e += Math.abs(d.vx) + Math.abs(d.vy) + Math.abs(d.tr - d.r) + (clock < d.wait ? 1 : 0);
     }
