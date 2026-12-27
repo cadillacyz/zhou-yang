@@ -1,127 +1,36 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>EHR AI Risk Summaries</title>
-<meta name="description" content="How many US EHR developers linked a public AI risk summary on 26 Oct 2026, before the HTI-5 rule ends the duty, and what the summaries say. Counts only; no developer is named.">
-<link rel="canonical" href="https://cadillacyz.github.io/zhou-yang/ai-risk-summaries.html">
-<link rel="icon" href="figures/zhou-yang.jpg">
+<title>AI risk summaries | Joe Yang</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:wght@400;500&display=swap">
-<style>
-/* Layout: the same tokens as the profile page. A table page: headline, what the summaries say, the counts table, then definitions, method, limits and sources. Light only, like the profile page. */
-:root {
-  --bg: #f4f7f6;
-  --paper: #ffffff;
-  --ink: #14312c;
-  --muted: #4e645d;
-  --rule: #d3dfda;
-  --band: #e9f0ed;
-  --accent: #0b6b5f;
-  --display: "Spectral", Georgia, "Times New Roman", serif;
-  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-  color-scheme: light;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--body);
-  font-size: 1.0625rem;
-  line-height: 1.6;
-}
-.wrap {
-  max-width: 860px;
-  margin-inline: auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 48px 40px;
-  display: grid;
-  gap: 40px;
-}
-a { color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-p, h1, h2, h3, figure, ul, ol, dl { margin: 0; }
-header { display: grid; gap: 14px; }
-.back { font-size: 0.875rem; font-weight: 500; }
-.topic { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-h1 {
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(2rem, 6vw, 2.875rem);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-}
-.lede { font-family: var(--display); font-size: 1.3125rem; line-height: 1.45; max-width: 68ch; text-wrap: pretty; }
-header p:not(.lede):not(.status):not(.back):not(.topic) { max-width: 68ch; }
-.status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 0.875rem; color: var(--muted); }
-.pill {
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: 1.5;
-  padding: 1px 9px;
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  color: var(--accent);
-  background: var(--paper);
-  white-space: nowrap;
-}
-.downloads { display: flex; flex-wrap: wrap; gap: 4px 20px; font-weight: 500; font-size: 0.9375rem; }
-figure { display: grid; gap: 10px; min-width: 0; }
-figure a { display: block; background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 12px; }
-figure img { display: block; width: 100%; height: auto; }
-figcaption { font-size: 0.875rem; color: var(--muted); max-width: 68ch; }
-
-section { display: grid; gap: 14px; padding-top: 28px; border-top: 1px solid var(--rule); min-width: 0; }
-h2 { font-family: var(--display); font-weight: 500; font-size: 1.625rem; line-height: 1.2; }
-section > p, section > ul, section > ol { max-width: 68ch; }
-section ul, section ol { padding-left: 1.2em; display: grid; gap: 8px; }
-.note { color: var(--muted); font-size: 0.9375rem; }
-.recheck { max-width: 68ch; background: var(--paper); border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 16px; font-size: 0.9375rem; }
-
-.scroll { overflow-x: auto; background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; }
-table { border-collapse: collapse; width: 100%; font-size: 0.875rem; line-height: 1.4; }
-th, td { padding: 7px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: bottom; }
-thead th { background: var(--band); font-weight: 600; font-size: 0.8125rem; }
-td { text-align: right; font-variant-numeric: tabular-nums; }
-thead th:not(:first-child) { text-align: right; }
-tbody th { font-weight: 400; min-width: 13em; }
-tr.total th, tr.total td { font-weight: 600; }
-tr.group th { font-style: italic; color: var(--muted); font-weight: 500; padding-top: 14px; }
-tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
-
-.defs { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 18px; max-width: 76ch; }
-.defs dt { font-weight: 600; }
-.defs dd { margin: 0; min-width: 0; }
-
-footer { font-size: 0.875rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 18px; padding-top: 20px; border-top: 1px solid var(--rule); }
-
-@media (max-width: 640px) {
-  .wrap { padding-block: 32px; gap: 32px; }
-  figure a { padding: 6px; }
-  tbody th, thead th:first-child { min-width: 9em; position: sticky; left: 0; background: var(--paper); box-shadow: 1px 0 0 var(--rule); }
-  thead th:first-child { background: var(--band); }
-  .defs { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .defs dd { margin-bottom: 10px; }
-}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400..700&display=swap">
+<link rel="stylesheet" href="site.css">
+<meta name="description" content="Joe Yang is a health economist in Toronto.">
+<link rel="canonical" href="https://cadillacyz.github.io/zhou-yang/ai-risk-summaries.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'><rect width='34' height='34' rx='7' fill='%23f5b5c4'/><circle cx='8' cy='9' r='2.5' fill='%23dc2f17'/><circle cx='14' cy='9' r='2.5' fill='%23dc2f17'/><circle cx='20' cy='9' r='2.5' fill='%23dc2f17'/><circle cx='26' cy='9' r='2.5' fill='%23dc2f17'/><circle cx='5' cy='14.5' r='2.5' fill='%23dc2f17'/><circle cx='11' cy='14.5' r='2.5' fill='%23dc2f17'/><circle cx='17' cy='14.5' r='2.5' fill='%23dc2f17'/><circle cx='23' cy='14.5' r='2.5' fill='%23dc2f17'/><circle cx='29' cy='14.5' r='2.5' fill='%23dc2f17'/><circle cx='8' cy='20' r='2.5' fill='%23dc2f17'/><circle cx='14' cy='20' r='2.5' fill='%23dc2f17'/><circle cx='20' cy='20' r='2.5' fill='%23dc2f17'/><circle cx='26' cy='20' r='2.5' fill='%23dc2f17'/><circle cx='11' cy='25.5' r='2.5' fill='%23dc2f17'/><circle cx='17' cy='25.5' r='2.5' fill='%23dc2f17'/><circle cx='23' cy='25.5' r='2.5' fill='%23dc2f17'/><circle cx='17' cy='30' r='2.5' fill='%23dc2f17'/></svg>">
+<meta property="og:title" content="AI risk summaries">
+<meta property="og:description" content="Joe Yang is a health economist in Toronto.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cadillacyz.github.io/zhou-yang/ai-risk-summaries.html">
+<meta property="og:image" content="https://cadillacyz.github.io/zhou-yang/share.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
-<div class="wrap">
-  <header>
-    <p class="back"><a href="index.html#data">Back to my research</a></p>
+<body class="read">
+<div class="posthead night"><header class="corner"><a href="index.html">Joe Yang</a><nav><a href="index.html#me">About</a><a href="blog.html">Blog</a><a href="index.html#work">Work with me</a></nav></header>
+<div class="in"><div><h1>Who publishes an AI risk summary?</h1><p>A count of US health software makers on 26 October 2026, before the rule ended.</p></div><figure style="margin:0"><canvas data-pic="sheet" role="img" aria-label="216 dots, one for each software maker certified under the rule. The 53 red ones linked a public AI risk summary."></canvas><p class="cap">216 dots, one for each software maker certified under the rule. The 53 red ones linked a public AI risk summary.</p></figure></div></div>
+<main class="paper plainpage"><div>
+    
     <p class="topic">Public data · AI transparency rules</p>
-    <h1>Who publishes an AI risk summary before the US duty ends</h1>
+    <h2>Who publishes an AI risk summary before the US duty ends</h2>
     <p class="lede">On 26 Oct 2026, 53 of the 216 US health IT developers certified to the decision-support criterion linked a public AI risk summary from their CHPL listing (24.5%). The other 163 linked none on any listing; for those listings, CHPL shows its standard line that the developer "does not currently supply a Predictive DSI as part of its Health IT Module" (that is, no predictive decision-support tool in its certified software).</p>
     <p>ONC's HTI-5 final rule ends this duty on Mon 28 Dec 2026. This table is the record from before it does. The same pages will be captured again on Mon 4 Jan, Mon 5 Apr and Mon 5 Jul 2027, to see which developers keep, change or remove a summary. No developer is named here.</p>
     <p class="recheck"><strong>Checked again Fri 13 Nov 2026: no material change found.</strong> Live CHPL lists 288 (b)(11) listings from 217 developers. The same 78 listings link the same addresses as on 26 Oct, so the same 53 developers link a summary; the one listing added since, certified 5 Nov by a new developer, links none. All 52 linked addresses were tried again: 49 opened; 1 timed out in a browser but gave the script the same page source as on 26 Oct; 1 failed its security-certificate check; and 1 sits behind a bot check, as on 26 Oct. Of the 46 with text from 26 Oct, 34 show identical text, 1 has the same summary inside byte-identical page source, 10 changed only in menus, banners, news items, a page's build date or one capitalization (a keyword check of the changed lines found nothing in the summary itself), and 1 could be compared only on its summary section, which is unchanged. The rule is unchanged: the Federal Register shows no correction or delay, and it still takes effect 28 Dec 2026. The coded table below stays the record of 26 Oct. One wording fix: this page used to say the other 163 "stated" that they don't currently supply a predictive tool. They linked no summary, and CHPL shows its standard line for any listing without one; that line is CHPL's own wording, not the developers'.</p>
     <p class="status"><span class="pill">Public data</span> <span>A count on one day · AI-coded; a person checked 10 of 53 · Not peer reviewed · ONC CHPL, 26 Oct 2026 · Checked again 13 Nov 2026</span></p>
     <p class="downloads"><a href="data/hti5_baseline_by_group.csv">Download the table (CSV)</a> <a href="data/hti5_headline.csv">Headline numbers (CSV)</a></p>
-  </header>
+  </div>
 
   <figure>
     <a href="figures/ai-risk-summaries.png"><img src="figures/ai-risk-summaries.png" width="1428" height="370" alt="Bar chart of 216 certified EHR developers on 26 October 2026: 53 linked a public AI risk summary and 163 linked none, which CHPL shows as not currently supplying a predictive decision-support tool as part of their certified software."></a>
@@ -142,7 +51,7 @@ footer { font-size: 0.875rem; color: var(--muted); display: flex; flex-wrap: wra
     <h2>The table</h2>
     <p class="note">Counts of developers, except linked listings. Each breakdown adds up to 53. On a phone, swipe the table sideways.</p>
     <div class="scroll">
-      <table>
+      <div class="scroll"><table>
         <thead><tr><th scope="col">Group</th><th scope="col">Developers</th><th scope="col">Linked listings</th><th scope="col">Text saved</th><th scope="col">Names a tool</th><th scope="col">Kinds only</th><th scope="col">Process or none</th><th scope="col">Not coded</th><th scope="col">Date</th><th scope="col">Version only</th></tr></thead>
         <tbody>
           <tr class="total"><th scope="row">All</th><td>53</td><td>78</td><td>45</td><td>16</td><td>5</td><td>20</td><td>12</td><td>18</td><td>3</td></tr>
@@ -163,7 +72,7 @@ footer { font-size: 0.875rem; color: var(--muted); display: flex; flex-wrap: wra
           <tr><th scope="row">Specialty ambulatory</th><td>4</td><td>4</td><td>4</td><td>0</td><td>0</td><td>4</td><td>0</td><td>3</td><td>0</td></tr>
           <tr><th scope="row">Other (4 segments of 2 or fewer developers each)</th><td>6</td><td>9</td><td>6</td><td>1</td><td>0</td><td>2</td><td>3</td><td>2</td><td>0</td></tr>
         </tbody>
-      </table>
+      </table></div>
     </div>
     <p class="note">The CSV has the same rows. It also splits "Text saved" into same-day, earlier copy only and none, and adds two date columns ("neither" and "not coded").</p>
   </section>
@@ -218,11 +127,12 @@ footer { font-size: 0.875rem; color: var(--muted); display: flex; flex-wrap: wra
     </dl>
   </section>
 
-  <footer>
+  <div>
     <span>Zhou Yang, PhD · Toronto</span>
     <a href="index.html">Research</a>
     <a href="cv.html">CV</a>
-  </footer>
-</div>
+  </div></main>
+
+<script src="blog.js"></script>
 </body>
 </html>

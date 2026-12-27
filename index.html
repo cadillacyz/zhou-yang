@@ -1,865 +1,144 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Joe (Zhou) Yang, PhD</title>
-<meta name="description" content="Joe (Zhou) Yang, PhD, is an economist in Toronto who studies how AI in health care gets tested, paid for and used by patients.">
-<meta property="og:title" content="Joe (Zhou) Yang, PhD">
-<meta property="og:description" content="An economist in Toronto studying how AI in health care gets tested, paid for and used by patients.">
-<meta property="og:type" content="profile">
+<title>Joe Yang, health economist</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Joe Yang, PhD, is a health economist in Toronto. Cost models, program evaluations and data reports for health care.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:wght@400;500;600&display=swap">
-<style>
-/* Colours: navy and gold (Joe's pick, Sun 13 Dec 2026), with a navy dark mode; the teal version is site.v4-teal.css.
-   Redesign, Mon 30 Nov 2026: one column, a short first screen, three findings as big numbers with a small chart each,
-   then a compact list. One accent colour (teal). Light and dark; the paper figures on the press page keep a white frame. */
-:root {
-  color-scheme: light dark;
-  --bg: #f7f8fb;
-  --paper: #ffffff;
-  --ink: #0b1b33;
-  --muted: #4a5568;
-  --rule: #e3e7ef;
-  --axis: #c2c9d6;
-  --accent: #1c3d7a;
-  --accent-hover: #142d5c;
-  --accent-soft: #edf1f9;
-  --on-accent: #ffffff;
-  --bar: #1c3d7a;
-  --bar-2: #a87a10;
-  --loss: #b83a2e;
-  --shadow: rgba(11, 27, 51, 0.30);
-  --figure-bg: #ffffff;
-  --ctl: #7c8698;
-  --display: "Spectral", Georgia, "Times New Roman", serif;
-  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-  --card-border: #e3e7ef;
-  --card-shadow: 0 1px 2px rgba(11, 27, 51, 0.05), 0 10px 28px rgba(11, 27, 51, 0.06);
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0b1220;
-    --paper: #131c2e;
-    --ink: #e6ecf5;
-    --muted: #a4b0c3;
-    --rule: #243049;
-    --axis: #3a4762;
-    --accent: #e0b54a;
-    --accent-hover: #ecc970;
-    --accent-soft: #1d2840;
-    --on-accent: #1a1405;
-    --bar: #7fa3e6;
-    --bar-2: #e0b54a;
-    --loss: #ff8a7a;
-    --shadow: rgba(0, 0, 0, 0.75);
-    --ctl: #5f6d84;
-    --card-border: #243049;
-    --card-shadow: none;
-  }
-}
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--body);
-  font-size: 1.0625rem;
-  line-height: 1.6;
-}
-img { max-width: 100%; }
-p, h1, h2, h3, ul, figure { margin: 0; }
-a { color: var(--accent); text-underline-offset: 3px; }
-a:focus-visible, .btn:focus-visible, .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-.wrap {
-  max-width: 1040px;
-  margin-inline: auto;
-  padding: 72px max(20px, env(safe-area-inset-right, 0px)) 48px max(20px, env(safe-area-inset-left, 0px));
-  display: grid;
-  gap: 96px;
-}
-
-/* First screen */
-.hero { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 48px; align-items: center; max-width: 860px; }
-.photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 1px solid var(--rule); background: var(--paper); }
-.hero-text { display: grid; gap: 14px; min-width: 0; }
-h1 { font-family: var(--display); font-weight: 500; font-size: clamp(2rem, 8.4vw, 3.5rem); line-height: 1.05; letter-spacing: -0.015em; }
-.byline { color: var(--muted); font-size: 1rem; }
-.lede { font-family: var(--display); font-size: clamp(1.375rem, 3vw, 1.75rem); line-height: 1.35; text-wrap: balance; max-width: 40ch; }
-.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
-.btn {
-  display: inline-block; min-width: 108px; text-align: center;
-  padding: 10px 20px; border-radius: 999px; border: 1.5px solid var(--accent);
-  font-weight: 600; font-size: 0.9875rem; text-decoration: none; color: var(--accent); background: var(--paper);
-}
-.btn.primary { background: var(--accent); color: var(--on-accent); }
-.btn:hover { background: var(--accent-soft); }
-.btn.primary:hover { background: var(--accent-hover); }
-
-/* Sections */
-.block { display: grid; gap: 28px; }
-.block.narrow { max-width: 68ch; gap: 16px; }
-.head { display: grid; gap: 6px; }
-h2 { font-family: var(--display); font-weight: 500; font-size: 2rem; line-height: 1.2; }
-.note { color: var(--muted); }
-.note.small { font-size: 0.9375rem; max-width: 80ch; }
-
-/* Findings as three cards */
-.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.card { background: var(--paper); border: 1px solid var(--card-border); box-shadow: var(--card-shadow); border-radius: 14px; padding: 28px 26px 24px; display: flex; flex-direction: column; gap: 12px; }
-.topic { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-.big { font-family: var(--body); font-weight: 600; font-size: 3.25rem; line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
-.unit { display: block; margin-top: 8px; font-family: var(--body); font-weight: 500; font-size: 1rem; letter-spacing: 0; color: var(--muted); }
-.card > p:not(.topic):not(.big):not(.more) { font-size: 1rem; line-height: 1.55; }
-.more { margin-top: auto; padding-top: 6px; font-weight: 600; font-size: 0.9375rem; color: var(--muted); }
-.more a::after { content: " \2192"; }
-
-/* v4: each card leads with a one-line headline (its number in the accent colour) and a short hook. */
-.card .headline { font-family: var(--body); font-weight: 600; font-size: 1.5rem; line-height: 1.22; letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
-.card .headline .num { color: var(--accent); }
-.card .hook { color: var(--ink); }
-@media (max-width: 640px) { .card .headline { font-size: 1.375rem; } }
-
-/* Card charts: horizontal bars drawn in HTML, one series, every value labelled at the bar tip. */
-.chart { display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid var(--rule); }
-.chart .plot { display: grid; gap: 7px; }
-.chart .axis { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-.chart .group { font-size: 0.8125rem; font-weight: 600; color: var(--ink); margin-top: 3px; }
-.chart .row { display: grid; gap: 2px; }
-.chart .lab { font-size: 0.8125rem; line-height: 1.35; color: var(--muted); }
-.chart .track { display: flex; align-items: center; gap: 8px; min-height: 18px; border-left: 1px solid var(--axis); }
-.chart .bar { flex: none; display: block; height: 14px; width: calc((100% - 4.75rem) * var(--f)); min-width: 3px; background: var(--bar); border-radius: 0 4px 4px 0; }
-.chart .val { font-size: 0.875rem; font-weight: 600; color: var(--ink); white-space: nowrap; }
-.chart .ctitle { font-size: 0.9375rem; font-weight: 600; line-height: 1.35; color: var(--ink); }
-.chart .legend { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 0.8125rem; line-height: 1.4; color: var(--muted); }
-.chart .legend span { display: inline-flex; align-items: center; gap: 6px; }
-.chart .legend b { font-weight: inherit; }
-.chart .key { display: inline-block; flex: none; width: 12px; height: 10px; border-radius: 0 3px 3px 0; background: var(--bar); }
-.chart .key.alt, .chart .bar.alt { background: var(--bar-2); }
-.chart .pair { display: grid; gap: 2px; border-left: 1px solid var(--axis); }
-.chart .pair .track { border-left: 0; min-height: 14px; }
-.chart .bar.thin { height: 10px; }
-.chart figcaption { font-size: 0.8125rem; line-height: 1.45; color: var(--muted); }
-
-/* v3: interactive charts. charts.js builds these; without JavaScript the static bars above show. */
-.chart.is-live { position: relative; }
-.chart .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.chart .ctl-label { width: 100%; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-.chart .seg { font: inherit; font-size: 0.8125rem; line-height: 1.2; min-height: 44px; padding: 6px 14px; border: 1px solid var(--ctl); border-radius: 999px; background: var(--paper); color: var(--ink); cursor: pointer; }
-.chart .seg:hover { border-color: var(--accent); }
-.chart .seg[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.chart .seg:focus-visible, .chart [data-tip]:focus-visible, .chart input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.chart .slider { display: grid; gap: 2px; }
-.chart .slider input { width: 100%; min-height: 44px; margin: 2px 0 0; accent-color: var(--accent); cursor: pointer; }
-.chart .say { font-size: 0.8125rem; line-height: 1.45; color: var(--ink); min-height: 2.9em; }
-.chart[data-chart="testing"] .say { min-height: 4.35em; }
-.chart.is-live .legend { min-height: 2.8em; align-content: flex-start; }
-.chart [data-tip] { cursor: pointer; border-radius: 4px; }
-.chart.is-live .row:hover .lab { color: var(--ink); }
-.chart .row.is-off .lab { opacity: 0.5; }
-.chart .row.is-off .bar { min-width: 0; }
-.chart .row.is-now .lab { color: var(--ink); font-weight: 600; }
-.chart[data-chart="testing"] .row:not(.is-now):not(.is-off) .bar { opacity: 0.5; }
-.chart .dtrack { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
-.chart .dtrack .half { display: flex; align-items: center; gap: 6px; min-width: 0; height: 18px; }
-.chart .dtrack .neg { justify-content: flex-end; border-right: 1px solid var(--axis); }
-.chart .dtrack .bar { width: calc((100% - 4.25rem) * var(--f)); min-width: 0; }
-.chart .dtrack .neg .bar { border-radius: 4px 0 0 4px; }
-.chart .bar.loss { background: var(--loss); }
-.chart .tip { display: none; position: absolute; left: 0; right: 0; z-index: 3; display: grid; gap: 2px; padding: 8px 10px; border-radius: 8px; background: var(--ink); color: var(--bg); font-size: 0.8125rem; line-height: 1.4; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18); pointer-events: none; }
-.chart .tip[hidden] { display: none; }
-.chart .tip strong { font-weight: 600; }
-.chart.is-live .val { transition: opacity 0.3s; }
-.chart.is-pre .bar { width: 0 !important; }
-.chart.is-pre .val { opacity: 0; }
-@media (prefers-reduced-motion: reduce) {
-  .chart.is-live .bar, .chart.is-live .val { transition: none; }
-}
-
-/* Sun 13 Dec 2026, after a design review: calm charts. Final numbers show at once; bars ease for 180 ms when the
-   reader switches; details sit in a line under the chart; no card lift or bounce. */
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-.chart.is-live .bar { transition: width 0.18s ease-out; }
-.chart .bar.ink { background: var(--muted); }
-.chart .row.all { margin-bottom: 6px; }
-.chart .detail { display: grid; gap: 2px; padding: 8px 0 0; border-top: 1px dashed var(--rule); font-size: 0.8125rem; line-height: 1.45; color: var(--ink); }
-.chart .detail strong { font-weight: 600; }
-.chart .detail .hint { color: var(--muted); font-size: 0.75rem; }
-.chart .detail.is-on { padding: 8px 10px; border-top: 0; border-radius: 8px; background: var(--accent-soft); }
-.chart .is-picked { outline: 2px solid var(--accent); outline-offset: 2px; }
-.chart .ends { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); }
-.chart .daxis { display: flex; justify-content: space-between; }
-.chart .dtrack .pos .val, .chart .dtrack .neg .val { font-variant-numeric: tabular-nums; }
-.chart .nnum { line-height: 1; }
-.chart .ncount { font-size: 2rem; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
-.chart .nunit { font-size: 0.9375rem; font-weight: 600; color: var(--muted); }
-.chart .ncase { min-height: 2.9em; font-size: 0.8125rem; line-height: 1.45; color: var(--muted); }
-.chart .ngrid { position: relative; width: 100%; }
-.chart .ngrid i { position: absolute; left: 0; top: 0; width: var(--cell, 6px); height: var(--cell, 6px); border-radius: 1.5px; background: var(--rule);
-  transform: translate(var(--x, 0px), var(--y, 0px)); transition: background-color 0.18s ease-out; }
-.chart .ngrid i.on { background: var(--bar); }
-.chart .ngrid i.on.extra { background: var(--bar-2); }
-.chart .nlegend { min-height: 2.8em; }
-@media (prefers-reduced-motion: reduce) {
-  .chart.is-live .bar, .chart .ngrid i { transition: none; }
-}
-
-/* Papers */
-.papers { list-style: none; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--rule); max-width: 860px; }
-.papers li { display: grid; grid-template-columns: 132px minmax(0, 1fr); column-gap: 18px; row-gap: 2px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
-.papers .badge { grid-row: 1 / span 2; align-self: start; justify-self: start; margin-top: 3px; }
-.papers .title { font-weight: 500; }
-.papers a.title { color: var(--ink); text-decoration-color: var(--ctl); text-decoration-thickness: 1px; }
-.papers a.title:hover { color: var(--accent); }
-.papers .where { color: var(--muted); font-size: 0.9375rem; }
-.badge { font-size: 0.75rem; font-weight: 600; line-height: 1.5; padding: 2px 10px; border-radius: 999px; background: var(--accent); color: var(--on-accent); white-space: nowrap; }
-.badge.muted { background: var(--paper); color: var(--accent); border: 1px solid var(--accent); padding: 1px 9px; }
-
-/* Public data tools */
-.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 860px; }
-.tile { display: grid; gap: 4px; padding: 18px 20px; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); text-decoration: none; color: var(--ink); }
-.tile strong { color: var(--accent); font-weight: 600; }
-.tile span { color: var(--muted); font-size: 0.9375rem; }
-.tile:hover { border-color: var(--accent); }
-
-.links { display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 600; }
-
-footer { display: grid; gap: 6px; padding-top: 24px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.875rem; }
-
-/* Press page */
-.back { font-weight: 600; font-size: 0.9375rem; }
-.press { display: grid; gap: 56px; max-width: 760px; }
-.press h1 { font-size: clamp(2.25rem, 5vw, 3rem); }
-.press h2 { font-size: 1.625rem; }
-.press section { display: grid; gap: 14px; }
-.press .bio { background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; }
-.press ul.plain { padding-left: 1.1em; display: grid; gap: 4px; }
-.press .num { display: grid; gap: 12px; padding-top: 24px; border-top: 1px solid var(--rule); }
-.press .num h3 { font-family: var(--display); font-weight: 500; font-size: 1.375rem; line-height: 1.3; }
-.press figure { display: grid; gap: 8px; }
-.press figure a { display: block; background: var(--figure-bg); border: 1px solid var(--rule); border-radius: 10px; padding: 10px; }
-.press figure img { display: block; width: 100%; height: auto; }
-.press figcaption { font-size: 0.875rem; color: var(--muted); }
-.press .portrait { width: 160px; height: auto; border-radius: 12px; border: 1px solid var(--rule); }
-
-@media (max-width: 900px) {
-  .cards { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .card { padding: 22px 20px 20px; }
-}
-@media (max-width: 640px) {
-  .wrap { padding-top: 24px; gap: 48px; }
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .photo { width: 96px; }
-  .byline { text-wrap: balance; }
-  h2 { font-size: 1.625rem; }
-  .big { font-size: 2.75rem; }
-  .papers li { grid-template-columns: minmax(0, 1fr); }
-  .papers .badge { grid-row: auto; margin: 0 0 4px; }
-  .tiles { grid-template-columns: minmax(0, 1fr); }
-  .btn { min-width: 0; flex: 1 1 0; padding: 10px 12px; }
-}
-
-/* Collaborate page and the home-page line (update, Sun 13 Dec 2026) */
-.cta { font-weight: 600; }
-.collab .lede { font-size: 1.1875rem; line-height: 1.5; max-width: none; }
-.collab ol.plain { padding-left: 1.4em; display: grid; gap: 4px; }
-.collab .fine { font-size: 0.9375rem; color: var(--muted); }
-@media (max-width: 640px) {
-  /* Four menu buttons: two rows of two on phones, so "Collaborate" fits */
-  .hero .buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero .btn { flex: none; }
-}
-
-/* Home landmark, paper metadata and citations (Sun 13 Dec 2026) */
-.wrap > main { display: grid; gap: inherit; }
-.papers .meta { grid-column: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; font-size: 0.875rem; color: var(--muted); }
-.papers .meta a { font-weight: 500; }
-.papers details.cite summary { cursor: pointer; color: var(--accent); font-weight: 500; }
-.papers details.cite summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.papers details.cite[open] { flex-basis: 100%; }
-.papers details.cite pre { margin: 6px 0 0; padding: 10px 12px; overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); color: var(--ink); font-size: 0.75rem; line-height: 1.5; white-space: pre; }
-.more .src { font-weight: 400; }
-.chart figcaption .src { display: block; margin-top: 2px; }
-@media (max-width: 640px) { .papers .meta { grid-column: 1; } }
-.press .lead { font-weight: 600; }
-.nw { white-space: nowrap; }
-@media (max-width: 640px) { .byline .sep { display: none; } .byline .nw { display: block; } }
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400..700&display=swap">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="canonical" href="https://cadillacyz.github.io/zhou-yang/">
-<link rel="icon" href="figures/zhou-yang.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'><rect width='34' height='34' rx='7' fill='%23f5b5c4'/><circle cx='8' cy='9' r='2.5' fill='%23dc2f17'/><circle cx='14' cy='9' r='2.5' fill='%23dc2f17'/><circle cx='20' cy='9' r='2.5' fill='%23dc2f17'/><circle cx='26' cy='9' r='2.5' fill='%23dc2f17'/><circle cx='5' cy='14.5' r='2.5' fill='%23dc2f17'/><circle cx='11' cy='14.5' r='2.5' fill='%23dc2f17'/><circle cx='17' cy='14.5' r='2.5' fill='%23dc2f17'/><circle cx='23' cy='14.5' r='2.5' fill='%23dc2f17'/><circle cx='29' cy='14.5' r='2.5' fill='%23dc2f17'/><circle cx='8' cy='20' r='2.5' fill='%23dc2f17'/><circle cx='14' cy='20' r='2.5' fill='%23dc2f17'/><circle cx='20' cy='20' r='2.5' fill='%23dc2f17'/><circle cx='26' cy='20' r='2.5' fill='%23dc2f17'/><circle cx='11' cy='25.5' r='2.5' fill='%23dc2f17'/><circle cx='17' cy='25.5' r='2.5' fill='%23dc2f17'/><circle cx='23' cy='25.5' r='2.5' fill='%23dc2f17'/><circle cx='17' cy='30' r='2.5' fill='%23dc2f17'/></svg>">
+<meta property="og:title" content="Joe Yang, health economist">
+<meta property="og:description" content="Joe Yang, PhD, is a health economist in Toronto. Cost models, program evaluations and data reports for health care.">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://cadillacyz.github.io/zhou-yang/">
-<meta property="og:image" content="https://cadillacyz.github.io/zhou-yang/figures/zhou-yang.jpg">
+<meta property="og:image" content="https://cadillacyz.github.io/zhou-yang/share.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
-<div class="wrap">
-  <header class="hero">
-    <img class="photo" src="figures/zhou-yang.jpg" width="640" height="640" alt="Portrait of Joe (Zhou) Yang">
-    <div class="hero-text">
-      <h1>Joe (Zhou) Yang, PhD</h1>
-      <p class="byline"><span class="nw">Economist in Toronto</span><span class="sep"> · </span><span class="nw">publishes as Zhou Yang</span></p>
-      <p class="lede">I study how AI in health care gets tested, paid for and used by patients.</p>
-      <nav class="buttons" aria-label="Main">
-        <a class="btn primary" href="#papers">Papers</a>
-        <a class="btn" href="cv.html">CV</a>
-        <a class="btn" href="collaborate.html">Collaborate</a>
-        <a class="btn" href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
+<body data-scene="0">
+<canvas id="dots" role="img" aria-label="3,272 dots that redraw themselves for each part of the page. The text beside them gives every number."></canvas>
 
-  <main>
-  <section id="research" class="block">
-    <div class="head">
-      <h2>What I found</h2>
-      <p class="note">Early findings from my preprints and working papers. None has been peer reviewed yet.</p>
-    </div>
-    <div class="cards">
-      <article class="card">
-        <p class="topic">Patients and AI</p>
-        <h3 class="headline"><span class="num">4 in 10</span> surveyed Canadian <span class="nw">health-chatbot</span> users say they asked a chatbot instead of a professional</h3>
-        <p class="hook">No regular provider? No clear difference. High trust in chatbots? About twice the rate.</p>
-        <figure class="chart" data-chart="patients">
-          <div class="plot" role="img" aria-label="Grouped bar chart of the share who used a chatbot instead of a professional, adjusted. Users with high trust in chatbot health information: 64% with a family doctor or nurse practitioner and 61% with no regular provider. Other users: 30% and 28%.">
-            <p class="ctitle">About twice as common with high trust in chatbots</p>
-            <p class="legend"><span><i class="key"></i>Family doctor or nurse practitioner</span><span><i class="key alt"></i>No regular provider</span></p>
-            <p class="group">High trust in chatbots</p>
-            <div class="pair">
-              <span class="track"><span class="bar thin" style="--f:0.643"></span><span class="val">64%</span></span>
-              <span class="track"><span class="bar thin alt" style="--f:0.610"></span><span class="val">61%</span></span>
-            </div>
-            <p class="group">Other users</p>
-            <div class="pair">
-              <span class="track"><span class="bar thin" style="--f:0.299"></span><span class="val">30%</span></span>
-              <span class="track"><span class="bar thin alt" style="--f:0.284"></span><span class="val">28%</span></span>
-            </div>
-          </div>
-          <figcaption>Trust-group bars are adjusted for age, income and more (exploratory). The trust gap is expected: people who trusted chatbot health information more were likelier to say they had sought advice from one instead of a professional. <span class="src">Source: Figure 1 and Table 3 of the preprint.</span></figcaption>
-        </figure>
-        <p class="more"><a href="https://ssrn.com/abstract=7683188">Read the preprint</a> · <a href="press.html#chatbots">Limits</a></p>
-      </article>
-      <article class="card">
-        <p class="topic">Testing AI</p>
-        <h3 class="headline">Grading an AI scribe can take <span class="num">732 notes</span>, not 25</h3>
-        <p class="hook">Why the jump? Most of those notes are the price of not knowing how accurate the human checkers are.</p>
-        <figure class="chart" data-chart="testing">
-          <div class="plot" role="img" aria-label="Bar chart of notes needed per test, each risk of a wrong verdict held to 10%. Reviewers who never make a mistake: 25 notes. Reviewers who catch 60 to 100% of errors with 0 to 5% false alarms, exact rates known: up to 75. Same range; exact rates unknown: 732.">
-            <p class="axis">What is known about the reviewers</p>
-            <div class="row"><span class="lab">They never make a mistake</span><span class="track"><span class="bar" style="--f:calc(25 / 732)"></span><span class="val">25</span></span></div>
-            <div class="row"><span class="lab">They catch 60–100% of errors, 0–5% false alarms; rates known</span><span class="track"><span class="bar" style="--f:calc(75 / 732)"></span><span class="val">up to 75</span></span></div>
-            <div class="row"><span class="lab">Same range; exact rates unknown</span><span class="track"><span class="bar" style="--f:1"></span><span class="val">732</span></span></div>
-          </div>
-          <figcaption>Notes needed to tell 10% from 30% flawed notes, each wrong-verdict risk held to 10%. The 60–100% catch range is illustrative; the few measured catch rates the paper cites are lower. <span class="src">Source: Table 3 of the preprint.</span></figcaption>
-        </figure>
-        <p class="more"><a href="https://ssrn.com/abstract=7682921">Read the preprint</a> · <a href="press.html#testing">Limits</a></p>
-      </article>
-      <article class="card">
-        <p class="topic">Paying for AI</p>
-        <h3 class="headline">Finishing earlier can cost a BC family doctor <span class="num">CAD 650</span> in a month</h3>
-        <p class="hook">A worked example: AI saves 5 hours of billed charting and the doctor, paid by the hour, goes home early. Fitting in 15 more visits instead pays more.</p>
-        <figure class="chart" data-chart="paying">
-          <div class="plot" role="img" aria-label="Bar chart of pay lost in an illustrative month when five saved hours of billed charting go to finishing earlier, at 2026 base rates: CAD 650 in British Columbia, CAD 577.50 in Alberta and CAD 400 in Ontario.">
-            <p class="axis">Family physician payment plan</p>
-            <div class="row"><span class="lab">British Columbia</span><span class="track"><span class="bar" style="--f:calc(650 / 668.25)"></span><span class="val">650</span></span></div>
-            <div class="row"><span class="lab">Alberta</span><span class="track"><span class="bar" style="--f:calc(577.5 / 668.25)"></span><span class="val">577.50</span></span></div>
-            <div class="row"><span class="lab">Ontario</span><span class="track"><span class="bar" style="--f:calc(400 / 668.25)"></span><span class="val">400</span></span></div>
-          </div>
-          <figcaption>Change in pay in an illustrative month, CAD, at 2026 base rates, before costs; hourly plans assume billed charting. The fixed chart shows finishing earlier; with 15 extra completed, payable visits instead, pay rises in every plan. <span class="src">Source: Table 3 and Supplement S1 of the paper.</span></figcaption>
-        </figure>
-        <p class="more"><a href="https://ssrn.com/abstract=7751819">Read the preprint</a> · <a href="press.html#paying">Limits</a></p>
-      </article>
-    </div>
-  </section>
+<header class="corner">
+  <a href="#city">Joe Yang</a>
+  
+  <nav><a href="#me">About</a><a href="#blog">Blog</a><a href="#work">Work with me</a></nav>
+</header>
 
-  <section id="papers" class="block">
-    <h2>Papers</h2>
-    <ul class="papers">
-      <li>
-        <span class="badge">Preprint</span>
-        <a class="title" href="https://ssrn.com/abstract=7683188">Access or reliance? Using AI chatbot advice instead of contacting a health professional among Canadian health-chatbot users</a>
-        <span class="meta"><span>SSRN, posted 11 Nov 2026</span><a href="https://doi.org/10.2139/ssrn.7683188">doi:10.2139/ssrn.7683188</a><details class="cite"><summary>Cite (BibTeX)</summary><pre>@misc{yang2026access,
-  author = {Yang, Zhou},
-  title = {Access or reliance? Using {AI} chatbot advice instead of contacting a health professional among Canadian health-chatbot users},
-  year = {2026},
-  month = nov,
-  howpublished = {SSRN preprint},
-  doi = {10.2139/ssrn.7683188},
-  url = {https://ssrn.com/abstract=7683188}
-}</pre></details></span>
-      </li>
-      <li>
-        <span class="badge">Preprint</span>
-        <a class="title" href="https://ssrn.com/abstract=7682921">Who checks the checkers? The price of not knowing reviewer accuracy in AI testing</a>
-        <span class="meta"><span>SSRN, posted 11 Nov 2026</span><a href="https://doi.org/10.2139/ssrn.7682921">doi:10.2139/ssrn.7682921</a><details class="cite"><summary>Cite (BibTeX)</summary><pre>@misc{yang2026checkers,
-  author = {Yang, Zhou},
-  title = {Who checks the checkers? The price of not knowing reviewer accuracy in {AI} testing},
-  year = {2026},
-  month = nov,
-  howpublished = {SSRN preprint},
-  doi = {10.2139/ssrn.7682921},
-  url = {https://ssrn.com/abstract=7682921}
-}</pre></details></span>
-      </li>
-      <li>
-        <span class="badge">Preprint</span>
-        <a class="title" href="https://ssrn.com/abstract=7751819">Who gets the time AI saves? Payment design and Canada's public AI-scribe program</a>
-        <span class="meta"><span>SSRN, 2026</span><a href="https://doi.org/10.2139/ssrn.7751819">doi:10.2139/ssrn.7751819</a><details class="cite"><summary>Cite (BibTeX)</summary><pre>@misc{yang2026time,
-  author = {Yang, Zhou},
-  title = {Who gets the time {AI} saves? Payment design and Canada's public {AI}-scribe program},
-  year = {2026},
-  howpublished = {SSRN preprint},
-  doi = {10.2139/ssrn.7751819},
-  url = {https://ssrn.com/abstract=7751819}
-}</pre></details></span>
-      </li>
-      <li>
-        <span class="badge muted">Registered plan</span>
-        <a class="title" href="https://osf.io/pmwgh">Grading the trends in CDC's provisional drug overdose death counts against final counts</a>
-        <span class="meta"><span>Analysis plan on OSF, November 2026 · paper in preparation</span></span>
-      </li>
-    </ul>
-    <p class="note small"><strong>In preparation:</strong> buying accuracy evidence for clinical AI; Medicare's ACCESS payments; Canadian drug reviews, generic semaglutide, dental care costs, the Canada Health Transfer and automated decisions.</p>
-  </section>
-
-  <section id="data" class="block">
-    <h2>Public data tools</h2>
-    <div class="tiles">
-      <a class="tile" href="https://github.com/cadillacyz/us-hospital-ehr-table">
-        <strong>US hospital EHR table</strong>
-        <span>Main inpatient EHR, where reported, of 4,627 US hospitals in 2024.</span>
-      </a>
-      <a class="tile" href="ai-risk-summaries.html">
-        <strong>EHR developers' AI risk summaries</strong>
-        <span>Which of 216 certified developers linked a public AI risk summary, 26 Oct 2026.</span>
-      </a>
-    </div>
-  </section>
-
-  <section id="about" class="block narrow">
-    <h2>About</h2>
-    <p>Four years at Certilytics measuring whether health programs changed the use and cost of care, and building cost-effectiveness and budget-impact models; before that, pricing and demand at Amazon and Oracle. PhD in economics, University of Washington; now independent. I use AI tools for drafting, code and checking; I choose the questions, review the work and answer for the results.</p>
-  </section>
-
-  <section id="contact" class="block narrow">
-    <h2>Contact</h2>
-    <p>Building, buying or studying AI for health care? Let's talk. I'm also looking for a role in public-sector or health care economics and data science.</p>
-    <p class="cta"><a href="collaborate.html">I also help clinicians turn hospital data into papers &rarr;</a></p>
-    <p class="links">
-      <a href="mailto:cadillacyz@gmail.com">cadillacyz@gmail.com</a>
-      <a href="https://www.linkedin.com/in/zhou-yang-252661a7">LinkedIn</a>
-      <a href="https://orcid.org/0009-0006-5744-6769">ORCID</a>
-      <a href="press.html">Press kit</a>
-    </p>
-  </section>
-  </main>
-
-  <footer>
-    <p>Survey findings use Canada Health Infoway's <a href="https://doi.org/10.5683/SP4/FXIQNS">2025 Canadian Digital Health Survey</a>. Infoway doesn't endorse this work.</p>
-    <p>Earlier work: <a href="https://pubmed.ncbi.nlm.nih.gov/32928164/">a paper in BMC Psychiatry</a> (2020) and <a href="https://patents.google.com/patent/US20230401589A1/en">a US patent application</a> (co-inventor). Updated December 2026.</p>
-  </footer>
+<main>
+<section class="scene" id="city" data-s="0"><div class="copy sky">
+  <h1>Who decides what your health is worth?</h1>
+  <p class="lead">I'm Joe Yang, a health economist in Toronto. I find out if health care is worth what it costs.</p>
 </div>
-<script>
-/* Finding charts, update of Sun 13 Dec 2026 (after a design review): calm, labelled bars and one grid of notes.
-   Numbers appear at their final values at once; nothing counts up or plays by itself. The reader switches views,
-   and bars ease for 180 ms (none with reduced motion). Details show in a line under each chart, never over it.
-   Every value a reader can reach comes from the paper's own tables or figure data (sources beside each block).
-   Without JavaScript the static charts show instead. */
-(function () {
-  "use strict";
+<p class="cap">Toronto in 3,272 dots. Each dot is 1,000 people who live here. Push them around.</p></section>
 
-  /* e2 posted preprint, Figure 1, panels A-C (FIGURE-DATA.csv): model-standardized probability of using a chatbot
-     instead of contacting a professional, %, with 95% CI, and the access contrast within each trust level (Table 3).
-     Bars show the estimate rounded to a whole percent; the details line gives one decimal and the 95% interval. */
-  var PATIENTS = {
-    provider: {
-      button: "Regular provider",
-      keys: ["Family doctor or nurse practitioner", "No regular provider"],
-      high: [[64.3, 62.0, 66.6], [61.0, 54.8, 67.3]],
-      other: [[29.9, 28.3, 31.5], [28.4, 24.4, 32.4]],
-      delta: { high: [-3.3, -9.9, 3.4], other: [-1.5, -5.8, 2.8] },
-      versus: "with a family doctor or nurse practitioner",
-      say: "In both trust groups, the provider difference’s 95% interval includes 0."
-    },
-    timely: {
-      button: "Timely care",
-      keys: ["Satisfied with how soon they got care", "Dissatisfied"],
-      high: [[63.7, 61.0, 66.5], [69.9, 65.6, 74.1]],
-      other: [[27.8, 25.8, 29.8], [32.4, 29.4, 35.3]],
-      delta: { high: [6.1, 1.1, 11.2], other: [4.5, 1.0, 8.1] },
-      versus: "satisfied users",
-      say: "Dissatisfied: 6.1 and 4.5 points more."
-    },
-    nearby: {
-      button: "Care nearby",
-      keys: ["Satisfied with access to care close to home", "Dissatisfied"],
-      high: [[63.4, 60.7, 66.0], [72.4, 67.9, 77.0]],
-      other: [[28.2, 26.4, 30.1], [33.5, 30.2, 36.8]],
-      delta: { high: [9.1, 3.8, 14.3], other: [5.3, 1.5, 9.0] },
-      versus: "satisfied users",
-      say: "Dissatisfied: 9.1 and 5.3 points more."
-    }
-  };
-  /* e2, Results (PDF p.10): among users (about 6,200), 42% (95% CI 40% to 43%) reported substitution. */
-  var OVERALL = [42, 40, 43];
+<section class="scene" id="me" data-s="1"><div class="copy">
+  <h2>Health care runs on promises.<br>I check the&nbsp;results.</h2>
+  <p class="lead">When you buy a coffee, you know right away if it was worth it. In health care, you often can't tell.</p>
+  <p>The results are hard to see. And the seller knows more than you do.</p>
+  <p>So many health programs are bought on a promise, not on a result anyone can measure.</p>
+  <p><b>My job is to measure it.</b> I've led 40+ evaluations. The usual questions: Did the program work? Did it save more than it cost?</p>
+  <p class="links"><a href="#work">Work with me</a> <a href="cv.html">See my CV</a></p>
+</div></section>
 
-  /* T4 v2.7, Table 3: notes needed to hold both risks of a wrong verdict to 10%, true-error boundaries 10% and 30%.
-     pass = admit if flagged notes <= pass; risks = wrong admission / wrong rejection, %.
-     The grid draws one square per note. At 732, the first 75 (the most any known reviewer in the range needs) stay
-     teal and the other 657 turn violet: "at least 657 notes pay for not knowing which reviewer is grading". */
-  var TESTING = [
-    { known: true, lab: "Never wrong", n: 25, pass: 4, risks: "9.05 / 9.80",
-      say: "Perfect reviewers: 25 notes, passing the tool if 4 or fewer are flagged." },
-    { known: true, lab: "Catch 97%, 0.5% false alarms", n: 30, pass: 5, risks: "8.62 / 7.75",
-      say: "A strong team whose rates are measured: 30 notes." },
-    { known: true, lab: "Catch 80%, 5% false alarms", n: 49, pass: 9, risks: "9.84 / 7.87",
-      say: "A weaker reviewer, once measured: 49 notes." },
-    { known: true, lab: "Catch 60%, 5% false alarms", n: 75, pass: 11, risks: "9.29 / 9.11",
-      say: "The weakest reviewer in the range, once measured: 75 notes, the most any known reviewer here needs." },
-    { known: false, lab: "Somewhere in 60–90%, 0–5%", n: 432, pass: 67, risks: "9.77 / 9.99",
-      say: "Rates unknown, but catch rates above 90% ruled out: 432 notes." },
-    { known: false, lab: "Somewhere in 60–100%, 0–5%", n: 732, pass: 118, risks: "9.98 / 9.86",
-      say: "At least 657 of the 732 notes pay for not knowing which reviewer is grading.",
-      more: "For the assumed team (97% catch rate, 0.5% false alarms), measuring accuracy on a 51-note bank cuts the expected total for one product, bank included, to about 139 (Table 4)." }
-  ];
-  var KNOWN_MAX = 75;
+<section class="scene tall" id="year" data-s="2"><div class="copy">
+  <h2>Start with you. What is one more good year worth?</h2>
+  <p class="lead">A treatment costs CAD <span class="step"><button type="button" data-k="cost" data-d="-1" aria-label="Lower the cost">&lsaquo;</button><span class="scrub" id="cost" role="slider" tabindex="0" aria-label="Cost of the treatment in Canadian dollars"></span><button type="button" data-k="cost" data-d="1" aria-label="Raise the cost">&rsaquo;</button></span></p>
+  <p class="lead">You'd pay CAD <span class="step"><button type="button" data-k="worth" data-d="-1" aria-label="Lower the value of a year">&lsaquo;</button><span class="scrub" id="worth" role="slider" tabindex="0" aria-label="What a year of good health is worth in Canadian dollars"></span><button type="button" data-k="worth" data-d="1" aria-label="Raise the value of a year">&rsaquo;</button></span> for one good year</p>
+  <p class="end" id="days" aria-live="polite">Then it must give you 548 extra good days.</p>
+  <p>CAD 50,000 is the figure Canada's drug agency often uses. By that figure, the 2025 price of Wegovy <a href="https://www.cda-amc.ca/sites/default/files/DRR/2025/SR0841-Wegovy_FINAL_Rec.pdf">would have to fall 67%</a> for people who have had a heart attack or stroke and don't have type 2 diabetes.</p>
+</div>
+<p class="cap">One heart is one year: 365 dots, one for each day. Red dots are the good days the treatment must give you. CAD 50,000 is not an official limit.</p></section>
 
-  /* M1, Table 3 and Supplement S1 (results on the calendar): change in a family physician's pay in an illustrative
-     month when five saved hours of billed charting go to each use, CAD, 2026 base rates, before costs.
-     Ontario paid by visit: R = 0, A = CAD 668.25 (Table 3); other work changes no payment (equation 1).
-     Bars are drawn to one fixed scale (the largest change, CAD 668.25); every label shows the exact amount. */
-  var PAYING = {
-    modes: [
-      { key: "earlier", button: "Finishing earlier",
-        say: "Hourly pay falls; pay per visit is unchanged." },
-      { key: "paper", button: "Other paperwork",
-        say: "No change, if the paperwork is billed like the charting it replaced." },
-      { key: "visits", button: "15 more visits",
-        say: "Pay rises in every plan, most when paid by visit." }
-    ],
-    rows: [
-      { lab: "British Columbia, hourly", short: "BC, hourly", rate: "CAD 130 an hour; CAD 25 per added visit",
-        v: { earlier: [-650, "650"], paper: [0, "0"], visits: [375, "375"] } },
-      { lab: "Alberta, hourly", short: "Alberta, hourly", rate: "CAD 105 an hour plus 10% management; CAD 27.56 per added visit",
-        v: { earlier: [-577.5, "577.50"], paper: [0, "0"], visits: [413.4, "413.40"] } },
-      { lab: "Ontario, hourly", short: "Ontario, hourly", rate: "CAD 80 an hour; 30% premium on a CAD 44.55 visit, CAD 13.37",
-        v: { earlier: [-400, "400"], paper: [0, "0"], visits: [200.48, "200.48"] } },
-      { lab: "Ontario, paid by visit", short: "Ontario, per visit", rate: "Intermediate assessments (A007) at CAD 44.55; existing payable visits and billing codes unchanged; added visits completed and payable",
-        v: { earlier: [0, "0"], paper: [0, "0"], visits: [668.25, "668.25"] } }
-    ]
-  };
+<section class="scene tall" id="paid" data-s="3"><div class="copy">
+  <h2>But you're not the one who decides.</h2>
+  <p>In 2025, medical practices in 13 US states billed Medicare for AI analysis of brain MRI scans.</p>
+  <p class="lead">They asked for at least <button class="tap" id="asked" type="button">USD 1.4 million</button></p>
+  <p class="lead">They got <button class="tap" id="got" type="button">93 cents</button></p>
+  <p><b>Who decided?</b> Mostly private companies. Medicare hires them to handle its claims, each in its own region.</p>
+  <p>In the rest of the country, practices billed about USD 11 million and got about USD 1.8 million. <a href="blog-93-cents.html">Read what happened</a></p>
+</div>
+<p class="cap">Click an amount to change the picture. Source: Medicare's Physician/Supplier Procedure Summary, 2025. Only AI has checked the numbers.</p></section>
 
-  /* ---------- helpers ---------- */
-  function el(tag, cls, text) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text != null) e.textContent = text;
-    return e;
-  }
-  function one(n) { return n.toFixed(1).replace("-", "−"); }
-  function ci(a, b) { return "95% CI " + one(a) + " to " + one(b); }
+<section class="scene tall" id="time" data-s="4"><div class="copy">
+  <h2>AI saves doctors time. Who gains?</h2>
+  <p>Family doctors say an AI note-taker saves them about 8 hours a month. <b>Click a patient</b> to add or remove a visit.</p>
+  <p class="end" id="end" aria-live="polite">6 hours at home, 4 more patients.</p>
+  <p class="lead">Pay the doctor <button class="tap" id="pay-bc" type="button" aria-pressed="true">by the hour</button> or <button class="tap" id="pay-ffs" type="button" aria-pressed="false">by the visit</button></p>
+  <p class="lead">Each month, the doctor ends up <b id="pay">CAD 684 worse off</b>.</p>
+  <p id="why"></p>
+</div>
+<p class="cap">In the house, one dot is one minute at home. One person is one 20-minute visit. <span id="other"></span><a href="#sums">How it's worked out</a></p><div id="hits"></div></section>
 
-  /* Details line under a chart. It opens on a default item (filled, not empty), and hover (mouse), focus (keyboard)
-     or tap shows another; it sits in the flow, so it never covers the chart or the explanation. */
-  function details(fig, hint, fallback) {
-    var box = el("div", "detail");
-    box.setAttribute("aria-live", "polite");
-    var pinned = null;
-    function fill(row, picked) {
-      var t = row && row.getAttribute("data-tip");
-      box.textContent = "";
-      if (t) t.split("\n").forEach(function (line, i) { box.appendChild(el(i ? "span" : "strong", null, line)); });
-      box.appendChild(el("span", "hint", hint));
-      box.classList.toggle("is-on", !!picked);
-      Array.prototype.forEach.call(fig.querySelectorAll(".is-picked"), function (x) { x.classList.remove("is-picked"); });
-      if (picked) row.classList.add("is-picked");
-    }
-    function reset() { pinned = null; fill(fallback(), false); }
-    fig.addEventListener("pointerover", function (e) {
-      var row = e.target.closest("[data-tip]");
-      if (row && e.pointerType === "mouse" && !pinned) fill(row, true);
-    });
-    fig.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse" && !pinned) reset(); });
-    fig.addEventListener("click", function (e) {
-      var row = e.target.closest("[data-tip]");
-      if (!row) return;
-      if (pinned === row) { reset(); return; }
-      fill(row, true); pinned = row;
-    });
-    fig.addEventListener("focusin", function (e) { if (e.target.hasAttribute("data-tip")) fill(e.target, true); });
-    fig.addEventListener("keydown", function (e) { if (e.key === "Escape") reset(); });
-    reset();
-    return { node: box, reset: reset, refresh: function () { if (pinned) fill(pinned, true); else reset(); } };
-  }
+<section class="scene" id="side" data-s="5"><div class="copy">
+  <h2>Next, AI may help decide. Whose side will it take?</h2>
+  <p class="lead">An insurer and a patient ask the same AI about the same claim.</p>
+  <p>Will it lean toward the one who is asking?</p>
+  <p>I'm testing that now. My early tests aren't ready to share.</p>
+</div>
+<p class="cap">Move your cursor. The AI's eyes follow you.</p></section>
 
-  function segmented(label, items, current, onPick) {
-    var wrap = el("div", "ctl");
-    wrap.setAttribute("role", "group");
-    wrap.setAttribute("aria-label", label);
-    var visible = el("span", "ctl-label", label);
-    visible.setAttribute("aria-hidden", "true");
-    wrap.appendChild(visible);
-    var buttons = items.map(function (it) {
-      var b = el("button", "seg", it.button);
-      b.type = "button";
-      b.setAttribute("aria-pressed", String(it.key === current));
-      b.addEventListener("click", function () {
-        buttons.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-        onPick(it.key);
-      });
-      wrap.appendChild(b);
-      return b;
-    });
-    return wrap;
-  }
+<section class="scene" id="work" data-s="6"><div class="copy">
+  <h2>What are you trying to decide?</h2>
+  <p><b>Is it worth the price?</b><br>I build a cost model you can change yourself.</p>
+  <p><b>Did it work?</b><br>I compare people in the program with similar people outside it, where the data allow.</p>
+  <p><b>What do the numbers say?</b><br>I write a short report people will read.</p>
+  <p>Send me your question in a few lines. We agree on the work and a fixed price before I start.</p>
+  <p class="mail"><a href="mailto:cadillacyz@gmail.com">cadillacyz@gmail.com</a> <button class="tap" id="copy" type="button">Copy</button></p>
+  <p class="links"><a href="report-ai-devices.html">A sample report</a> <a href="#index">My papers</a> <a href="cv.html">My CV</a></p>
+</div></section>
+</main>
 
-  /* One labelled horizontal bar; width is a share of the track (0 to 1). */
-  function hbar(cls) {
-    var track = el("span", "track");
-    var bar = el("span", "bar" + (cls ? " " + cls : ""));
-    var val = el("span", "val");
-    track.appendChild(bar);
-    track.appendChild(val);
-    return { track: track, bar: bar, val: val };
-  }
+<section class="blog" id="blog">
+  <div class="bloghead"><h2>Blog</h2><p class="lead">Two-minute reads on what health care costs, and what you get for it.</p></div>
+  <a class="postrow sky" href="blog-wegovy-good-days.html"><div><h3>How many good days does Wegovy buy?</h3><p>About 19. At its 2025 list price, it would have needed to buy about 70.</p><small>2 min read</small></div><canvas data-pic="days" aria-hidden="true"></canvas></a>
+  <a class="postrow yellow" href="blog-93-cents.html"><div><h3>Why did Medicare pay 93 cents?</h3><p>Practices in 13 states had asked for USD 1.4 million.</p><small>2 min read</small></div><canvas data-pic="cents" aria-hidden="true"></canvas></a>
+  <a class="postrow night" href="blog-doctors-time.html"><div><h3>AI saves doctors time. Who gains?</h3><p>Same software, same time saved. One doctor ends up worse off, another better off.</p><small>2 min read</small></div><canvas data-pic="house" aria-hidden="true"></canvas></a>
+  <a class="postrow pink" href="blog-ai-licence.html"><div><h3>Is that AI tool licensed in Canada?</h3><p>For about two in five on the US list, I found a licence.</p><small>2 min read</small></div><canvas data-pic="leaf" aria-hidden="true"></canvas></a>
+</section>
+<div class="after">
+<section id="index"><span id="papers"></span><span id="data"></span>
+  <h2>Reports, papers and data</h2>
+  <ul class="list">
+    <li><a href="report-ai-devices.html">Is an FDA-authorized AI device licensed in Canada?</a><span>Report, 2026</span></li>
+    <li><a href="report-medicare-brain-scans.html">Where Medicare pays for AI brain scan analysis, and where it paid 93 cents</a><span>Report, 2026</span></li>
+    <li><a href="https://ssrn.com/abstract=7751819">Who gets the time AI saves? Payment design and Canada's public AI-scribe program</a><span>Preprint, 2026</span></li>
+    <li><a href="https://doi.org/10.2139/ssrn.7682921">Who checks the checkers? What not knowing a checker's accuracy costs an AI evaluation</a><span>Preprint, 2026</span></li>
+    <li><a href="https://doi.org/10.2139/ssrn.7683188">Access or reliance? Using AI chatbot advice instead of contacting a health professional</a><span>Preprint, 2026</span></li>
+    <li><a href="https://osf.io/pmwgh">How far can early overdose death counts be trusted? The analysis plan</a><span>Plan, 2026</span></li>
+    <li><a href="https://github.com/cadillacyz/us-hospital-ehr-table">Main records system, where reported, of 4,627 US hospitals</a><span>Data, 2024</span></li>
+    <li><a href="ai-risk-summaries.html">Which of 216 EHR developers linked a public AI risk summary</a><span>Data, 2026</span></li>
+    <li><a href="collaborate.html">Analysis for clinician-led studies</a><span>For clinicians</span></li>
+    <li><a href="press.html">Press kit, with the limits of each paper's findings</a><span>For journalists</span></li>
+  </ul>
+  <p class="aside">None of the preprints has been peer reviewed yet.</p>
+</section>
 
-  /* ---------- patients: labelled bars, compared three ways ---------- */
-  function patients(fig) {
-    var mode = "provider", det;
-    var plot = el("div", "plot");
-    plot.setAttribute("role", "group");
-    plot.setAttribute("aria-label", "Share of health-chatbot users who used a chatbot instead of a professional: all users (weighted share), then by trust and access (adjusted)");
-
-    var all = el("div", "row all");
-    all.tabIndex = 0;
-    var allLine = "All users: " + OVERALL[0] + "% (95% CI " + OVERALL[1] + " to " + OVERALL[2] + ")";
-    all.setAttribute("aria-label", allLine);
-    all.setAttribute("data-tip", allLine + "\nAbout 6,200 health-chatbot users, weighted. Results section of the preprint.");
-    all.appendChild(el("span", "lab", "All users"));
-    var ab = hbar("ink");
-    ab.bar.style.setProperty("--f", OVERALL[0] / 100);
-    ab.val.textContent = OVERALL[0] + "%";
-    all.appendChild(ab.track);
-    plot.appendChild(all);
-
-    var title = el("p", "ctitle", "About twice as common with high trust in chatbots");
-    var legend = el("p", "legend");
-    var keys = [el("span"), el("span")];
-    keys.forEach(function (k, i) { legend.appendChild(k); k.appendChild(el("i", i ? "key alt" : "key")); k.appendChild(el("b")); });
-    plot.appendChild(title);
-    plot.appendChild(legend);
-
-    var cells = {};
-    [["high", "High trust in chatbots"], ["other", "Other users"]].forEach(function (g) {
-      plot.appendChild(el("p", "group", g[1]));
-      var pair = el("div", "pair");
-      cells[g[0]] = [0, 1].map(function (i) {
-        var b = hbar("thin" + (i ? " alt" : ""));
-        b.track.tabIndex = 0;
-        pair.appendChild(b.track);
-        return { b: b, group: g[1] };
-      });
-      plot.appendChild(pair);
-    });
-
-    var say = el("p", "say");
-    say.setAttribute("aria-live", "polite");
-
-    function draw() {
-      var d = PATIENTS[mode];
-      keys.forEach(function (k, i) { k.querySelector("b").textContent = d.keys[i]; });
-      ["high", "other"].forEach(function (g) {
-        cells[g].forEach(function (c, i) {
-          var x = d[g][i];
-          var line = c.group + ", " + d.keys[i].charAt(0).toLowerCase() + d.keys[i].slice(1) + ": " + one(x[0]) + "% (" + ci(x[1], x[2]) + ")";
-          var extra = "";
-          if (i === 1) {
-            var dd = d.delta[g];
-            extra = "\n" + one(Math.abs(dd[0])) + " points " + (dd[0] < 0 ? "lower" : "higher") + " than " + d.versus + " (" + ci(dd[1], dd[2]) + ")";
-          }
-          c.b.bar.style.setProperty("--f", x[0] / 100);
-          c.b.val.textContent = Math.round(x[0]) + "%";
-          c.b.track.setAttribute("data-tip", line + extra + "\nAdjusted model estimate, exploratory. Figure 1 and Table 3 of the preprint.");
-          c.b.track.setAttribute("aria-label", line + extra.replace("\n", "; "));
-        });
-      });
-      say.textContent = d.say;
-      if (det) det.refresh();
-    }
-
-    var ctl = segmented("Compare by", Object.keys(PATIENTS).map(function (k) { return { key: k, button: PATIENTS[k].button }; }), mode,
-      function (k) { mode = k; draw(); });
-    return {
-      ctl: ctl, plot: plot, say: say, draw: draw,
-      after: function () { det = details(fig, "Select any bar for its value and 95% interval.", function () { return all; }); fig.insertBefore(det.node, say.nextSibling); }
-    };
-  }
-
-  /* ---------- testing: one square per note, moved by the reader ---------- */
-  function testing(fig) {
-    var N = 732, COLS = 36, ROWS = Math.ceil(N / COLS);
-    var step = TESTING.length, pitch = 8, det;
-    var plot = el("div", "plot nplot");
-    plot.setAttribute("role", "group");
-    plot.setAttribute("aria-label", "Notes needed per test, by what is known about the reviewers");
-
-    var head = el("div", "nhead");
-    var num = el("p", "nnum");
-    num.setAttribute("aria-hidden", "true");
-    var count = el("span", "ncount");
-    num.appendChild(count);
-    num.appendChild(el("span", "nunit", " notes"));
-    var caseLab = el("p", "ncase");
-    head.appendChild(num);
-    head.appendChild(caseLab);
-    plot.appendChild(head);
-
-    var gridEl = el("div", "ngrid");
-    gridEl.tabIndex = 0;
-    gridEl.setAttribute("role", "img");
-    var cells = [];
-    for (var i = 0; i < N; i++) { var c = el("i"); gridEl.appendChild(c); cells.push(c); }
-    plot.appendChild(gridEl);
-
-    var legend = el("p", "legend nlegend");
-    var k1 = el("span"); k1.appendChild(el("i", "key")); k1.appendChild(el("b", null, "Known rates: at most 75 notes"));
-    var k2 = el("span"); k2.appendChild(el("i", "key alt")); k2.appendChild(el("b", null, "At least 657: paying for not knowing"));
-    legend.appendChild(k1);
-    legend.appendChild(k2);
-    plot.appendChild(legend);
-
-    var ctl = el("div", "ctl slider");
-    var id = "testing-step";
-    var lab = el("label", "ctl-label", "What is known about the reviewers");
-    lab.htmlFor = id;
-    var input = el("input");
-    input.type = "range"; input.id = id; input.min = "1"; input.max = String(TESTING.length); input.step = "1";
-    var ends = el("p", "ends");
-    ends.setAttribute("aria-hidden", "true");
-    ends.appendChild(el("span", null, "Never wrong"));
-    ends.appendChild(el("span", null, "Rates unknown"));
-    ctl.appendChild(lab);
-    ctl.appendChild(input);
-    ctl.appendChild(ends);
-    var say = el("p", "say");
-    say.setAttribute("aria-live", "polite");
-
-    function layout() {
-      var w = gridEl.clientWidth || 280;
-      pitch = Math.max(5, Math.floor(w / COLS));
-      gridEl.style.setProperty("--cell", (pitch - 2) + "px");
-      gridEl.style.height = (ROWS * pitch) + "px";
-      for (var j = 0; j < N; j++) {
-        cells[j].style.setProperty("--x", (j % COLS) * pitch + "px");
-        cells[j].style.setProperty("--y", Math.floor(j / COLS) * pitch + "px");
-      }
-    }
-    function draw() {
-      var t = TESTING[step - 1];
-      var split = t.n === TESTING[TESTING.length - 1].n;
-      for (var j = 0; j < N; j++) {
-        cells[j].classList.toggle("on", j < t.n);
-        cells[j].classList.toggle("extra", split && j >= KNOWN_MAX);
-      }
-      count.textContent = String(t.n);
-      caseLab.textContent = (t.known ? "Rates known" : "Rates known only as a range") + " · " + t.lab;
-      legend.style.visibility = split ? "visible" : "hidden";
-      input.value = String(step);
-      input.setAttribute("aria-valuetext", t.lab + ": " + t.n + " notes");
-      gridEl.setAttribute("aria-label", t.n + " notes needed. " + (t.known ? "Rates known: " : "Rates known only as a range: ") + t.lab);
-      gridEl.setAttribute("data-tip", t.n + " notes\nPass if " + t.pass + " or fewer are flagged\nWrong admission / rejection risk: " + t.risks + "%. Table 3 of the preprint." + (t.more ? "\n" + t.more : ""));
-      say.textContent = t.say;
-      if (det) det.refresh();
-    }
-    input.addEventListener("input", function () { step = Number(input.value); draw(); });
-    return {
-      ctl: ctl, plot: plot, say: say, draw: draw,
-      after: function () {
-        layout();
-        window.addEventListener("resize", layout);
-        det = details(fig, "Move the slider to compare what is known about the reviewers.", function () { return gridEl; });
-        fig.insertBefore(det.node, say.nextSibling);
-      }
-    };
-  }
-
-  /* ---------- paying: bars either side of zero ---------- */
-  function paying(fig) {
-    var mode = "earlier", det;
-    var MAX = 668.25; /* largest change in any mode, so the scale holds still while the reader switches */
-    var plot = el("div", "plot");
-    plot.setAttribute("role", "group");
-    plot.setAttribute("aria-label", "Change in a family physician's pay in an illustrative month, by payment plan, CAD");
-    var axis = el("p", "axis daxis");
-    var axNeg = el("span"), axPos = el("span");
-    axis.appendChild(axNeg);
-    axis.appendChild(axPos);
-    plot.appendChild(axis);
-    var rows = PAYING.rows.map(function (p) {
-      var row = el("div", "row");
-      row.tabIndex = 0;
-      row.appendChild(el("span", "lab", p.lab));
-      var d = el("span", "dtrack");
-      var neg = el("span", "half neg"), pos = el("span", "half pos");
-      var nb = el("span", "bar loss"), pb = el("span", "bar");
-      var nv = el("span", "val"), pv = el("span", "val");
-      neg.appendChild(nv); neg.appendChild(nb);
-      pos.appendChild(pb); pos.appendChild(pv);
-      d.appendChild(neg); d.appendChild(pos);
-      row.appendChild(d);
-      plot.appendChild(row);
-      return { p: p, row: row, nb: nb, pb: pb, nv: nv, pv: pv };
-    });
-    var say = el("p", "say");
-    say.setAttribute("aria-live", "polite");
-
-    function draw() {
-      rows.forEach(function (r) {
-        var pair = r.p.v[mode], v = pair[0], shown = pair[1];
-        var words = v < 0 ? "pay falls CAD " + shown : v > 0 ? "pay rises CAD " + shown : "no change";
-        r.nb.style.setProperty("--f", v < 0 ? -v / MAX : 0);
-        r.pb.style.setProperty("--f", v > 0 ? v / MAX : 0);
-        r.nv.textContent = v < 0 ? "−" + shown : "";
-        r.pv.textContent = v > 0 ? "+" + shown : v === 0 ? "0" : "";
-        r.row.setAttribute("aria-label", r.p.lab + ": " + words);
-        r.row.setAttribute("data-tip", r.p.lab + ": " + words + "\n" + r.p.rate + ". Table 3 and Supplement S1 of the paper.");
-      });
-      var vals = rows.map(function (r) { return r.p.v[mode][0]; });
-      var neg = vals.some(function (v) { return v < 0; }), pos = vals.some(function (v) { return v > 0; });
-      axNeg.textContent = neg ? "Pay falls, CAD" : "";
-      axPos.textContent = pos ? "Pay rises, CAD" : (neg ? "" : "No change, CAD");
-      var m = PAYING.modes.filter(function (x) { return x.key === mode; })[0];
-      say.textContent = m.say;
-      if (det) det.refresh();
-    }
-    var ctl = segmented("The five saved hours go to", PAYING.modes, mode, function (k) { mode = k; draw(); });
-    return {
-      ctl: ctl, plot: plot, say: say, draw: draw,
-      after: function () { det = details(fig, "Select any row for the pay rule behind it.", function () { return rows[0].row; }); fig.insertBefore(det.node, say.nextSibling); }
-    };
-  }
-
-  /* ---------- wire up ---------- */
-  var BUILD = { patients: patients, testing: testing, paying: paying };
-  Array.prototype.forEach.call(document.querySelectorAll("figure.chart[data-chart]"), function (fig) {
-    try {
-      var make = BUILD[fig.getAttribute("data-chart")];
-      if (!make) return;
-      var c = make(fig);
-      c.draw();
-      var old = fig.querySelector(".plot");
-      var cap = fig.querySelector("figcaption");
-      fig.insertBefore(c.ctl, old);
-      fig.replaceChild(c.plot, old);
-      fig.insertBefore(c.say, cap);
-      fig.classList.add("is-live");
-      c.after();
-    } catch (err) {
-      /* Leave the static chart in place. */
-    }
-  });
-})();
-</script>
+<section class="two">
+  <div>
+    <h2>The small print about me</h2>
+    <p>PhD in economics, University of Washington. Four years at Certilytics, building cost-effectiveness and budget-impact models and measuring whether health programs changed the use and cost of care. Before that, pricing and demand at Amazon and Oracle.</p>
+    <p>I publish as Zhou Yang. I use AI tools for drafting, code and checking. I choose the questions and answer for the results.</p>
+    <p>I'm also open to roles in public-sector and health care economics. <a href="cv.html">CV</a>, <a href="https://www.linkedin.com/in/zhou-yang-252661a7">LinkedIn</a>, <a href="mailto:cadillacyz@gmail.com">cadillacyz@gmail.com</a></p>
+  </div>
+  <div id="sums">
+    <h2>How the doctor's sum works</h2>
+    <p>The time saved is 24.6 minutes a working day, or 7.9 hours in an average month. About 57% was saved after clinic hours, so at least that much goes home; that caps the picture at 10 visits. It opens on 4, close to my reading of what clinicians said they did with the time. Up to 40 minutes a month goes to other work and isn't drawn. The doctor pays CAD 115 a month for the licence. British Columbia's plan also pays about CAD 26 for each visit, so "by the hour" is shorthand.</p>
+    <p>The AI note-taker is what clinics call an AI scribe. The sum follows my paper <a href="https://ssrn.com/abstract=7751819">Who gets the time AI saves?</a> Contracts that pay by the hour stop paying for billed charting that no longer happens, so a tool that works can still cost the doctor money. The doctor pays for the licence, and each extra visit costs CAD 5 in supplies and time.</p>
+    <p>The weak spots: the time saved is what 423 doctors reported themselves, with no comparison group. Nobody publishes how much evening charting doctors bill, so I use my own estimates (77.5% in British Columbia, which is the plan shown for pay by the hour). <span id="range"></span></p>
+    <p>Pay by the visit is Ontario's fee for each visit. Other hourly plans give other amounts, and in Ontario's a doctor past the 25% limit on time away from patients can come out ahead. This is a rough guide, not billing advice.</p>
+  </div>
+</section>
+<footer>
+  <p>The chatbot paper uses Canada Health Infoway's <a href="https://doi.org/10.5683/SP4/FXIQNS">2025 Canadian Digital Health Survey</a>. Infoway doesn't endorse this work. Earlier work: <a href="https://pubmed.ncbi.nlm.nih.gov/32928164/">a paper in BMC Psychiatry</a> (2020) and <a href="https://patents.google.com/patent/US20230401589A1/en">a US patent application</a> (co-inventor).</p>
+</footer>
+</div>
+<script src="engine.js"></script>
+<script src="pictures.js"></script>
+<script src="dots.js"></script>
+<script src="blog.js"></script>
 </body>
 </html>
