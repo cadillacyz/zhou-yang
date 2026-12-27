@@ -5,7 +5,7 @@
   const N = 3272, C = window.CALC, FACE = window.PORTRAIT, CITY = window.SKYLINE;
   const cv = $('dots'), cx = cv.getContext('2d');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const INK = [42, 10, 22], RED = [220, 47, 23], PINK = [255, 181, 200], GOLD = [246, 217, 76], SLATE = [74, 106, 150];
+  const INK = [10, 16, 32], RED = [43, 85, 255], PINK = [200, 213, 255], GOLD = [255, 255, 255], SLATE = [91, 107, 134];
   const FONT = '"Radio Canada Big", "Trebuchet MS", sans-serif';
   const parts = [...document.querySelectorAll('.scene')];
   let W = 0, H = 0, thin = false, scene = 0, marks = [], ready = false;
@@ -171,7 +171,7 @@
     e.addEventListener('keydown', p => { const m = { ArrowRight: step, ArrowUp: step, ArrowLeft: -step, ArrowDown: -step, PageUp: step * 5, PageDown: -step * 5 }[p.key]; if (m) { p.preventDefault(); set(st[k] + m); } else if (p.key === 'Home' || p.key === 'End') { p.preventDefault(); set(p.key === 'Home' ? lo : hi); } });
   }
 
-  $('copy').addEventListener('click', async e => { try { await navigator.clipboard.writeText('cadillacyz@gmail.com'); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Select the address to copy it'; } });
+  $('copy').addEventListener('click', async e => { try { await navigator.clipboard.writeText('joe@yeconomist.com'); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Select the address to copy it'; } });
 
   /* ---- motion ---- */
   const mouse = { x: -999, y: -999, on: 0 };
@@ -205,7 +205,7 @@
   };
   const paint = () => {
     cx.clearRect(0, 0, W, H);
-    for (const m of marks) if (m.line) { cx.strokeStyle = '#ffd7e0'; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(W * 0.04, m.line); cx.lineTo(W * 0.96, m.line); cx.stroke(); }
+    for (const m of marks) if (m.line) { cx.strokeStyle = '#ffffff'; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(W * 0.04, m.line); cx.lineTo(W * 0.96, m.line); cx.stroke(); }
     const p = scene === 0 && !still ? beatAt() : -99;
     for (const d of D) {
       if (d.r < 0.2) continue;
@@ -214,7 +214,7 @@
       cx.beginPath(); cx.arc(d.x, d.y, R - ring / 2, 0, 6.2832);
       if (d.h < 0.5) { cx.fillStyle = col; cx.fill(); } else { cx.strokeStyle = col; cx.lineWidth = Math.max(1, ring); cx.stroke(); }
     }
-    cx.fillStyle = scene === 4 ? '#ffd7e0' : 'rgb(42,10,22)'; cx.globalAlpha = Math.max(0, Math.min(1, (clock - shown) * 2.5));
+    cx.fillStyle = scene === 4 ? '#ffffff' : 'rgb(10,16,32)'; cx.globalAlpha = Math.max(0, Math.min(1, (clock - shown) * 2.5));
     for (const m of marks) { cx.font = `${m.b ? 600 : 400} ${m.s}px ${FONT}`; cx.textAlign = m.al; const w = cx.measureText(m.t).width, l = m.al === 'center' ? w / 2 : m.al === 'right' ? w : 0; cx.fillText(m.t, Math.max(l + 10, Math.min(W - 10 - w + l, m.x)), m.y); }
     cx.globalAlpha = 1;
   };
