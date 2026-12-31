@@ -32,7 +32,26 @@
   // each picture: [x, y, radius, colour, hollow]
   const box = (W, H, ratio) => { const w = Math.min(W * 0.96, H * 0.96 / ratio), h = w * ratio; return [(W - w) / 2, (H - h) / 2, w, h]; };
   const part = (L, on, a, b) => L.at.sort((p, q) => q[1] - p[1] || p[0] - q[0]).map(([x, y], i) => [x, y, L.s * (i < on ? 0.42 : 0.33), i < on ? a : b, i >= on]);
+  const arrow = (t, w, h) => { t.beginPath(); for (const [a, b] of [[0.27, 0], [0.73, 0], [0.73, 0.52], [1, 0.52], [0.5, 1], [0, 0.52], [0.27, 0.52]]) t.lineTo(w * a, h * b); t.fill(); };
+  const bubble = (t, w, h) => { t.beginPath(); t.roundRect(0, 0, w, h * 0.74, h * 0.13); t.fill(); const [a, b, c] = t.canvas.flip ? [0.86, 0.86, 0.46] : [0.14, 0.14, 0.54]; t.beginPath(); t.moveTo(w * a, h * 0.7); t.lineTo(w * b, h); t.lineTo(w * c, h * 0.7); t.fill(); };
+  const bubbleR = (t, w, h) => { t.canvas.flip = true; bubble(t, w, h); };
+  const ribbon = (t, w, h) => { t.lineWidth = w * 0.25; t.beginPath(); t.moveTo(w * 0.86, h * 1.02); t.bezierCurveTo(w * 0.5, h * 0.62, w * 0.16, h * 0.42, w * 0.2, h * 0.24); t.bezierCurveTo(w * 0.24, h * 0.06, w * 0.76, h * 0.06, w * 0.8, h * 0.24); t.bezierCurveTo(w * 0.84, h * 0.42, w * 0.5, h * 0.62, w * 0.14, h * 1.02); t.stroke(); };
+  const bottle = (t, w, h) => { t.beginPath(); t.roundRect(w * 0.12, 0, w * 0.76, h * 0.17, h * 0.03); t.fill(); t.fillRect(w * 0.26, h * 0.17, w * 0.48, h * 0.1); t.beginPath(); t.roundRect(0, h * 0.27, w, h * 0.69, h * 0.09); t.fill(); };
   const PICS = {
+    notes: (W, H) => part(fill(732, ...box(W, H, 1.22), sheet), 75, RED, INK),
+    down: (W, H) => { const L = fill(100, ...box(W, H, 1.02), arrow); return L.at.sort((p, q) => q[1] - p[1] || p[0] - q[0]).map(([x, y], i) => [x, y, L.s * (i < 94 ? 0.42 : 0.34), i < 94 ? RED : '#ffffff', i >= 94]); },
+    twice: (W, H) => { const w = Math.min(W * 0.42, H * 0.96 / 0.98), h = w * 0.98, y = (H - h) / 2, gap = W * 0.11; return [[W / 2 - w - gap / 2, 41, bubble], [W / 2 + gap / 2, 44, bubbleR]].flatMap(([x, n, ink]) => part(fill(100, x, y, w, h, ink), n, RED, INK)); },
+    ribbon: (W, H) => part(fill(200, ...box(W, H, 1.3), ribbon), 60, RED, INK),
+    visits: (W, H) => { const s = Math.min(W * 0.96 / 38, H * 0.96 / 19.6), out = []; for (let m = 0; m < 14; m++) for (const [x, y] of PERSON) out.push([W / 2 + ((m % 7 - 3) * 5.6 + x) * s, H / 2 + ((m < 7 ? -9 : 1.2) + y) * s, s * 0.44, m < 8 ? INK : RED]); return out; },
+    bottle: (W, H) => part(fill(100, ...box(W, H, 1.3), bottle), 50, RED, '#ffffff'),
+    picks: (W, H) => { const s = Math.min(W * 0.96 / 35, H * 0.96 / 22), out = []; for (let m = 0; m < 20; m++) { const on = m < 11, cx = W / 2 + (m % 5 - 2) * 7 * s, cy = H / 2 + (Math.floor(m / 5) - 1.5) * 5.4 * s; for (const [r, n] of [[-1, 4], [0, 5], [1, 4]]) for (let i = 0; i < n; i++) out.push([cx + (i - (n - 1) / 2) * 1.12 * s, cy + r * 1.0 * s, s * (on ? 0.46 : 0.38), on ? RED : INK, !on]); } return out; },
+    // a thermometer: 100 dots filled to 60, and the line at 50
+    gauge: (W, H) => {
+      const [x, y, w, h] = box(W, H, 2.1), s = h / 21.4, cx = W / 2, out = []; let k = 0;
+      for (let r = 0; r < 20; r++) for (let i = 0; i < 5; i++, k++) out.push([cx + (i - 2) * s * 1.05, y + h - (r + 0.9) * s * 1.05, s * (k < 60 ? 0.44 : 0.36), k < 60 ? RED : INK, k >= 60]);
+      const ly = y + h - 10.4 * s * 1.05; for (let a = -6; a <= 6; a += 0.55) if (Math.abs(a) > 2.75) out.push([cx + a * s * 1.05, ly, s * 0.16, INK]);
+      return out;
+    },
     pill: (W, H) => { const [x, y, w, h] = box(W, H, 0.44), L = fill(100, x, y, w, h, pill); return L.at.sort((p, q) => p[0] - q[0]).map(([a, c], i) => [a, c, L.s * (i < 10 ? 0.42 : 0.36), i < 10 ? RED : '#ffffff', i >= 10]); },
     crowd: (W, H) => { const s = Math.min(W * 0.96 / 27, H * 0.96 / 19.6), out = []; for (let m = 0; m < 10; m++) for (const [x, y] of PERSON) out.push([W / 2 + ((m % 5 - 2) * 5.6 + x) * s, H / 2 + ((m < 5 ? -9 : 1.2) + y) * s, s * 0.44, m < 4 ? RED : INK]); return out; },
     // two people shaking hands
