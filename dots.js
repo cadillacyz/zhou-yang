@@ -1,11 +1,17 @@
-/* 3,272 dots (Toronto, one per 1,000 people), seven arrangements. Counts are real except in 'whose side', which says so on
+/* Toronto is 16,360 dots, one per 200 people; the later pictures use 3,272 of them and the rest fold into those. Seven arrangements. Counts are real except in 'whose side', which says so on
    the page. engine.js (the scribe calculator's engine, unchanged) does the doctor's money. Dots are pulled to their places by springs and pushed away by the pointer. */
 {
   const $ = id => document.getElementById(id);
-  const N = 3272, C = window.CALC, FACE = window.PORTRAIT, CITY = window.SKYLINE;
+  const N = 3272, T = 16360, C = window.CALC, FACE = window.PORTRAIT;
+  const CITY = (([x, y, r, k]) => {   // unpack the skyline, then shuffle it, so that the 3,272 dots the other pictures use come from all over the city
+    let a = 0, b = 0, c = 0, s = 23; const L = x.map((v, i) => [(a += v) / 2000, (b += y[i]) / 2000, r[i] / 20, c += k[i]]);
+    for (let i = L.length - 1; i > 0; i--) { s = (s * 16807) % 2147483647; const j = s % (i + 1); [L[i], L[j]] = [L[j], L[i]]; }
+    return L;
+  })(window.SKYLINE);
   const cv = $('dots'), cx = cv.getContext('2d');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const INK = [10, 16, 32], RED = [43, 85, 255], PINK = [200, 213, 255], GOLD = [255, 255, 255], SLATE = [91, 107, 134];
+  const SKY = '#eef2f7', sky = [1, 3, 5].map(i => parseInt(SKY.slice(i, i + 2), 16)), blend = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t)), MID = blend(SLATE, sky, 0.48), FAR = blend(SLATE, sky, 0.70);   // the two pale backgrounds
   const FONT = '"Radio Canada Big", "Trebuchet MS", sans-serif';
   const parts = [...document.querySelectorAll('.scene')];
   let W = 0, H = 0, thin = false, scene = 0, marks = [], ready = false;
@@ -13,6 +19,7 @@
   // small seeded random, so that every visit gets the same drawing
   let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   const order = [...Array(N).keys()]; for (let i = N - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  for (let i = N; i < T; i++) order.push(i);
   const D = order.map(face => ({ face, x: 0, y: 0, r: 0, vx: 0, vy: 0, c: INK.slice(), h: 0, tx: 0, ty: 0, tr: 0, tc: INK, th: 0, wait: 0, k: 0.05 + rnd() * 0.045, j: rnd(), a: rnd() * 6.283, s: -9 }));
 
   /* ---- arrangements: each gives a dot its place, size, colour and whether it is hollow ---- */
@@ -63,17 +70,17 @@
 
   const SCENES = [
     () => {   // Toronto: a heartbeat runs along the shore and up the CN Tower; the sun is a coin
-      const u = thin ? Math.min(W * 0.74, (foot() - 70) / 1.24) : Math.min(H * 0.70, W * 0.40), x = thin ? W * 0.36 : W * 0.535, y = thin ? foot() - u * 0.20 : H * 0.845, R = 0.0150 * 0.43 * u;
+      const u = thin ? Math.min(W * 0.74, (foot() - 70) / 1.24) : Math.min(H * 0.70, W * 0.40), x = thin ? W * 0.36 : W * 0.50, y = thin ? foot() - u * 0.20 : H * 0.845, R = 0.0081 * 0.43 * u;
       for (const d of D) {
         const [a, b, r, k] = CITY[d.face], sun = k === 2 && thin;
-        put(d, x + (a - (sun ? 0.33 : 0)) * u, y - (b + (sun ? 0.06 : 0)) * u, Math.max(0.7, r * R), k === 2 ? RED : INK);
-        if (d.ty > foot() - 4 && (thin || d.tx > W * 0.49)) d.tr = 0;   // no water behind the note
-        d.s = k === 1 ? a : k === 4 ? b * 0.9 + 0.02 : -9;      // where the beat passes, along the shore and then up
+        put(d, x + (a - (sun ? 0.33 : 0)) * u, y - (b + (sun ? 0.06 : 0)) * u, Math.max(0.42, r * R), k === 2 ? RED : k === 5 ? FAR : k === 6 ? MID : INK);
+        if (d.ty > foot() + (thin ? -4 : 5) && (thin || d.tx > W * 0.49)) d.tr = 0;   // no water behind the note
+        d.s = k === 1 ? a : k === 4 ? b * 0.9 + 0.02 : k !== 3 && k !== 2 && b < 0.016 && a < 0 ? a : -9;      // where the beat passes, along the shore and then up
       }
     },
     () => {   // Joe
       const a = room(), w = Math.min(a[2] * 0.94, a[3] / window.PORTRAIT_TALL), box = { w, top: a[1] + (a[3] - w * window.PORTRAIT_TALL) / 2 }, x = a[0] + (a[2] - w) / 2, R = w * 4.1 / 560;
-      for (const d of D) { const f = FACE[d.face]; put(d, x + f[0] * box.w, box.top + f[1] * box.w, Math.max(0.6, f[2] * R)); }
+      for (let i = 0; i < N; i++) { const d = D[i], f = FACE[d.face]; put(d, x + f[0] * box.w, box.top + f[1] * box.w, Math.max(0.6, f[2] * R)); }
     },
     () => {   // a heart is a year: red days are the ones the treatment has to give
       const days = need(), n = Math.max(1, Math.min(4, Math.ceil(days / 365))), a = room();
@@ -170,21 +177,24 @@
   const mouse = { x: -999, y: -999, on: 0 };
   const alive = () => !still && !document.hidden && (scene === 0 || scene === 5) && scrollY < innerHeight * 12;
   const beatAt = () => -2.3 + ((clock * 0.62) % 3.9);
-  let last = 0, awake = false, clock = 0, shown = 0;
+  let last = 0, awake = false, clock = 0, shown = 0, rest = null, pulse = [];   // rest: the still dots, drawn once
   const arrange = spread => {
-    marks = []; seat(); SCENES[scene](); tuck();
-    D.forEach((d, i) => { d.wait = clock + (still ? 0 : spread * (0.55 * d.j + 0.45 * i / N)); });
+    marks = []; seat(); SCENES[scene]();
+    if (scene) for (let i = N; i < T; i++) { const q = D[i % N]; put(D[i], q.tx, q.ty, 0, q.tc, q.th); D[i].s = -9; }   // the extra dots slip under the others
+    tuck(); rest = null;
+    D.forEach((d, i) => { d.wait = clock + (still ? 0 : spread * (0.55 * d.j + 0.45 * (i % N) / N)); });
     shown = clock + (still ? 0 : spread * 0.7);
     if (still) for (const d of D) { d.x = d.tx; d.y = d.ty; d.r = d.tr; d.c = d.tc.slice(); d.h = d.th; }
     wake();
   };
   const step = () => {
-    clock += 1 / 60; let e = 0; const reach = thin ? 58 : 96;
+    clock += 1 / 60; if (rest) return 0; let e = 0; const reach = thin ? 58 : 96;
     if (scene === 5 && look && clock > shown) {   // look at the pointer, or from one to the other
       const idle = !mouse.on, dx = idle ? Math.sin(clock * 0.9) * 400 : mouse.x - look.x, dy = idle ? 60 : mouse.y - look.y, l = Math.hypot(dx, dy) || 1, m = Math.min(1, l / 120) * look.far;
       for (const [d, x, y] of eyes) { d.tx = x + dx / l * m; d.ty = y + dy / l * m; }
     }
-    for (const d of D) {
+    for (let i = 0; i < T; i++) {
+      const d = D[i]; if (scene && i >= N && d.r < 0.05) { d.x = d.tx; d.y = d.ty; d.vx = d.vy = 0; continue; }
       if (clock >= d.wait) {
         d.vx += (d.tx - d.x) * d.k; d.vy += (d.ty - d.y) * d.k; d.r += (d.tr - d.r) * 0.1; d.h += (d.th - d.h) * 0.1;
         for (let q = 0; q < 3; q++) d.c[q] += (d.tc[q] - d.c[q]) * 0.1;
@@ -196,13 +206,27 @@
     }
     return e;
   };
+  const flat = (t, all) => {   // every dot the heartbeat doesn't touch (or all of them), grouped by colour so that 16,000 of them draw quickly
+    const by = new Map();
+    for (const d of D) if ((all || d.s < -8) && d.r >= 0.2) { const k = (d.c[0] >> 3) << 10 | (d.c[1] >> 3) << 5 | d.c[2] >> 3; let g = by.get(k); if (!g) by.set(k, g = []); g.push(d); }
+    for (const g of by.values()) {
+      const c = g[0].c; t.fillStyle = `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`;
+      for (let i = 0; i < g.length; i += 300) { t.beginPath(); for (const d of g.slice(i, i + 300)) { t.moveTo(d.x + d.r, d.y); t.arc(d.x, d.y, d.r, 0, 6.2832); } t.fill(); }
+    }
+  };
+  const settleDown = () => {   // once nothing moves, keep the still dots as one picture
+    for (const d of D) { d.x = d.tx; d.y = d.ty; d.r = d.tr; d.vx = d.vy = 0; d.c = d.tc.slice(); }
+    rest = document.createElement('canvas'); rest.width = cv.width; rest.height = cv.height; const t = rest.getContext('2d'); t.setTransform(...['a', 'b', 'c', 'd', 'e', 'f'].map(k => cx.getTransform()[k])); flat(t, true); pulse = D.filter(d => d.s > -9);
+  };
   const paint = () => {
     cx.clearRect(0, 0, W, H);
     for (const m of marks) if (m.line) { cx.strokeStyle = '#ffffff'; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(W * 0.04, m.line); cx.lineTo(W * 0.96, m.line); cx.stroke(); }
     const p = scene === 0 && !still ? beatAt() : -99;
-    for (const d of D) {
-      if (d.r < 0.2) continue;
-      const g = p > -9 && d.s > -9 ? Math.exp(-(((d.s - p) / (d.s > p ? 0.02 : 0.16)) ** 2)) : 0, mix = q => (d.c[q] + (RED[q] - d.c[q]) * g) | 0;
+    if (rest) { cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(rest, 0, 0); cx.restore(); } else if (scene === 0) flat(cx);
+    for (const d of rest ? pulse : D) {
+      if (d.r < 0.2 || (scene === 0 && d.s < -8)) continue;
+      const g = p > -9 && d.s > -9 ? Math.exp(-(((d.s - p) / (d.s > p ? 0.02 : 0.16)) ** 2)) : 0; if (rest && g < 0.02) continue;   // only the dots the beat is passing
+      const mix = q => (d.c[q] + (RED[q] - d.c[q]) * g) | 0;
       const col = `rgb(${mix(0)},${mix(1)},${mix(2)})`, R = d.r * (1 + 0.55 * g), ring = d.h * d.r * 0.36;
       cx.beginPath(); cx.arc(d.x, d.y, R - ring / 2, 0, 6.2832);
       if (d.h < 0.5) { cx.fillStyle = col; cx.fill(); } else { cx.strokeStyle = col; cx.lineWidth = Math.max(1, ring); cx.stroke(); }
@@ -214,12 +238,13 @@
   const frame = now => {
     let e = 0, n = Math.min(4, Math.max(1, Math.round((now - last) / 16.7))); last = now;
     if (still) clock += 1; else while (n--) e = step();
+    if (scene === 0 && !rest && !mouse.on && e < 60 && clock > shown + 1.2 && D.every(d => clock >= d.wait)) settleDown();
     paint();
     if (e > 6 || clock < shown + 0.5 || alive()) requestAnimationFrame(frame); else awake = false;
   };
   const wake = () => { if (!awake && ready) { awake = true; last = performance.now(); requestAnimationFrame(frame); } };
 
-  addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = !still; wake(); }, { passive: true });
+  addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = !still; if (mouse.on) rest = null; wake(); }, { passive: true });
   for (const t of ['pointerup', 'pointercancel', 'blur']) addEventListener(t, e => { if (t === 'blur' || e.pointerType !== 'mouse') { mouse.on = 0; wake(); } });
   document.documentElement.addEventListener('pointerleave', () => { mouse.on = 0; wake(); });
 
