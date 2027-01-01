@@ -170,6 +170,12 @@ body[data-scene="4"] #hits { display: block; }
 
 @media (min-width: 821px) and (max-width: 1180px) and (max-height: 830px) { .verbs li { padding: 5px 0; } .verbs button { font-size: 27px; } .verbs p { font-size: 17px; } .verbs .done { font-size: 15.5px; } .pend { font-size: 16.5px; margin-top: 10px; } .stage { min-height: 160px; } .poster h1 { font-size: 46px; } }
 
+/* The academic CV */
+.acad section { gap: 0; } .acad h2 { border-bottom: 1.5px solid currentColor; padding-bottom: 5px; margin-bottom: 10px; }
+.acad .e { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 0 12px; margin-bottom: 14px; } .acad .y { font-size: 15.5px; padding-top: 2px; }
+.acad h3 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.35; } .acad .e p { font-size: 16.5px; line-height: 1.5; margin-top: 3px; }
+@media (max-width: 560px) { .acad .e { grid-template-columns: minmax(0, 1fr); } .acad .noyear .y { display: none; } }
+
 /* Report pages */
 .read { background: #fff; }
 .read .corner { background: var(--pink); }

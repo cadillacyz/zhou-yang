@@ -37,7 +37,14 @@
   const bubbleR = (t, w, h) => { t.canvas.flip = true; bubble(t, w, h); };
   const ribbon = (t, w, h) => { t.lineWidth = w * 0.25; t.beginPath(); t.moveTo(w * 0.86, h * 1.02); t.bezierCurveTo(w * 0.5, h * 0.62, w * 0.16, h * 0.42, w * 0.2, h * 0.24); t.bezierCurveTo(w * 0.24, h * 0.06, w * 0.76, h * 0.06, w * 0.8, h * 0.24); t.bezierCurveTo(w * 0.84, h * 0.42, w * 0.5, h * 0.62, w * 0.14, h * 1.02); t.stroke(); };
   const bottle = (t, w, h) => { t.beginPath(); t.roundRect(w * 0.12, 0, w * 0.76, h * 0.17, h * 0.03); t.fill(); t.fillRect(w * 0.26, h * 0.17, w * 0.48, h * 0.1); t.beginPath(); t.roundRect(0, h * 0.27, w, h * 0.69, h * 0.09); t.fill(); };
+  const mic = (t, w, h) => { t.beginPath(); t.roundRect(w * 0.24, 0, w * 0.52, h * 0.60, w * 0.26); t.fill(); t.lineWidth = w * 0.13; t.beginPath(); t.arc(w / 2, h * 0.40, w * 0.43, 0.12, Math.PI - 0.12); t.stroke(); t.fillRect(w * 0.435, h * 0.72, w * 0.13, h * 0.16); t.fillRect(w * 0.2, h * 0.87, w * 0.6, h * 0.1); };
+  const ticket = (t, w, h) => { t.beginPath(); t.roundRect(0, h * 0.03, w, h * 0.9, h * 0.08); t.fill(); t.globalCompositeOperation = 'destination-out'; for (const x of [0, w]) { t.beginPath(); t.arc(x, h / 2, h * 0.19, 0, 7); t.fill(); } t.globalCompositeOperation = 'source-over'; };
+  const cross = (t, w, h) => { t.fillRect(w * 0.31, h * 0.02, w * 0.38, h * 0.93); t.fillRect(0, h * 0.31, w, h * 0.36); };
   const PICS = {
+    cross: (W, H) => { const [x, y, w, h] = box(W, H, 1); return part(fill(100, x + w * 0.02, y, w * 0.96, h * 0.97, cross), 24, RED, INK); },
+    unsure: (W, H) => part(fill(100, ...box(W, H, 1.5), letters('?')), 11, RED, INK),
+    mic: (W, H) => part(fill(100, ...box(W, H, 1.42), mic), 6, RED, INK),
+    ticket: (W, H) => { const [x, y, w, h] = box(W, H, 0.5), L = fill(100, x + w * 0.03, y, w * 0.94, h, ticket); return L.at.sort((p, q) => p[0] - q[0] || p[1] - q[1]).map(([a, c], i) => [a, c, L.s * (i < 47 ? 0.42 : 0.34), i < 47 ? RED : '#ffffff', i >= 47]); },
     notes: (W, H) => part(fill(732, ...box(W, H, 1.22), sheet), 75, RED, INK),
     down: (W, H) => { const L = fill(100, ...box(W, H, 1.02), arrow); return L.at.sort((p, q) => q[1] - p[1] || p[0] - q[0]).map(([x, y], i) => [x, y, L.s * (i < 94 ? 0.42 : 0.34), i < 94 ? RED : '#ffffff', i >= 94]); },
     twice: (W, H) => { const w = Math.min(W * 0.42, H * 0.96 / 0.98), h = w * 0.98, y = (H - h) / 2, gap = W * 0.11; return [[W / 2 - w - gap / 2, 41, bubble], [W / 2 + gap / 2, 44, bubbleR]].flatMap(([x, n, ink]) => part(fill(100, x, y, w, h, ink), n, RED, INK)); },
