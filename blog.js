@@ -1,6 +1,6 @@
 /* Dot pictures for the blog: one canvas each, pushed by the cursor like the home page. The counts are the post's own numbers. */
 {
-  const INK = '#0a1020', RED = '#2b55ff', GOLD = '#ffffff', FONT = '"Radio Canada Big", "Trebuchet MS", sans-serif';
+  const INK = '#0a1020', RED = '#2b55ff', GOLD = '#ffffff', PALE = '#5b6b8699', DIM = '#ffffff59', FONT = '"Radio Canada Big", "Trebuchet MS", sans-serif';
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // n places inside whatever ink() draws, on a sheet 700 wide
   const fill = (n, x, y, w, h, ink) => {
@@ -31,7 +31,7 @@
   const pill = (t, w, h) => { t.beginPath(); t.roundRect(0, 0, w, h, h / 2); t.fill(); };
   // each picture: [x, y, radius, colour, hollow]
   const box = (W, H, ratio) => { const w = Math.min(W * 0.96, H * 0.96 / ratio), h = w * ratio; return [(W - w) / 2, (H - h) / 2, w, h]; };
-  const part = (L, on, a, b) => L.at.sort((p, q) => q[1] - p[1] || p[0] - q[0]).map(([x, y], i) => [x, y, L.s * (i < on ? 0.42 : 0.33), i < on ? a : b, i >= on]);
+  const part = (L, on, a, b) => L.at.sort((p, q) => q[1] - p[1] || p[0] - q[0]).map(([x, y], i) => [x, y, L.s * (i < on ? 0.45 : 0.30), i < on ? a : b, i >= on]);
   const arrow = (t, w, h) => { t.beginPath(); for (const [a, b] of [[0.27, 0], [0.73, 0], [0.73, 0.52], [1, 0.52], [0.5, 1], [0, 0.52], [0.27, 0.52]]) t.lineTo(w * a, h * b); t.fill(); };
   const bubble = (t, w, h) => { t.beginPath(); t.roundRect(0, 0, w, h * 0.74, h * 0.13); t.fill(); const [a, b, c] = t.canvas.flip ? [0.86, 0.86, 0.46] : [0.14, 0.14, 0.54]; t.beginPath(); t.moveTo(w * a, h * 0.7); t.lineTo(w * b, h); t.lineTo(w * c, h * 0.7); t.fill(); };
   const bubbleR = (t, w, h) => { t.canvas.flip = true; bubble(t, w, h); };
@@ -41,26 +41,26 @@
   const ticket = (t, w, h) => { t.beginPath(); t.roundRect(0, h * 0.03, w, h * 0.9, h * 0.08); t.fill(); t.globalCompositeOperation = 'destination-out'; for (const x of [0, w]) { t.beginPath(); t.arc(x, h / 2, h * 0.19, 0, 7); t.fill(); } t.globalCompositeOperation = 'source-over'; };
   const cross = (t, w, h) => { t.fillRect(w * 0.31, h * 0.02, w * 0.38, h * 0.93); t.fillRect(0, h * 0.31, w, h * 0.36); };
   const PICS = {
-    cross: (W, H) => { const [x, y, w, h] = box(W, H, 1); return part(fill(100, x + w * 0.02, y, w * 0.96, h * 0.97, cross), 24, RED, INK); },
-    unsure: (W, H) => part(fill(100, ...box(W, H, 1.5), letters('?')), 11, RED, INK),
-    mic: (W, H) => part(fill(100, ...box(W, H, 1.42), mic), 6, RED, INK),
-    ticket: (W, H) => { const [x, y, w, h] = box(W, H, 0.5), L = fill(100, x + w * 0.03, y, w * 0.94, h, ticket); return L.at.sort((p, q) => p[0] - q[0] || p[1] - q[1]).map(([a, c], i) => [a, c, L.s * (i < 47 ? 0.42 : 0.34), i < 47 ? RED : '#ffffff', i >= 47]); },
-    notes: (W, H) => part(fill(732, ...box(W, H, 1.22), sheet), 75, RED, INK),
-    down: (W, H) => { const L = fill(100, ...box(W, H, 1.02), arrow); return L.at.sort((p, q) => q[1] - p[1] || p[0] - q[0]).map(([x, y], i) => [x, y, L.s * (i < 94 ? 0.42 : 0.34), i < 94 ? RED : '#ffffff', i >= 94]); },
-    twice: (W, H) => { const w = Math.min(W * 0.42, H * 0.96 / 0.98), h = w * 0.98, y = (H - h) / 2, gap = W * 0.11; return [[W / 2 - w - gap / 2, 41, bubble], [W / 2 + gap / 2, 44, bubbleR]].flatMap(([x, n, ink]) => part(fill(100, x, y, w, h, ink), n, RED, INK)); },
-    ribbon: (W, H) => part(fill(200, ...box(W, H, 1.3), ribbon), 60, RED, INK),
+    cross: (W, H) => { const [x, y, w, h] = box(W, H, 1); return part(fill(100, x + w * 0.02, y, w * 0.96, h * 0.97, cross), 24, RED, PALE); },
+    unsure: (W, H) => part(fill(100, ...box(W, H, 1.5), letters('?')), 11, RED, PALE),
+    mic: (W, H) => part(fill(100, ...box(W, H, 1.42), mic), 6, RED, PALE),
+    ticket: (W, H) => { const [x, y, w, h] = box(W, H, 0.5), L = fill(100, x + w * 0.03, y, w * 0.94, h, ticket); return L.at.sort((p, q) => p[0] - q[0] || p[1] - q[1]).map(([a, c], i) => [a, c, L.s * (i < 47 ? 0.42 : 0.34), i < 47 ? RED : DIM, i >= 47]); },
+    notes: (W, H) => part(fill(732, ...box(W, H, 1.22), sheet), 75, RED, PALE),
+    down: (W, H) => { const L = fill(100, ...box(W, H, 1.02), arrow); return L.at.sort((p, q) => q[1] - p[1] || p[0] - q[0]).map(([x, y], i) => [x, y, L.s * (i < 94 ? 0.42 : 0.34), i < 94 ? RED : DIM, i >= 94]); },
+    twice: (W, H) => { const w = Math.min(W * 0.42, H * 0.96 / 0.98), h = w * 0.98, y = (H - h) / 2, gap = W * 0.11; return [[W / 2 - w - gap / 2, 41, bubble], [W / 2 + gap / 2, 44, bubbleR]].flatMap(([x, n, ink]) => part(fill(100, x, y, w, h, ink), n, RED, PALE)); },
+    ribbon: (W, H) => part(fill(200, ...box(W, H, 1.3), ribbon), 60, RED, PALE),
     visits: (W, H) => { const s = Math.min(W * 0.96 / 38, H * 0.96 / 19.6), out = []; for (let m = 0; m < 14; m++) for (const [x, y] of PERSON) out.push([W / 2 + ((m % 7 - 3) * 5.6 + x) * s, H / 2 + ((m < 7 ? -9 : 1.2) + y) * s, s * 0.44, m < 8 ? INK : RED]); return out; },
-    bottle: (W, H) => part(fill(100, ...box(W, H, 1.3), bottle), 50, RED, '#ffffff'),
+    bottle: (W, H) => part(fill(100, ...box(W, H, 1.3), bottle), 50, RED, DIM),
     picks: (W, H) => { const s = Math.min(W * 0.96 / 35, H * 0.96 / 22), out = []; for (let m = 0; m < 20; m++) { const on = m < 11, cx = W / 2 + (m % 5 - 2) * 7 * s, cy = H / 2 + (Math.floor(m / 5) - 1.5) * 5.4 * s; for (const [r, n] of [[-1, 4], [0, 5], [1, 4]]) for (let i = 0; i < n; i++) out.push([cx + (i - (n - 1) / 2) * 1.12 * s, cy + r * 1.0 * s, s * (on ? 0.46 : 0.38), on ? RED : INK, !on]); } return out; },
     // a thermometer: 100 dots filled to 60, and the line at 50
     gauge: (W, H) => {
       const [x, y, w, h] = box(W, H, 2.1), s = h / 21.4, cx = W / 2, out = []; let k = 0;
-      for (let r = 0; r < 20; r++) for (let i = 0; i < 5; i++, k++) out.push([cx + (i - 2) * s * 1.05, y + h - (r + 0.9) * s * 1.05, s * (k < 60 ? 0.44 : 0.36), k < 60 ? RED : INK, k >= 60]);
+      for (let r = 0; r < 20; r++) for (let i = 0; i < 5; i++, k++) out.push([cx + (i - 2) * s * 1.05, y + h - (r + 0.9) * s * 1.05, s * (k < 60 ? 0.44 : 0.36), k < 60 ? RED : PALE, k >= 60]);
       const ly = y + h - 10.4 * s * 1.05; for (let a = -6; a <= 6; a += 0.55) if (Math.abs(a) > 2.75) out.push([cx + a * s * 1.05, ly, s * 0.16, INK]);
       return out;
     },
-    pill: (W, H) => { const [x, y, w, h] = box(W, H, 0.44), L = fill(100, x, y, w, h, pill); return L.at.sort((p, q) => p[0] - q[0]).map(([a, c], i) => [a, c, L.s * (i < 10 ? 0.42 : 0.36), i < 10 ? RED : '#ffffff', i >= 10]); },
-    crowd: (W, H) => { const s = Math.min(W * 0.96 / 27, H * 0.96 / 19.6), out = []; for (let m = 0; m < 10; m++) for (const [x, y] of PERSON) out.push([W / 2 + ((m % 5 - 2) * 5.6 + x) * s, H / 2 + ((m < 5 ? -9 : 1.2) + y) * s, s * 0.44, m < 4 ? RED : INK]); return out; },
+    pill: (W, H) => { const [x, y, w, h] = box(W, H, 0.44), L = fill(100, x, y, w, h, pill); return L.at.sort((p, q) => p[0] - q[0]).map(([a, c], i) => [a, c, L.s * (i < 10 ? 0.42 : 0.36), i < 10 ? RED : DIM, i >= 10]); },
+    crowd: (W, H) => { const s = Math.min(W * 0.96 / 27, H * 0.96 / 19.6), out = []; for (let m = 0; m < 10; m++) for (const [x, y] of PERSON) out.push([W / 2 + ((m % 5 - 2) * 5.6 + x) * s, H / 2 + ((m < 5 ? -9 : 1.2) + y) * s, s * 0.44, m < 4 ? RED : PALE]); return out; },
     // two people shaking hands
     meet: (W, H) => {
       const [x, y, w, h] = box(W, H, 0.74), two = (t, w, h) => { const u = w / 100; t.lineCap = 'round'; t.lineJoin = 'round'; for (const e of [-1, 1]) { const X = a => (50 + e * a) * u;
@@ -90,9 +90,9 @@
       [a, b, c].forEach((n, k) => { const x0 = W * (k + 0.5) / 3 - (wide - 1) / 2 * s; for (let i = 0; i < n; i++) out.push([x0 + (i % wide) * s, floor - Math.floor(i / wide) * s, s * 0.4, k ? RED : '#a9bcff']); });
       const y = floor - (cost / wide - 0.5) * s; for (let x = s * 0.5; x < W; x += s * 0.62) out.push([x, y, s * 0.17, INK]); return out;
     },
-    days: (W, H) => part(fill(70, ...box(W, H, 0.92), heart), 19, RED, INK),
-    cents: (W, H) => { const L = fill(480, ...box(W, H, 0.56), letters('93¢')); return L.at.map(([x, y]) => [x, y, L.s * 0.42, RED]); },
-    leaf: (W, H) => part(fill(1614, ...box(W, H, 1.03), leaf), 671, RED, INK),
+    days: (W, H) => part(fill(70, ...box(W, H, 0.92), heart), 19, RED, PALE),
+    cents: (W, H) => { const L = fill(1100, ...box(W, H, 0.56), letters('93¢')); return L.at.map(([x, y]) => [x, y, L.s * 0.42, RED]); },
+    leaf: (W, H) => part(fill(1614, ...box(W, H, 1.03), leaf), 671, RED, PALE),
     face: (W, H) => { const [x, y, w] = box(W, H, window.PORTRAIT_TALL), R = w * 4.1 / 560; return window.PORTRAIT.map(([a, c, r]) => [x + a * w, y + c * w, Math.max(0.6, r * R), INK]); },
     quote: (W, H) => { const L = fill(460, ...box(W, H, 0.72), quotes); return L.at.map(([x, y]) => [x, y, L.s * 0.42, RED]); },
     study: (W, H) => { const L = fill(900, ...box(W, H, 1.22), study); return L.at.map(([x, y]) => [x, y, L.s * 0.42, INK]); },
