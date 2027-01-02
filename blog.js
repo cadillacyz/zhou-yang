@@ -52,6 +52,8 @@
     visits: (W, H) => { const s = Math.min(W * 0.96 / 38, H * 0.96 / 19.6), out = []; for (let m = 0; m < 14; m++) for (const [x, y] of PERSON) out.push([W / 2 + ((m % 7 - 3) * 5.6 + x) * s, H / 2 + ((m < 7 ? -9 : 1.2) + y) * s, s * 0.44, m < 8 ? INK : RED]); return out; },
     bottle: (W, H) => part(fill(100, ...box(W, H, 1.3), bottle), 50, RED, DIM),
     picks: (W, H) => { const s = Math.min(W * 0.96 / 35, H * 0.96 / 22), out = []; for (let m = 0; m < 20; m++) { const on = m < 11, cx = W / 2 + (m % 5 - 2) * 7 * s, cy = H / 2 + (Math.floor(m / 5) - 1.5) * 5.4 * s; for (const [r, n] of [[-1, 4], [0, 5], [1, 4]]) for (let i = 0; i < n; i++) out.push([cx + (i - (n - 1) / 2) * 1.12 * s, cy + r * 1.0 * s, s * (on ? 0.46 : 0.38), on ? RED : INK, !on]); } return out; },
+    // the Medicare forecast, small: bars of dots, longest first, and the two doubts pale
+    ladder: (W, H) => { const R = [19, 19, 18, 15, 14, 11, 8], s = Math.min(W * 0.96 / 19, H * 0.96 / (R.length * 1.45)), out = []; R.forEach((n, k) => { for (let i = 0; i < n; i++) out.push([(W - 19 * s) / 2 + (i + 0.5) * s, H / 2 + (k - (R.length - 1) / 2) * 1.45 * s, s * 0.46, k < 5 ? RED : PALE]); }); return out; },
     // a thermometer: 100 dots filled to 60, and the line at 50
     gauge: (W, H) => {
       const [x, y, w, h] = box(W, H, 2.1), s = h / 21.4, cx = W / 2, out = []; let k = 0;
